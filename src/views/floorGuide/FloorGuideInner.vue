@@ -17,7 +17,7 @@ function clickLink(query) {
 }
 
 onMounted(() => {
-    console.log(route.query)
+    brandList.value = floorData[route.query.floor]
 })
 </script>
 
@@ -27,7 +27,9 @@ onMounted(() => {
         <div class="brand-wrapper">
             <ul>
                 <li v-for="brand in brandList">
-                    <button type="button" @click="clickLink(brand)"></button>
+                    <button type="button" @click="clickLink(brand)">
+                        <img :src="brand.logo" alt="">
+                    </button>
                 </li>
             </ul>
         </div>
@@ -54,27 +56,33 @@ onMounted(() => {
         font-family: Arial, Helvetica, sans-serif;
     }
     .brand-wrapper {
-        width: calc(100% - 160px);
-        padding-left: 80px;
-        padding-right: 80px;
+        margin-top: 60px;
         ul {
             display: grid;
             column-gap: 28px;
             row-gap: 24px;
-            grid-template-columns: auto auto auto;
-            width: (100%);
-            margin-left: -14px;
-            margin-right: -14px;
-            margin-top: 60px;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-flow: dense;
+            width: calc(100% - 160px);
+            // height: fit-content;
+            max-height: 1200px;
+            padding-left: 80px;
+            padding-right: 80px;
+            overflow-y: auto;
             li {
                 width: 288px;
-                height: 168px;
+                height: 192px;
                 border: 2px solid #A9A9A9;
                 border-radius: 4px;
                 button {
                     width: 100%;
                     height: 100%;
+                    padding: 0;
+                    img {
+                        max-width: 100%;
+                    }
                 }
+
             }
         }
     }

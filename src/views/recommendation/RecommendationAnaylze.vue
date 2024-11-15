@@ -7,19 +7,21 @@ import "swiper/css";
 
 const modules = [];
 
-function getRandomIntegers(count, max) {
+function getRandomItemsFromFloorData(floorData, itemCount) {
+    const allItems = Object.values(floorData).flat();
+    
+    // 使用 Set 確保不重複選取
     const result = new Set();
-    while (result.size < count) {
-        const randomInt = Math.floor(Math.random() * max);
-        result.add(randomInt);
+    while (result.size < itemCount && result.size < allItems.length) {
+        const randomItem = allItems[Math.floor(Math.random() * allItems.length)];
+        result.add(randomItem);
     }
+
     return Array.from(result);
 }
 
-const recommendList = getRandomIntegers(10, floorData.length).map((e) => {
-    return floorData[e]
-})
-console.log(recommendList)
+const recommendList = getRandomItemsFromFloorData(floorData, 10);
+console.log(recommendList);
 </script>
 <template>
     <div class="banner-wrapper">

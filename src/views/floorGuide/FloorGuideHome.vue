@@ -5,6 +5,14 @@ const router = useRouter()
 
 const floorList = [
     {
+        floor: 'B2',
+        note: 'NO'
+    },
+    {
+        floor: 'B1',
+        note: 'NO'
+    },
+    {
         floor: '1F',
         note: 'LOOK',
     },
@@ -33,28 +41,16 @@ const floorList = [
         note: 'COLLECT',
     },
     {
-        floor: '8F',
+        floor: '46F',
         note: 'EXPLORE',
     },
     {
-        floor: '9F',
+        floor: '47F',
         note: 'DINE',
     },
     {
-        floor: '10F',
+        floor: '48F',
         note: 'DREAM',
-    },
-    {
-        floor: '11F',
-        note: 'INSPIRE',
-    },
-    {
-        floor: '12F',
-        note: 'SHOW',
-    },
-    {
-        floor: 'B2F',
-        note: 'TASTE',
     },
 ]
 

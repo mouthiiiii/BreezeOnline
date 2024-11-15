@@ -1,25 +1,41 @@
 <script setup>
-import { ref } from "vue";
+import { ref, onUnmounted, onMounted } from "vue";
 import { useRouter } from "vue-router"
+import { useCameraStore } from "../../store/cameraStore"
 
-const router = useRouter()
+const router = useRouter();
+const cameraStore = useCameraStore();
+
+let analyzeTimeout;
+
+const videoDom = ref(null)
 
 const isAnalyzing = ref(false);
 
 function clickAnalyze() {
   isAnalyzing.value = true;
 
-  setTimeout(() => {
+  analyzeTimeout = setTimeout(() => {
     isAnalyzing.value = false;
     router.push({
         path: "/recommendation/RecommendationAnaylze"
     })
   }, 5000);
 }
+
+onMounted(() => {
+    cameraStore.cameraOn(videoDom.value)
+})
+
+onUnmounted(() => {
+    clearTimeout(analyzeTimeout)
+})
 </script>
 <template>
   <div>
-    <div class="camera"></div>
+    <div class="camera">
+        <video ref="videoDom" autoplay></video>
+    </div>
     <div class="action-wrapper">
       <div v-if="isAnalyzing">
         <img class="analyze-loading" src="../../assets/gif/loading.gif" alt="" />
@@ -45,9 +61,15 @@ function clickAnalyze() {
 .camera {
   width: 100%;
   aspect-ratio: 1/1;
+  overflow: hidden;
 
-  border: 1px solid black;
-  box-sizing: border-box;
+  video {
+    // width: 100%;
+    height: 1080px;
+    margin-left: -180px;
+    rotate: 90deg;
+    
+  }
 }
 .action-wrapper {
   margin-top: 48px;
