@@ -16,7 +16,24 @@ const router = createRouter({
       {
         path: "/FloorGuide",
         name: "FloorGuide",
-        component: () => import("../views/FloorGuide.vue")
+        component: () => import("../views/FloorGuide.vue"),
+        children: [
+          {
+            path: "",
+            name: "FloorGuideHome",
+            component: () => import("../views/floorGuide/FloorGuideHome.vue"),
+          },
+          {
+            path: "FloorGuideInner",
+            name: "FloorGuideInner",
+            component: () => import("../views/floorGuide/FloorGuideInner.vue")
+          },
+          {
+            path: "FloorGuideBrand",
+            name: "FloorGuideBrand",
+            component: () => import("../views/floorGuide/FloorGuideBrand.vue")
+          }
+        ]
       },
       {
         path: "/About",
