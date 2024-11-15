@@ -1,0 +1,85 @@
+<script setup>
+import { ref } from "vue";
+import { useRouter } from "vue-router"
+
+const router = useRouter()
+
+const isAnalyzing = ref(false);
+
+function clickAnalyze() {
+  isAnalyzing.value = true;
+
+  setTimeout(() => {
+    isAnalyzing.value = false;
+    router.push({
+        path: "/recommendation/RecommendationAnaylze"
+    })
+  }, 5000);
+}
+</script>
+<template>
+  <div>
+    <div class="camera"></div>
+    <div class="action-wrapper">
+      <div v-if="isAnalyzing">
+        <img class="analyze-loading" src="../../assets/gif/loading.gif" alt="" />
+      </div>
+      <div v-if="!isAnalyzing">
+        <div class="intro">請脫下口罩、帽子進行辨識</div>
+        <div class="note">感測影像不會儲存，僅供現場使用，請放心體驗</div>
+      </div>
+      <div v-if="!isAnalyzing">
+        <button
+          class="btn-red intro"
+          style="--unit: 64px"
+          type="button"
+          @click="clickAnalyze()"
+        >
+          開始分析
+        </button>
+      </div>
+    </div>
+  </div>
+</template>
+<style lang="scss" scoped>
+.camera {
+  width: 100%;
+  aspect-ratio: 1/1;
+
+  border: 1px solid black;
+  box-sizing: border-box;
+}
+.action-wrapper {
+  margin-top: 48px;
+  color: #222222;
+  text-align: center;
+  .analyze-loading {
+    width: 100%;
+    img {
+      max-width: 100%;
+    }
+  }
+  .intro {
+    --unit: 48px;
+    font-size: var(--unit);
+    font-weight: 500;
+    letter-spacing: calc(var(--unit) * 12 / 100);
+  }
+  .note {
+    font-size: 32px;
+  }
+  .btn-red {
+    width: 400px;
+    height: 125px;
+    border-radius: 12px;
+    background-color: #e30013;
+    margin-top: 42px;
+    color: #ffffff;
+    font-family: inherit;
+    font-weight: 900;
+    &:active {
+        box-shadow: 8px 8px 16px 0px #00000040 inset;
+    }
+  }
+}
+</style>

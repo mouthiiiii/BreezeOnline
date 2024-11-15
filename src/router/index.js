@@ -43,7 +43,19 @@ const router = createRouter({
       {
         path: "/Recommendation",
         name: "Recommendation",
-        component: () => import("../views/Recommendation.vue")
+        component: () => import("../views/Recommendation.vue"),
+        children: [
+          {
+            path: "",
+            name: "RecommendationHome",
+            component: () => import("../views/recommendation/RecommendationHome.vue"),
+          },
+          {
+            path: "RecommendationAnaylze",
+            name: "RecommendationAnaylze",
+            component: () => import("../views/recommendation/RecommendationAnaylze.vue")
+          },
+        ]
       },
     ],
   });

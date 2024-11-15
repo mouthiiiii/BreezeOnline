@@ -10,7 +10,9 @@ const modules = [Autoplay];
 const router = useRouter();
 
 function clickLink(path) {
-  router.push(path);
+  router.push({
+    path: path
+  });
 }
 </script>
 <template>
@@ -45,7 +47,7 @@ function clickLink(path) {
           <button
             class="link-card section_link"
             type="button"
-            @click="clickLink('/Recomendation')"
+            @click="clickLink('/Recommendation')"
           >
             <div>
               <img src="../assets/recommendation.png" alt="" />
@@ -78,12 +80,6 @@ function clickLink(path) {
       </swiper>
     </div>
   </div>
-
-  <!-- <div class="test">
-        <button @click="router.push('/FloorGuide')" type="button">FloorGuide</button>
-        <button @click="router.push('/CategoryTour')" type="button">CategoryTour</button>
-        <button @click="router.push('/Recommendation')" type="button">Recommendation</button>
-    </div> -->
 </template>
 <style lang="scss" scoped>
 .portal {
@@ -148,9 +144,16 @@ function clickLink(path) {
   }
 }
 .swiper {
-  width: 1080px;
-  img {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  .swiper-slide {
+    display: flex;
+    align-items: end;
+    img {
     width: 100%;
+  }
+
   }
 }
 </style>

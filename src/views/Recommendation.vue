@@ -1,3 +1,9 @@
+<script setup>
+
+</script>
 <template>
-    <div>Recommendation</div>
+        <router-view />
 </template>
+<style lang="scss" scoped>
+
+</style>
