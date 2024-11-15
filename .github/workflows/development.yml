@@ -25,7 +25,7 @@ jobs:
           aws-region: ap-northeast-1
 
       - name: Deploy static site to S3 bucket
-        run: aws s3 sync ./dist/ s3://ssp-demo.retailing-data.net/projects/breezenanshan/ --delete
+        run: aws s3 sync ./dist/ s3://ssp-demo.retailing-data.net/ --delete
 
       - name: Create cloudfront invalidation to clear cache
         run: aws cloudfront create-invalidation --distribution-id E9FT6I37LLI8O --paths "/*"
