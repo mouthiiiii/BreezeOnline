@@ -293,6 +293,7 @@ import '../assets/main.css'
     z-index: 3;
   }
   .input-questions-container {
+    width: calc(100% - 24px);
     box-shadow: 0px 0px 8px 0px #00000029;
     background-color: #f8f8f8;
     z-index: 1;

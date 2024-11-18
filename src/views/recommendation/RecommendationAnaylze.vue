@@ -11,6 +11,7 @@ const modules = [];
 const recommendList = getRandomItemsFromFloorData(floorData, 10);
 
 const showMask = ref(true)
+const airbotHide = ref(false)
 
 function getRandomItemsFromFloorData(floorData, itemCount) {
   const allItems = Object.values(floorData).flat();
@@ -27,6 +28,7 @@ function getRandomItemsFromFloorData(floorData, itemCount) {
 
 function clickMask() {
     showMask.value = false
+    airbotHide.value = true
 }
 console.log(recommendList)
 
@@ -38,7 +40,7 @@ console.log(recommendList)
     </div>
     <div class="airbot-wrapper">
         <img class="airbot_info" src="../../assets/airbot_info.png" alt="" v-if="showMask">
-        <img class="airbot" src="../../assets/airobot_right-side.png" alt="">
+        <img class="airbot" :class="{ animation_hide: airbotHide}" src="../../assets/airobot_right-side.png" alt="">
     </div>
     <swiper
       class="swiper"
@@ -102,6 +104,16 @@ console.log(recommendList)
                 margin-right: 0;
             }
         }
+        .animation_hide {
+            animation: hideToRight 0.5s forwards
+        }
+        @keyframes hideToRight {
+            0% {
+                margin-right: 0;
+            } 100% {
+                margin-right: -182px;
+            }
+        }
         @keyframes showAllFromRight {
             0% {
                 opacity: 0;
@@ -118,6 +130,7 @@ console.log(recommendList)
       margin-left: -30px;
       height: 786px;
       border: 4px solid #222222;
+      background-color: #FFFFFF;
       border-radius: 19.2px;
       transition: transform 0.3s;
       transition-delay: 0.1s;
@@ -144,16 +157,17 @@ console.log(recommendList)
         }
       }
       .title {
-        font-size: 700;
-        font-family: initial;
+        font-weight: 700;
         font-size: 36px;
         letter-spacing: 5.76px;
         text-align: center;
+        color: #222222;
       }
       .intro-wrapper {
         display: flex;
         justify-content: center;
         pre {
+                font-family: Noto Sans TC;
                 font-weight: 500;
                 font-size: 28.8px;
                 line-height: 40px;

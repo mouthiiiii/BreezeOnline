@@ -44,6 +44,7 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
+            margin-bottom: 64px;
             .info {
                 font-weight: 700;
                 font-size: var(--unit);
@@ -88,6 +89,7 @@
         position: absolute;
         right: 0;
         bottom: 0;
+        width: 100%;
     }
 }
 </style>

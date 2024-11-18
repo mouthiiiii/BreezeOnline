@@ -54,6 +54,7 @@ onMounted(() => {
         font-weight: 700;
         font-size: 80px;
         font-family: Arial, Helvetica, sans-serif;
+        color: #222222;
     }
     .brand-wrapper {
         margin-top: 60px;

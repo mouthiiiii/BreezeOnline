@@ -30,10 +30,12 @@ function clickLink(query) {
         path: "/floorGuide/FloorGuideBrand",
         query: query
     })
+    isDetailShow.value = false
 }
 
 function clickShowDetail() {
     isDetailShow.value = !isDetailShow.value
+    
 }
 
 onMounted(() => {
@@ -93,6 +95,7 @@ onMounted(() => {
                 font-weight: 700;
                 font-size: 64px;
                 color: #303030;
+                margin-bottom: 36px;
             }
             pre {
                 font-weight: 500;
@@ -105,6 +108,7 @@ onMounted(() => {
                 -webkit-box-orient: vertical;
                 -webkit-line-clamp: 4;
                 overflow: hidden;
+                margin-bottom: 16px;
             }
             .show_all_detail {
                 -webkit-line-clamp: 100 !important;
