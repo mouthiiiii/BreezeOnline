@@ -214,6 +214,7 @@ import '../assets/main.css'
     align-items: center;
     padding: 0 28px;
     box-shadow: 0px -4px 12px 0px #00000040;
+    background-color: white;
     z-index: 1;
     position: relative;
     .header-logo {
@@ -261,6 +262,7 @@ import '../assets/main.css'
     flex-direction: column;
     position: relative;
     overflow-y: auto;
+    background-color: white;
     .bg-ximen {
       position: fixed;
       z-index: -1;
