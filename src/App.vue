@@ -7,6 +7,7 @@ import QRcode from "./assets/QRcode.png";
 import home from "./assets/home.png";
 import previousIcon from "./assets/previous_icon.png";
 import { watch } from "vue";
+import ChatBot from "./views/ChatBot.vue";
 
 const route = useRoute();
 const router = useRouter();
@@ -30,7 +31,7 @@ watch(route, (newValue) => {
 </script>
 
 <template>
-  <div class="header" v-if="route.fullPath !== '/ChatBot'">
+  <!-- <div class="header" v-if="route.fullPath !== '/ChatBot'">
     <div>
       <img :src="airobot" alt="" />
     </div>
@@ -56,7 +57,8 @@ watch(route, (newValue) => {
       <img :src="home" alt="" />
     </button>
   </div>
-  <router-view />
+  <router-view /> -->
+  <ChatBot />
 </template>
 
 <style lang="scss" scoped>
