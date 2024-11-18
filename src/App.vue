@@ -33,12 +33,15 @@ watch(route, (newValue) => {
     <div>
       <img :src="airobot" alt="">
     </div>
-    <div>
+    <div class="info">
       <div class="intro">嗨~帥哥你好</div>
       <div class="intro">歡迎使用智能客服機器人</div>
       <div class="link-wrapper">
-        <button class="intro" style="--unit: 36.9px; --color: #FFFFFF" type="button">點擊進入</button>
-        <div class="intro" style="--unit: 24px;margin-left: 24px;">或掃描右方QR code</div>
+        <div class="intro-en">
+
+          Scan the QR code on the right 
+  to access smart customer service
+        </div>
       </div>
     </div>
     <div>
@@ -78,6 +81,9 @@ watch(route, (newValue) => {
       justify-content: center;
     }
   }
+  .info {
+    margin-left: 23px;
+  }
   .intro {
     --unit: 40px;
     --color: #FFFFFF;
@@ -89,9 +95,15 @@ watch(route, (newValue) => {
     align-items: center;
   }
   .link-wrapper {
-    margin-top: 48px;
+    margin-top: 36px;
     display: flex;
     align-content: center;
+    .intro-en {
+      font-weight: 500;
+      font-size: 30px;
+      letter-spacing: 1.8px;
+      color: #F0F0F0;
+    }
   }
 }
 .public-router {

@@ -19,19 +19,24 @@ function clickLink(path) {
   <div>
     <div class="portal">
       <div>
-        <button
-          class="link-card top_link"
-          type="button"
-          @click="clickLink('/About')"
-        >
-          <div class="img-wrapper">
-            <img src="../assets//breezeLogo.png" alt="" />
-          </div>
-          <div>
-            <div class="title">關於微風南山</div>
-            <div class="subtitle">About Breeze Nan Shan</div>
-          </div>
-        </button>
+        <div>
+          <button
+            class="link-card top_link"
+            type="button"
+            @click="clickLink('/About')"
+          >
+            <div class="img-wrapper">
+              <img src="../assets//breezeLogo.png" alt="" />
+            </div>
+            <div>
+              <div class="title">關於微風南山</div>
+              <div class="subtitle">About Breeze Nan Shan</div>
+            </div>
+          </button>
+          <button type="button" @click="clickLink('/Product')">
+
+          </button>
+        </div>
         <div class="section_wrapper">
           <button
             class="link-card section_link"

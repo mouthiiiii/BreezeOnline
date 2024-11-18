@@ -84,18 +84,20 @@ console.log(recommendList)
         top: 330px;
         display: flex;
         .airbot {
-            animation: showFromRight 0.5s;
+            margin-right: -182px;
+            animation: showFromRight 0.5s forwards;
+            animation-delay: 0.5s;
         }
         .airbot_info {
             height: 215px;
             margin-right: -50px;
             opacity: 0;
             animation: showAllFromRight 0.5s forwards;
-            animation-delay: 0.5s;
+            animation-delay: 1s;
         }
         @keyframes showFromRight {
             0% {
-                margin-right: -100px;
+                margin-right: -182px;
             } 100% {
                 margin-right: 0;
             }
