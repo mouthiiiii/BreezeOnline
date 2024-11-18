@@ -1,83 +1,187 @@
 <script setup>
+import { ref } from 'vue'
 import { Swiper, SwiperSlide } from "swiper/vue";
 
-import floorData from "../../mockon/floorData.json"
+import floorData from "../../mockon/floorData.json";
 
 import "swiper/css";
 
 const modules = [];
 
-function getRandomItemsFromFloorData(floorData, itemCount) {
-    const allItems = Object.values(floorData).flat();
-    
-    // 使用 Set 確保不重複選取
-    const result = new Set();
-    while (result.size < itemCount && result.size < allItems.length) {
-        const randomItem = allItems[Math.floor(Math.random() * allItems.length)];
-        result.add(randomItem);
-    }
+const recommendList = getRandomItemsFromFloorData(floorData, 10);
 
-    return Array.from(result);
+const showMask = ref(true)
+
+function getRandomItemsFromFloorData(floorData, itemCount) {
+  const allItems = Object.values(floorData).flat();
+
+  // 使用 Set 確保不重複選取
+  const result = new Set();
+  while (result.size < itemCount && result.size < allItems.length) {
+    const randomItem = allItems[Math.floor(Math.random() * allItems.length)];
+    result.add(randomItem);
+  }
+
+  return Array.from(result);
 }
 
-const recommendList = getRandomItemsFromFloorData(floorData, 10);
-console.log(recommendList);
+function clickMask() {
+    showMask.value = false
+}
+console.log(recommendList)
+
 </script>
 <template>
-    <div class="banner-wrapper">
-        <swiper
-        class="swiper"
-        :slidesPerView="2"
-        :centeredSlides="true"
-        :spaceBetween="120"
-        :loop="true"
-        :modules="modules"
-      >
-        <swiper-slide v-for="(recommend, index) in recommendList">
-            <div class="rank">TOP{{ index + 1 }}</div>
-            <div class="logo-wrapper">
-                {{ recommend.name }}
-            </div>
-        </swiper-slide>
-      </swiper>
+  <div class="banner-wrapper">
+    <div class="mask" @click="clickMask()" v-if="showMask">
+        <img src="../../assets/gif/slide.gif" alt="">
     </div>
+    <div class="airbot-wrapper">
+        <img class="airbot_info" src="../../assets/airbot_info.png" alt="" v-if="showMask">
+        <img class="airbot" src="../../assets/airobot_right-side.png" alt="">
+    </div>
+    <swiper
+      class="swiper"
+      :slidesPerView="2"
+      :centeredSlides="true"
+      :loop="true"
+      :modules="modules"
+    >
+      <swiper-slide v-for="(recommend, index) in recommendList">
+        <div class="rank">TOP{{ index + 1 }}</div>
+        <div class="logo-wrapper">
+          <img :src="recommend.logo" alt="">
+        </div>
+        <div class="title">{{ recommend.name }}</div>
+        <div class="intro-wrapper">
+            <pre v-html="recommend.detail"></pre>
+        </div>
+      </swiper-slide>
+    </swiper>
+  </div>
 </template>
 <style lang="scss" scoped>
 .banner-wrapper {
-
-    .swiper {
-        margin-top: 364px;
-        overflow: visible;
-        .swiper-slide {
-            width: 570px;
-            height: 786px;
-            border: 4px solid #222222;
-            border-radius: 19.2px;
-            transition: transform 0.3s;
-            transition-delay: 0.1s;
-            overflow: hidden;
-            .rank {
-                position: absolute;
-                width: 180px;
-                height: 75px;
-                border-radius: 0 0 19.2px 0;
-                background-color: #E30013;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                font-weight: 500;
-                font-size: 48px;
-                color: #FFFFFF;
-            }
-            .logo-wrapper {
-                width: 100%;
-                height: 454px;
-                border-bottom: 1px solid #A9A9A9;
-            }
-        }
-        .swiper-slide-active {
-            transform: scale(1.3);
+    .mask {
+        position: absolute;
+        z-index: 1000;
+        top: 330px;
+        width: 100%;
+        height: calc(100% - 330px);
+        background-color: #00000099;
+        display: flex;
+        justify-content: center;
+        img {
+            margin-top: 430px;
+            width: 400px;
+            height: 400px
         }
     }
+    .airbot-wrapper {
+        position: absolute;
+        z-index: 1001;
+        right: 0;
+        top: 330px;
+        display: flex;
+        .airbot {
+            animation: showFromRight 0.5s;
+        }
+        .airbot_info {
+            height: 215px;
+            margin-right: -50px;
+            opacity: 0;
+            animation: showAllFromRight 0.5s forwards;
+            animation-delay: 0.5s;
+        }
+        @keyframes showFromRight {
+            0% {
+                margin-right: -100px;
+            } 100% {
+                margin-right: 0;
+            }
+        }
+        @keyframes showAllFromRight {
+            0% {
+                opacity: 0;
+            } 100% {
+                opacity: 100%;
+            }
+        }
+    }
+  .swiper {
+    margin-top: 364px;
+    overflow: visible;
+    .swiper-slide {
+      width: 570px !important;
+      margin-left: -30px;
+      height: 786px;
+      border: 4px solid #222222;
+      border-radius: 19.2px;
+      transition: transform 0.3s;
+      transition-delay: 0.1s;
+      overflow: hidden;
+      .rank {
+        position: absolute;
+        width: 162px;
+        height: 68px;
+        border-radius: 0 0 19.2px 0;
+        background-color: #e30013;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: 500;
+        font-size: 43.2px;
+        color: #ffffff;
+      }
+      .logo-wrapper {
+        width: 100%;
+        // height: 340px;
+        img {
+            width: 100%;
+            border-bottom: 1px solid #a9a9a9;
+        }
+      }
+      .title {
+        font-size: 700;
+        font-family: initial;
+        font-size: 36px;
+        letter-spacing: 5.76px;
+        text-align: center;
+      }
+      .intro-wrapper {
+        display: flex;
+        justify-content: center;
+        pre {
+                font-weight: 500;
+                font-size: 28.8px;
+                line-height: 40px;
+                color: #222222;
+                letter-spacing: 5.76px;
+                white-space: pre-wrap;
+                word-wrap: break-word;
+                margin-top: 0;
+                margin-left: 55px;
+                margin-right: 45px;
+                padding-right: 10px;
+                height: 320px;
+                overflow-y: auto;
+                // display: -webkit-box;
+                // -webkit-box-orient: vertical;
+                // -webkit-line-clamp: 4;
+                // overflow: hidden;
+            }
+      }
+    }
+    .swiper-slide-active {
+      transform: scale(1.3) translateX(60px);
+    }
+    .swiper-slide-prev {
+        // transform: translateX(-240px);
+        transform: translateX(-110px);
+    }
+    .swiper-slide-next {
+        transform: translateX(220px);
+    }
+  }
 }
 </style>
