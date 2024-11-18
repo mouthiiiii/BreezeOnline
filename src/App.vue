@@ -31,7 +31,7 @@ watch(route, (newValue) => {
 </script>
 
 <template>
-  <div class="header" v-if="route.fullPath !== '/ChatBot'">
+  <!-- <div class="header" v-if="route.fullPath !== '/ChatBot'">
     <div>
       <img :src="airobot" alt="" />
     </div>
@@ -49,15 +49,16 @@ watch(route, (newValue) => {
     </div>
   </div>
   <div class="public-router" v-if="showPublicRouter">
-    <button type="button" @click="clickLink(-1)" v-if="route.fullPath !== '/recommendation/RecommendationAnaylze'">
+    <button type="button" @click="clickLink(-1)">
       <img :src="previousIcon" alt="" />
     </button>
-    <span class="divider"  v-if="route.fullPath !== '/recommendation/RecommendationAnaylze'"></span>
+    <span class="divider"></span>
     <button type="button" @click="clickLink('/')">
       <img :src="home" alt="" />
     </button>
   </div>
-  <router-view />
+  <router-view /> -->
+  <ChatBot />
 </template>
 
 <style lang="scss" scoped>
@@ -95,7 +96,7 @@ watch(route, (newValue) => {
     align-items: center;
   }
   .link-wrapper {
-    margin-top: 12px;
+    margin-top: 36px;
     display: flex;
     align-content: center;
     .intro-en {
@@ -111,6 +112,7 @@ watch(route, (newValue) => {
   z-index: 999;
   display: flex;
   align-items: center;
+  width: 240px;
   height: 100px;
   border-radius: 0 0 12px 0;
   background-color: #d2ba84;
