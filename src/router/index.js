@@ -62,6 +62,11 @@ const router = createRouter({
           },
         ]
       },
+      {
+        path: "/ChatBot",
+        name: "ChatBot",
+        component: () => import("../views/ChatBot.vue")
+      }
     ],
   });
   

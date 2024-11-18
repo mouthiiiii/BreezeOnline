@@ -175,7 +175,7 @@ console.log(recommendList)
       }
     }
     .swiper-slide-active {
-      transform: scale(1.3) translateX(60px);
+      transform: scale(1.3) translateX(45px);
     }
     .swiper-slide-prev {
         // transform: translateX(-240px);
