@@ -52,8 +52,8 @@ function clickLink(path) {
             <div>
               <img src="../assets/recommendation.png" alt="" />
             </div>
-            <div class="title">智能推薦</div>
-            <div class="subtitle">recommend</div>
+            <div class="title">AI品牌推薦</div>
+            <div class="subtitle">AI recommend</div>
           </button>
         </div>
       </div>

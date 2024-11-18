@@ -68,13 +68,19 @@ onMounted(() => {
 <style lang="scss" scoped>
 .floor-guide-brand {
     margin-top: 128px;
-    margin-right: 80px;
-    margin-left: 80px;
+    margin-right: 40px;
+    margin-left: 40px;
+    padding-right: 40px;
+    padding-left: 40px;
+    width: 920px;
+    max-height: calc(100vh - 480px);
+    overflow: auto;
     .logo-wrapper {
         width: 100%;
         margin-bottom: 36px;
         img {
             width: 100%;
+            box-sizing: border-box;
             border: 1px solid #A9A9A9;
             border-radius: 12px;
         }

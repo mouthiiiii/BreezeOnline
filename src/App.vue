@@ -65,7 +65,6 @@ watch(route, (newValue) => {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  border-bottom: 1px solid #CCCCCC;
   background-color: #222222;
   button {
     width: 224px;

@@ -37,7 +37,7 @@ onUnmounted(() => {
         <video ref="videoDom" autoplay></video>
     </div>
     <div class="action-wrapper">
-      <div v-if="isAnalyzing">
+      <div class="analyze-wrapper" v-if="isAnalyzing">
         <img class="analyze-loading" src="../../assets/gif/loading.gif" alt="" />
       </div>
       <div v-if="!isAnalyzing">
@@ -75,10 +75,14 @@ onUnmounted(() => {
   margin-top: 48px;
   color: #222222;
   text-align: center;
-  .analyze-loading {
-    width: 100%;
-    img {
-      max-width: 100%;
+  .analyze-wrapper {
+    height: 300px;
+    overflow: hidden;
+    .analyze-loading {
+      width: 100%;
+      img {
+        max-width: 100%;
+      }
     }
   }
   .intro {
