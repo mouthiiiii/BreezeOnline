@@ -74,6 +74,15 @@ onMounted(() => {
                 height: 192px;
                 border: 2px solid #A9A9A9;
                 border-radius: 4px;
+                animation: largeIn 0.5s ;
+
+                @keyframes largeIn {
+                    0% {
+                        transform: scale(0.3);
+                    } 100% {
+                        transform: scale(1);
+                    }
+                }
                 button {
                     width: 100%;
                     height: 100%;

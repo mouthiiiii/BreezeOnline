@@ -112,6 +112,15 @@ function clickLink(floor) {
             height: 244px;
             margin-right: 17px;
             margin-left: 17px;
+            animation: largeIn 0.5s ;
+
+            @keyframes largeIn {
+                0% {
+                    transform: scale(0.3);
+                } 100% {
+                    transform: scale(1);
+                }
+            }
             button {
                 width: 100%;
                 background-color: transparent;
