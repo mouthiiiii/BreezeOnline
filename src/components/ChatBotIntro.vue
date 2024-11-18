@@ -103,6 +103,7 @@ onMounted(() => {
   border: 25px solid;
   border-color: transparent transparent #00000020 transparent;
   transform: rotate(-180deg);
+  box-sizing: border-box;
 }
 .chatbot_intro_options::before {
   content: '';
@@ -115,6 +116,7 @@ onMounted(() => {
   border: 25px solid;
   border-color: transparent transparent white transparent;
   transform: rotate(-180deg);
+  box-sizing: border-box;
 }
 
 .intro_options-title {
