@@ -1,11 +1,6 @@
+<script setup></script>
 <template>
-    <div>
-        <div>
-            <div></div>
-            <div></div>
-        </div>
-        <ul>
-            <li></li>
-        </ul>
-    </div>
+    <router-view />
 </template>
+<style lang="scss" scoped>
+</style>

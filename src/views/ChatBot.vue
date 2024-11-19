@@ -263,6 +263,16 @@ import '../assets/main.css'
     position: relative;
     overflow-y: auto;
     background-color: white;
+    &::-webkit-scrollbar {
+      width: 5px;
+    }
+    &::-webkit-scrollbar-track {
+      border-radius: 0;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: #c4c4c4;
+      border-radius: 0px;
+    }
     .bg-ximen {
       position: fixed;
       z-index: -1;
@@ -313,8 +323,9 @@ import '../assets/main.css'
       border-radius: 50px;
       &:has(.user-input:focus) {
         outline: none;
-        border: 1px solid var(--color-background-brown);
-        box-shadow: 0px 0px 0px 4px #d35f4640;
+        border: 1px solid #D2BA84;
+        box-shadow: 0px 0px 0px 4px #D2BA8440;
+
       }
       .speech-icon-wrap {
         background-color: #fff;
@@ -343,6 +354,8 @@ import '../assets/main.css'
         flex-grow: 1;
         &:focus {
           outline: none; /*清除預設的focus樣式*/
+          border: 1px solid #D2BA84;
+          border-left: none;
         }
         &::-webkit-input-placeholder {
           color: #cccccc;
