@@ -36,7 +36,7 @@ watch(route, (newValue) => {
       <img :src="airobot" alt="" />
     </div>
     <div class="info">
-      <div class="intro">嗨~帥哥你好</div>
+      <div class="intro">嗨~親愛的顧客您好</div>
       <div class="intro">歡迎使用智能客服機器人</div>
       <div class="link-wrapper">
         <div class="intro-en">

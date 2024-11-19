@@ -1,3 +1,11 @@
 <template>
-    Product
+    <div>
+        <div>
+            <div></div>
+            <div></div>
+        </div>
+        <ul>
+            <li></li>
+        </ul>
+    </div>
 </template>

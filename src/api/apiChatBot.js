@@ -19,7 +19,6 @@ export async function getChatBotResponse(question) {
     const res = await axios.get(BASE_URL + `/get_chatbot_answer`, {
       params: {
         question: question,
-        session_id: session_id
       }
     })
     console.log('聊天機器人回應成功', res)
