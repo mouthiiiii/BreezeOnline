@@ -43,7 +43,19 @@ const router = createRouter({
       {
         path: "/Product",
         name: "Product",
-        component: () => import("../views/Product.vue")
+        component: () => import("../views/Product.vue"),
+        children: [
+          {
+            path: "",
+            name: "ProductHome",
+            component: () => import("../views/product/ProductHome.vue")
+          },
+          {
+            path: "/ProductInner",
+            name: "ProductInner",
+            component: () => import("../views/product/ProductInner.vue")
+          }
+        ]
       },
       {
         path: "/Recommendation",
@@ -65,7 +77,7 @@ const router = createRouter({
       {
         path: "/ChatBot",
         name: "ChatBot",
-        component: () => import("../views/ChatBot.vue")
+        component: () => import("../views/ChatBot.vue"),
       }
     ],
   });

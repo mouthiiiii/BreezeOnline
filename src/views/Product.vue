@@ -1,3 +1,6 @@
+<script setup></script>
 <template>
-    Product
+    <router-view />
 </template>
+<style lang="scss" scoped>
+</style>
