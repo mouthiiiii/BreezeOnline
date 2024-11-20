@@ -75,25 +75,7 @@ function clickLink(floor) {
                 </ul>
             </div>
         </div>
-        <swiper
-        class="swiper"
-        :loop="true"
-        :modules="modules"
-        :allowTouchMove="false"
-        :autoplay="{
-          delay: 2500,
-        }"
-      >
-        <swiper-slide>
-          <img src="../../assets/banner/image 339.png" alt="" />
-        </swiper-slide>
-        <swiper-slide>
-          <img src="../../assets/banner/image 340.png" alt="" />
-        </swiper-slide>
-        <swiper-slide>
-          <img src="../../assets/banner/image 341.png" alt="" />
-        </swiper-slide>
-      </swiper>
+      
     </div>
 </template>
 <style lang="scss" scoped>
