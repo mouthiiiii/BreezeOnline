@@ -298,7 +298,6 @@ import '../assets/main.css'
     top: 50%;
     left: 50%;
     width: 90%;
-    height: 50%;
     transform: translate(-50%, -50%);
     z-index: 3;
   }
