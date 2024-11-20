@@ -332,6 +332,7 @@ import '../assets/main.css'
         height: 100%;
         border-radius: 40px 0 0 40px;
         border: 1px solid #00000020;
+        box-sizing: border-box;
         padding: 5px 0px 0 5px;
       }
       .user-input {
@@ -343,6 +344,7 @@ import '../assets/main.css'
         border: 1px solid #00000020;
         border-left: 0;
         border-radius: 0 50px 50px 0;
+        box-sizing: border-box;
         color: #333333;
         background-color: #fff;
         font-size: 1rem;
@@ -353,7 +355,6 @@ import '../assets/main.css'
         flex-grow: 1;
         &:focus {
           outline: none; /*清除預設的focus樣式*/
-          border: 1px solid #D2BA84;
           border-left: none;
         }
         &::-webkit-input-placeholder {
