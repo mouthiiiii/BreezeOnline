@@ -66,7 +66,7 @@ import starOpen from '../assets/chatbot/star_open.svg'
 import starClose from '../assets/chatbot/star_close.svg'
 import starGif from '../assets/chatbot/star.gif'
 
-const emits = defineEmits(['TypeStatus'])
+const emits = defineEmits(['TypeStatus', 'scrollToBottom'])
 const props = defineProps({
   //問題
   question: {
@@ -181,7 +181,7 @@ watch(
     })
     // 問答集資料索引id-----------------
     activeResponseTypeId.value = activeResponseTypeId.value + 1
-
+    
     const response = await getChatBotResponse(newVal?.text)
     //根據id，找到指定的問答集，並將機器人回應寫入
     addWord(response?.data?.data)
@@ -220,6 +220,7 @@ function addWord(response) {
         targetObj.finishedType = true
         emits('TypeStatus', false)
       }
+      emits('scrollToBottom')
     }, 50 * i)
   }
 }
@@ -304,7 +305,6 @@ function trackClickRobot(type) {
   width: 100%;
   height: auto;
   color: black;
-  padding-bottom: 103px;
   @media screen and (min-width: 1440px) {
     padding: 40px 15%;
   }

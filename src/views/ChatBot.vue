@@ -24,7 +24,7 @@
           <a :href="`${link}`" target="_blank" class="contact_tag">聯絡我們</a>
         </div>
       </div>
-      <div class="response-container">
+      <div class="response-container" ref="responseContainer">
         <div class="bg-ximen">
           <!-- <img :src="ximen_x_small" alt=""> -->
         </div>
@@ -39,6 +39,7 @@
         <ChatResponseLists
           :question="answer_question"
           @TypeStatus="(boolean) => (isTyping = boolean)"
+          @scrollToBottom="scrollToBottom()"
         ></ChatResponseLists>
       </div>
       <ul class="input-questions-container">
@@ -94,6 +95,8 @@ import '../assets/main.css'
   })
   const dropdown = ref(null)
   const speechButton = ref(null)
+
+  const responseContainer = ref(null)
   let link =
     'https://docs.google.com/forms/d/e/1FAIpQLSc63PkiCXwACDuHleBNVnEq9iBlYioXgISByzmnS7AnBI-MIQ/viewform'
   
@@ -131,6 +134,9 @@ import '../assets/main.css'
       text: inputValue.value
     }
     inputValue.value = '' //送出清空input
+    setTimeout(() => {
+      scrollToBottom()
+    }, 100);
   }
   
   /**
@@ -194,6 +200,13 @@ import '../assets/main.css'
       console.warn('沒有麥克風裝置')
       isOpenMicrophone.value = false
     }
+  }
+  
+  function scrollToBottom() {
+    responseContainer.value.scrollTo({
+      top: responseContainer.value.scrollHeight,
+      behavior: 'smooth'
+    })
   }
   </script>
   
@@ -263,6 +276,7 @@ import '../assets/main.css'
     position: relative;
     overflow-y: auto;
     background-color: white;
+    padding-bottom: 103px;
     &::-webkit-scrollbar {
       width: 5px;
     }
