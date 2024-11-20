@@ -60,7 +60,7 @@ onMounted(() => {
 .chatbot_intro_container {
   display: grid;
   grid-template-columns: 100%;
-  grid-template-rows: 80px 350px;
+  grid-template-rows: 80px 200px;
 }
 .chatbot-img-wrap {
   width: 100%;
