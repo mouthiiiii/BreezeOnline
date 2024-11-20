@@ -295,10 +295,8 @@ import '../assets/main.css'
   }
   .chatbot_intro {
     position: fixed;
-    top: 50%;
-    left: 50%;
-    width: 90%;
-    transform: translate(-50%, -50%);
+    top: 30%;
+    width: 100%;
     z-index: 3;
   }
   .input-questions-container {

@@ -58,20 +58,19 @@ onMounted(() => {
 </script>
 <style scoped>
 .chatbot_intro_container {
-  display: grid;
+  /* display: grid;
   grid-template-columns: 100%;
-  grid-template-rows: 80px 200px;
+  grid-template-rows: 114px 200px; */
 }
 .chatbot-img-wrap {
+  margin-top: 20px;
   width: 100%;
   max-height: 193px;
   display: flex;
+  justify-content: center;
 }
 .chatbot_img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  margin: 0 auto;
+  width: 159px;
   user-select: none;
 }
 .chatbot_intro_options {
@@ -92,6 +91,8 @@ onMounted(() => {
   color: black;
   line-height: 23px;
   font-weight: 700;
+  padding-top: 17px;
+  padding-bottom: 17px;
 }
 .chatbot_intro_options::after {
   content: '';
@@ -121,7 +122,9 @@ onMounted(() => {
 
 .intro_options-title {
   font-weight: 700;
-  text-align: center;
+  display: flex;
+  justify-content: center;
+
   /* margin-bottom: 1rem; */
 }
 
