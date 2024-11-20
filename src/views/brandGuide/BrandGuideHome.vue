@@ -62,8 +62,8 @@ function clickLink(floor) {
     <div class="floor-guide">
         <div>
             <div class="header">
-                <div class="intro">FLOOR</div>
-                <div class="intro" style="--unit: 48px">樓層導覽</div>
+                <div class="intro">BRAND GUIDE</div>
+                <div class="intro" style="--unit: 48px">品牌導覽</div>
             </div>
             <div>
                 <ul class="floor-wrapper">

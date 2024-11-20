@@ -14,31 +14,31 @@ const router = createRouter({
         component: () => import("../views/Home.vue")
       },
       {
-        path: "/FloorGuide",
-        name: "FloorGuide",
-        component: () => import("../views/FloorGuide.vue"),
+        path: "/BrandGuide",
+        name: "BrandGuide",
+        component: () => import("../views/BrandGuide.vue"),
         children: [
           {
             path: "",
-            name: "FloorGuideHome",
-            component: () => import("../views/floorGuide/FloorGuideHome.vue"),
+            name: "BrandGuideHome",
+            component: () => import("../views/brandGuide/BrandGuideHome.vue"),
           },
           {
-            path: "FloorGuideInner",
-            name: "FloorGuideInner",
-            component: () => import("../views/floorGuide/FloorGuideInner.vue")
+            path: "BrandGuideInner",
+            name: "BrandGuideInner",
+            component: () => import("../views/brandGuide/BrandGuideInner.vue")
           },
           {
-            path: "FloorGuideBrand",
-            name: "FloorGuideBrand",
-            component: () => import("../views/floorGuide/FloorGuideBrand.vue")
+            path: "BrandGuideBrand",
+            name: "BrandGuideBrand",
+            component: () => import("../views/brandGuide/BrandGuideBrand.vue")
           }
         ]
       },
       {
-        path: "/About",
-        name: "About",
-        component: () => import("../views/About.vue")
+        path: "/MemberShip",
+        name: "MemberShip",
+        component: () => import("../views/MemberShip.vue")
       },
       {
         path: "/Product",

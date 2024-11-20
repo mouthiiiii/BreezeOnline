@@ -67,9 +67,9 @@ console.log(recommendList)
     .mask {
         position: absolute;
         z-index: 1000;
-        top: 330px;
+        top: 180px;
         width: 100%;
-        height: calc(100% - 330px);
+        height: calc(100% - 180px);
         background-color: #00000099;
         display: flex;
         justify-content: center;
@@ -83,7 +83,7 @@ console.log(recommendList)
         position: absolute;
         z-index: 1001;
         right: 0;
-        top: 330px;
+        top: 180px;
         display: flex;
         .airbot {
             margin-right: -182px;

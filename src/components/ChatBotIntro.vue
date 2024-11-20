@@ -23,7 +23,7 @@
 import { ref, onMounted } from 'vue'
 
 //picture
-import robotIcon from '../assets/robotGif.svg'
+import robotIcon from '../assets/airobot.png'
 
 const emits = defineEmits(['submitQuestion', 'TypeStatus'])
 const options = ['西門', '交通', '活動', '景點']

@@ -97,8 +97,7 @@ onUnmounted(() => {
   .btn-red {
     width: 400px;
     height: 125px;
-    border-radius: 12px;
-    background-color: #e30013;
+    background-color: #67D5D9;
     margin-top: 42px;
     color: #ffffff;
     font-family: inherit;

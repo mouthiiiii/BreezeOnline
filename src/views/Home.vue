@@ -9,61 +9,41 @@ const modules = [Autoplay];
 
 const router = useRouter();
 
+const portalList = [
+  {
+    name: '會員專區',
+    nameEn: 'MEMBERSHIP',
+    image: '',
+    link: '/MemberShip'
+  },
+  {
+    name: '微風精品線上',
+    nameEn: 'BREEZEONLINE SHOP NOW',
+    image: '',
+    link: ''
+  },
+  {
+    name: '品牌導覽',
+    nameEn: 'BRAND GUIDE',
+    image: '',
+    link: '/BrandGuide'
+  },
+  {
+    name: '商品推薦',
+    nameEn: 'RECOMMENDED ITEM',
+    image: '',
+    link: '/Recommendation'
+  }
+]
+
 function clickLink(path) {
   router.push({
-    path: path
+    path: path,
   });
 }
 </script>
 <template>
-  <div>
-    <div class="portal">
-      <div>
-        <div>
-          <button
-            class="link-card top_link"
-            type="button"
-            @click="clickLink('/About')"
-          >
-            <div class="img-wrapper">
-              <img src="../assets//breezeLogo.png" alt="" />
-            </div>
-            <div>
-              <div class="title">關於微風南山</div>
-              <div class="subtitle">About Breeze Nan Shan</div>
-            </div>
-          </button>
-          <button type="button" @click="clickLink('/Product')">
-
-          </button>
-        </div>
-        <div class="section_wrapper">
-          <button
-            class="link-card section_link"
-            type="button"
-            @click="clickLink('/FloorGuide')"
-          >
-            <div>
-              <img src="../assets/ep_guide.png" alt="" />
-            </div>
-            <div class="title">樓層導覽</div>
-            <div class="subtitle">Floor guide</div>
-          </button>
-          <button
-            class="link-card section_link"
-            type="button"
-            @click="clickLink('/Recommendation')"
-          >
-            <div>
-              <img src="../assets/recommendation.png" alt="" />
-            </div>
-            <div class="title">AI品牌推薦</div>
-            <div class="subtitle">AI recommend</div>
-          </button>
-        </div>
-      </div>
-    </div>
-    <div>
+  <div class="home">
       <swiper
         class="swiper"
         :loop="true"
@@ -74,91 +54,80 @@ function clickLink(path) {
         }"
       >
         <swiper-slide>
-          <img src="../assets/banner/image 339.png" alt="" />
+          <img src="../assets/banner/banner001.png" alt="" />
         </swiper-slide>
         <swiper-slide>
-          <img src="../assets/banner/image 340.png" alt="" />
+          <img src="../assets/banner/banner002.png" alt="" />
         </swiper-slide>
         <swiper-slide>
-          <img src="../assets/banner/image 341.png" alt="" />
+          <img src="../assets/banner/banner003.png" alt="" />
         </swiper-slide>
       </swiper>
+      <ul class="portal">
+        <li v-for="portal in portalList">
+          <button type="button" @click="clickLink(portal.link)">
+            <div class="name">{{ portal.name }}</div>
+            <div class="name-en">{{ portal.nameEn }}</div>
+          </button>
+        </li>
+      </ul>
     </div>
-  </div>
 </template>
 <style lang="scss" scoped>
-.portal {
+.home {
   width: 1080px;
-  height: 790px;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-}
-.link-card {
-  border-radius: 12px;
-  border: 4px solid #303030;
-  box-shadow: -10px 10px 24px 0px #0000001a;
-  background-color: #ffffff;
-  color: #222222;
-  &:active {
-    background-color: #222222;
-    color: #ffffff;
-  }
-}
-.top_link {
-  width: 820px;
-  height: 187px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  .img-wrapper {
-    margin-right: 72px;
-    img {
-      width: 120px;
-      height: 120px;
+  .swiper {
+    max-width: 1080px;
+    width: 100vh;
+    .swiper-slide {
+      display: flex;
+      align-items: end;
+      img {
+        width: 100%;
+      }
     }
   }
-  .title {
-    font-weight: 700;
-    font-size: 64px;
-    letter-spacing: 12.8px;
-  }
-  .subtitle {
-    font-weight: 500;
-    font-size: 32px;
-    letter-spacing: 1.28px;
-  }
-}
-.section_wrapper {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 63px;
-  .section_link {
-    width: 360px;
-    height: 360px;
-    .title {
-      font-weight: 700;
-      font-size: 48px;
-      letter-spacing: 9.6px;
-    }
-    .subtitle {
-      font-weight: 500;
-      font-size: 36px;
-      letter-spacing: 1.44px;
+  .portal {
+    border: 2px solid black;
+    width: calc(100% - 56px);
+    height: calc(100vh - 1174px);
+    display: grid;
+    column-gap: 24px;
+    row-gap: 24px;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-flow: dense;
+    background-color: #444444;
+    padding: 28px;
+    li {
+      button {
+        width: 100%;
+        height: 100%;
+        background-color: #FFFFFF;
+        border-radius: 12px;
+        box-shadow: -4px 4px 12px 0px #00000040;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        .name {
+          font-weight: 700;
+          font-size: 48px;
+          letter-spacing: 9.6px;
+          color: #333333;
+        }
+        .name-en {
+          font-weight: 500;
+          font-size: 36px;
+          letter-spacing: 1.44px;
+          color: #333333;
+        }
+      }
     }
   }
 }
-.swiper {
-  position: fixed;
-  bottom: 0;
-  width: 100%;
-  .swiper-slide {
-    display: flex;
-    align-items: end;
-    img {
-    width: 100%;
-  }
 
-  }
-}
 </style>

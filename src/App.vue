@@ -2,6 +2,8 @@
 import { ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 
+import Header from "./components/Header.vue";
+
 import airobot from "./assets/airobot.png";
 import QRcode from "./assets/QRcode.png";
 import home from "./assets/home.png";
@@ -31,7 +33,18 @@ watch(route, (newValue) => {
 </script>
 
 <template>
-  <!-- <div class="header" v-if="route.fullPath !== '/ChatBot'">
+  <Header v-if="route.fullPath !== '/ChatBot'" />
+  <router-view />
+  <div class="public-router" v-if="showPublicRouter">
+    <button type="button" @click="clickLink(-1)" v-if="route.fullPath !== '/recommendation/RecommendationAnaylze'">
+      <img :src="previousIcon" alt="" />
+    </button>
+    <span class="divider" v-if="route.fullPath !== '/recommendation/RecommendationAnaylze'"></span>
+    <button type="button" @click="clickLink('/')">
+      <img :src="home" alt="" />
+    </button>
+  </div>
+  <div class="footer" v-if="route.fullPath !== '/ChatBot' && route.fullPath !== '/Recommendation'">
     <div>
       <img :src="airobot" alt="" />
     </div>
@@ -48,21 +61,37 @@ watch(route, (newValue) => {
       <img :src="QRcode" alt="" />
     </div>
   </div>
-  <div class="public-router" v-if="showPublicRouter">
-    <button type="button" @click="clickLink(-1)">
-      <img :src="previousIcon" alt="" />
-    </button>
-    <span class="divider"></span>
-    <button type="button" @click="clickLink('/')">
-      <img :src="home" alt="" />
-    </button>
-  </div>
-  <router-view /> -->
-  <ChatBot />
+  <!-- <ChatBot /> -->
 </template>
 
 <style lang="scss" scoped>
-.header {
+.public-router {
+  position: absolute;
+  top: 180px;
+  left: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  height: 100px;
+  background-color: #84DADE;
+  .divider {
+    height: 48px !important;
+    border-right: 2px solid #ffffff99;
+  }
+  button {
+    width: 120px;
+    height: 100px;
+    background-color: transparent;
+    img {
+      width: 36px;
+      height: 36px;
+    }
+  }
+}
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
   height: 330px;
   padding-left: 46px;
   padding-right: 46px;
@@ -104,29 +133,6 @@ watch(route, (newValue) => {
       font-size: 30px;
       letter-spacing: 1.8px;
       color: #f0f0f0;
-    }
-  }
-}
-.public-router {
-  position: absolute;
-  z-index: 999;
-  display: flex;
-  align-items: center;
-  width: 240px;
-  height: 100px;
-  border-radius: 0 0 12px 0;
-  background-color: #d2ba84;
-  .divider {
-    height: 48px !important;
-    border-right: 2px solid #ffffff99;
-  }
-  button {
-    width: 120px;
-    height: 100px;
-    background-color: transparent;
-    img {
-      width: 36px;
-      height: 36px;
     }
   }
 }

@@ -1,8 +1,8 @@
 <template>
-    <div class="about">
+    <div class="member-ship">
         <div class="intro">
             <div class="header">
-                <div class="info" style="--unit:40px">About Breeze Nan Shan</div>
+                <div class="info" style="--unit:40px">MemberShip Breeze Nan Shan</div>
                 <div class="info" style="--unit:48px">關於微風南山</div>
             </div>
             <ul>
@@ -33,7 +33,7 @@
     </div>
 </template>
 <style lang="scss" scoped>
-.about {
+.member-ship {
     width: 100%;
     height: 1590px;
     background-color: #222222;
