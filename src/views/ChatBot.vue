@@ -312,7 +312,9 @@ import '../assets/main.css'
     align-items: center;
     justify-content: center;
     column-gap: 12px;
-    position: relative;
+    position: fixed;
+    bottom: 0;
+    z-index: 999;
     .user-input-wrap {
       height: 48px;
       position: relative;
