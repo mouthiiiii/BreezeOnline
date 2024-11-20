@@ -1,27 +1,30 @@
 <template>
     <div class="chat-bot-container">
       <div class="header">
-        <img src="../assets/breeze-logo.png" alt="" class="header-logo" />
-        <img
-          :src="threeDots"
-          alt="三個點"
-          class="contact_img d-none d-xs-block"
-          @click="isShowContactUs = !isShowContactUs"
-        />
-        <div
-          ref="dropdown"
-          class="contact_us_btn-xs d-none d-xs-flex"
-          v-show="isShowContactUs"
-          @click="trackClickRobot('聯絡我們')"
-        >
-          <a :href="`${link}`" target="_blank" class="contact_tag">聯絡我們</a>
-        </div>
-        <div
-          ref="dropdown"
-          class="contact_us_btn d-xs-none"
-          @click="trackClickRobot('聯絡我們')"
-        >
-          <a :href="`${link}`" target="_blank" class="contact_tag">聯絡我們</a>
+        <div class="header-wrapper">
+          <img src="../assets/breeze-logo.png" alt="" class="header-logo" />
+          <img
+            :src="threeDots"
+            alt="三個點"
+            class="contact_img d-none d-xs-block"
+            @click="isShowContactUs = !isShowContactUs"
+          />
+          <div
+            ref="dropdown"
+            class="contact_us_btn-xs d-none d-xs-flex"
+            v-show="isShowContactUs"
+            @click="trackClickRobot('聯絡我們')"
+          >
+            <a :href="`${link}`" target="_blank" class="contact_tag">聯絡我們</a>
+          </div>
+          <div
+            ref="dropdown"
+            class="contact_us_btn d-xs-none"
+            @click="trackClickRobot('聯絡我們')"
+          >
+            <a :href="`${link}`" target="_blank" class="contact_tag">聯絡我們</a>
+          </div>
+
         </div>
       </div>
       <div class="response-container">
@@ -203,30 +206,34 @@ import '../assets/main.css'
     height: 100dvh;
     padding: 0;
     gap: 0;
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: 80px 1fr;
+    // display: grid;
+    // grid-template-columns: 1fr;
+    // grid-template-rows: 80px 1fr;
   }
   .header {
     border-bottom: 1px solid #00000020;
-    display: flex;
-    justify-content: end;
-    align-items: center;
-    padding: 0 28px;
+    height: 40px;
+    display: fixed;
+    padding: 20px 28px;
     box-shadow: 0px -4px 12px 0px #00000040;
     background-color: white;
     z-index: 1;
     position: relative;
-    .header-logo {
-      height: 40px;
-      position: absolute;
-      left: 24px;
-      z-index: 1;
-      right: 0;
-    }
-    .contact_img {
-      width: 24px;
-      height: 24px;
+    .header-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      .header-logo {
+        height: 40px;
+        // position: absolute;
+        // left: 24px;
+        z-index: 1;
+        right: 0;
+      }
+      .contact_img {
+        width: 24px;
+        height: 24px;
+      }
     }
   }
   
@@ -332,6 +339,7 @@ import '../assets/main.css'
         height: 100%;
         border-radius: 40px 0 0 40px;
         border: 1px solid #00000020;
+        box-sizing: border-box;
         padding: 5px 0px 0 5px;
       }
       .user-input {
@@ -343,6 +351,7 @@ import '../assets/main.css'
         border: 1px solid #00000020;
         border-left: 0;
         border-radius: 0 50px 50px 0;
+        box-sizing: border-box;
         color: #333333;
         background-color: #fff;
         font-size: 1rem;
@@ -353,7 +362,6 @@ import '../assets/main.css'
         flex-grow: 1;
         &:focus {
           outline: none; /*清除預設的focus樣式*/
-          border: 1px solid #D2BA84;
           border-left: none;
         }
         &::-webkit-input-placeholder {

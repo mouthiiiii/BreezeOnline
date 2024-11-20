@@ -304,6 +304,7 @@ function trackClickRobot(type) {
   width: 100%;
   height: auto;
   color: black;
+  padding-top: 80px;
   padding-bottom: 103px;
   @media screen and (min-width: 1440px) {
     padding: 40px 15%;
