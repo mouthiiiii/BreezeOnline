@@ -205,7 +205,7 @@ import '../assets/main.css'
     gap: 0;
     display: grid;
     grid-template-columns: 1fr;
-    grid-template-rows: 80px 1fr 103px;
+    grid-template-rows: 80px 1fr;
   }
   .header {
     border-bottom: 1px solid #00000020;
