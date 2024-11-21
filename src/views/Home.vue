@@ -24,8 +24,8 @@ const portalList = [
     link: '/BrandGuide'
   },
   {
-    name: '商品推薦',
-    nameEn: 'RECOMMENDED ITEM',
+    name: '品牌推薦',
+    nameEn: 'RECOMMENDED BRAND',
     image: '',
     link: '/Recommendation'
   }

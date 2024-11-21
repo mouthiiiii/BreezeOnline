@@ -44,7 +44,7 @@ watch(route, (newValue) => {
       <img :src="home" alt="" />
     </button>
   </div>
-  <div class="footer" v-if="route.fullPath !== '/ChatBot' && route.fullPath !== '/Recommendation'">
+  <div class="footer" v-if="route.fullPath === '/' || route.fullPath === '/recommendation/RecommendationAnaylze'">
     <div>
       <img :src="airobot" alt="" />
     </div>

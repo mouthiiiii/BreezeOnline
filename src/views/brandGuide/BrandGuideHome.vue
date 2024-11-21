@@ -3,7 +3,7 @@ import { useRouter } from "vue-router";
 import { Swiper, SwiperSlide } from "swiper/vue";
 import { Autoplay } from "swiper/modules";
 
-// import "swiper/css";
+import "swiper/css";
 
 import product001 from "../../assets/product/001.jpg";
 import product002 from "../../assets/product/002.jpg";
@@ -55,6 +55,7 @@ import product047 from "../../assets/product/047.jpg";
 import product048 from "../../assets/product/048.jpg";
 import product049 from "../../assets/product/049.jpg";
 import product050 from "../../assets/product/050.jpg";
+import { onMounted } from "vue";
 
 const product = [
   {
@@ -449,11 +450,13 @@ function clickLink(product) {
   console.log(product);
   router.push({
     path: "/brandGuide/BrandGuideBrand",
-    query: {
-      product: product,
-    },
+    query: product,
   });
 }
+
+onMounted(() => {
+  console.log(product)
+})
 </script>
 <template>
   <div class="product-guide">
@@ -466,8 +469,6 @@ function clickLink(product) {
         <ul class="product-wrapper">
           <li class="product-item" v-for="product in product">
             <button type="button" @click="clickLink(product)">
-              <img :src="product.image" alt="" />
-              <!-- <img src="../../assets/product/001.jpg" alt=""> -->
               <div class="product-name">{{ product.name }}</div>
             </button>
           </li>
@@ -494,53 +495,7 @@ function clickLink(product) {
       letter-spacing: calc(var(--unit) * 12 / 100);
     }
   }
-  .product-wrapper {
-    display: grid;
-    column-gap: 0px;
-    row-gap: 0px;
-    grid-template-columns: repeat(4, 1fr);
-    grid-auto-flow: dense;
-    margin-left: -17px;
-    margin-right: -17px;
-    text-align: center;
-    .product-item {
-      width: 200px;
-      height: 182px;
-      // margin-right: 17px;
-      // margin-left: 17px;
-      animation: largeIn 0.5s;
-
-      @keyframes largeIn {
-        0% {
-          transform: scale(0.3);
-        }
-        100% {
-          transform: scale(1);
-        }
-      }
-      button {
-        width: 100%;
-        height: 182px;
-        background-color: transparent;
-        img {
-          width: 100%;
-        }
-        .product {
-          width: 100%;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          font-size: 60px;
-          border-right: 2px solid black;
-        }
-        &:active {
-          .product {
-            color: #e30013;
-          }
-        }
-      }
-    }
-  }
+  
   .swiper {
     position: fixed;
     bottom: 0;
