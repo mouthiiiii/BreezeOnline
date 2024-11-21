@@ -2,6 +2,7 @@
 import { useRouter } from 'vue-router'
 import { Swiper, SwiperSlide } from "swiper/vue";
 import { Autoplay } from "swiper/modules";
+import productData from "../../mockon/productData.json"
 
 import "swiper/css";
 
@@ -9,7 +10,7 @@ const modules = [Autoplay];
 
 const router = useRouter()
 
-const floorList = [
+const productList = [
     {
         floor: 'B2',
     },
@@ -48,28 +49,29 @@ const floorList = [
     },
 ]
 
-function clickLink(floor) {
-    console.log(floor)
+function clickLink(product) {
+    console.log(product)
     router.push({
-        path: "/floorGuide/FloorGuideInner",
+        path: "/brandGuide/BrandGuideBrand",
         query: {
-            floor: floor
+            product: product
         },
     })
 }
 </script>
 <template>
-    <div class="floor-guide">
+    <div class="product-guide">
         <div>
             <div class="header">
                 <div class="intro">BRAND GUIDE</div>
                 <div class="intro" style="--unit: 48px">品牌導覽</div>
             </div>
             <div>
-                <ul class="floor-wrapper">
-                    <li class="floor-item" v-for="floor in floorList">
-                        <button type="button" @click="clickLink(floor.floor)">
-                            <div class="floor">{{ floor.floor }}</div>
+                <ul class="product-wrapper">
+                    <li class="product-item" v-for="product in productData">
+                        <button type="button" @click="clickLink(product)">
+                            <img :src="product.image" alt="">
+                            <div class="product-name">{{ product.name }}</div>
                         </button>
                     </li>
                 </ul>
@@ -79,7 +81,7 @@ function clickLink(floor) {
     </div>
 </template>
 <style lang="scss" scoped>
-.floor-guide {
+.product-guide {
     display: flex;
     justify-content: center;
     margin-top: 48px;
@@ -96,7 +98,7 @@ function clickLink(floor) {
             letter-spacing: calc(var(--unit) * 12 / 100);
         }
     }
-    .floor-wrapper {
+    .product-wrapper {
         display: grid;
             column-gap: 0px;
             row-gap: 0px;
@@ -105,7 +107,7 @@ function clickLink(floor) {
         margin-left: -17px;
         margin-right: -17px;
         text-align: center;
-        .floor-item {
+        .product-item {
             width: 200px;
             height: 182px;
             // margin-right: 17px;
@@ -123,7 +125,10 @@ function clickLink(floor) {
                 width: 100%;
                 height: 182px;
                 background-color: transparent;
-                .floor {
+                img {
+                    width: 100%;
+                }
+                .product {
                     width: 100%;
                     display: flex;
                     justify-content: center;
@@ -132,7 +137,7 @@ function clickLink(floor) {
                     border-right: 2px solid black;
                 }
                 &:active {
-                    .floor {
+                    .product {
                         color: #E30013;
                     }
                 }

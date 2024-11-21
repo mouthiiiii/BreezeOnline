@@ -39,7 +39,7 @@ function clickShowDetail() {
 }
 
 onMounted(() => {
-    console.log(route.query)
+    console.log(route.query.product)
 })
 </script>
 <template>
