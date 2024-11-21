@@ -2,8 +2,6 @@
 import { ref, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
-import logoB200 from '../../assets/floor/logoB200.jpg'
-import logoB201 from '../../assets/floor/logoB201.jpg'
 import floorData from '../../mockon/floorData.json'
 
 const route = useRoute()
@@ -15,7 +13,7 @@ const floorDataa = {
             "name": "MOU MOU漢堡",
             "floor": "B2",
             "detail": "嚴選優質肉品、小農直送蔬果，由餐廳主廚研發的道地美式漢堡&現刨現炸MOU薯，我們相信現點現做才能「每一口MOU美味」。",
-            "logo": logoB200
+            "logo": ''
         },
         {
             "name": "樂蝦拉麵",
