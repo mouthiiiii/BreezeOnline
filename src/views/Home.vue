@@ -10,12 +10,7 @@ const modules = [Autoplay];
 const router = useRouter();
 
 const portalList = [
-  {
-    name: '會員專區',
-    nameEn: 'MEMBERSHIP',
-    image: '',
-    link: '/MemberShip'
-  },
+
   {
     name: '微風精品線上',
     nameEn: 'BREEZEONLINE SHOP NOW',
@@ -64,10 +59,20 @@ function clickLink(path) {
         </swiper-slide>
       </swiper>
       <ul class="portal">
-        <li v-for="portal in portalList">
-          <button type="button" @click="clickLink(portal.link)">
-            <div class="name">{{ portal.name }}</div>
-            <div class="name-en">{{ portal.nameEn }}</div>
+        <li>
+          <button  class="rect" type="button" @click="clickLink(portalList[0].link)">
+            <div class="name">{{ portalList[0].name }}</div>
+            <div class="name-en">{{ portalList[0].nameEn }}</div>
+          </button>
+        </li>
+        <li>
+          <button class="square" type="button" @click="clickLink(portalList[1].link)">
+            <div class="name">{{ portalList[1].name }}</div>
+            <div class="name-en">{{ portalList[1].nameEn }}</div>
+          </button>
+          <button class="square" type="button" @click="clickLink(portalList[2].link)">
+            <div class="name">{{ portalList[2].name }}</div>
+            <div class="name-en">{{ portalList[2].nameEn }}</div>
           </button>
         </li>
       </ul>
@@ -92,27 +97,37 @@ function clickLink(path) {
     }
   }
   .portal {
-    border: 2px solid black;
-    width: calc(100% - 56px);
-    height: calc(100vh - 1174px);
-    display: grid;
-    column-gap: 24px;
-    row-gap: 24px;
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-flow: dense;
-    background-color: #444444;
-    padding: 28px;
+    width: 100%;
+    height: calc(100vh - 1118px);
+    // display: grid;
+    // column-gap: 24px;
+    // row-gap: 24px;
+    // grid-template-columns: repeat(2, 1fr);
+    // grid-auto-flow: dense;
+    // background-color: #444444;
     li {
+      width: 100%;
+      display: flex;
       button {
         width: 100%;
         height: 100%;
         background-color: #FFFFFF;
-        border-radius: 12px;
-        box-shadow: -4px 4px 12px 0px #00000040;
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
+        &.rect {
+          width: 100%;
+          height: 353px;
+          border-bottom: 1px solid #A9A9A9;
+        }
+        &.square {
+          width: 50%;
+          height: 453px;
+          &:not(:last-of-type) {
+            border-right: 1px solid #A9A9A9;
+          }
+        }
         .name {
           font-weight: 700;
           font-size: 48px;
