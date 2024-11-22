@@ -15,7 +15,7 @@ jobs:
           node-version: '20.x'
       - run: |
           npm install
-          npm run build
+          npm run build:main
       
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v1
