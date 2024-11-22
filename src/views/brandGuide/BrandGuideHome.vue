@@ -145,7 +145,7 @@ function clickBrand(brand) {
         brand: brand,
       },
     });
-  }, 1000);
+  }, 600);
 }
 
 function onScroll() {

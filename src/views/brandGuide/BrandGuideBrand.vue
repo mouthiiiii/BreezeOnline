@@ -452,7 +452,7 @@ onMounted(() => {
   productList.value = recommendList;
   setTimeout(() => {
     animationFadeIn.value = true
-  }, 300);
+  }, 0);
 });
 </script>
 <template>
