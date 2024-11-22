@@ -224,8 +224,10 @@ onBeforeUnmount(() => {
           </div>
           <img
             :class="{
-              animation_fadeoutright:
+              animation_fadeout:
                 activeBrand !== 'no-active' && activeBrand !== brand,
+              animation_moveright:
+                activeBrand === brand,
             }"
             :src="arrowBrand"
             alt=""
@@ -323,8 +325,11 @@ onBeforeUnmount(() => {
         .animation_fadeoutleft {
           animation: fadeOutToLeft 0.3s forwards;
         }
-        .animation_fadeoutright {
-          animation: fadeOutToRight 0.3s forwards;
+        .animation_fadeout {
+          animation: fadeOut 0.3s forwards;
+        }
+        .animation_moveright {
+          animation: moveRight 0.3s forwards;
         }
 
         @keyframes fadeInFromLeft {
@@ -347,14 +352,19 @@ onBeforeUnmount(() => {
             transform: translateX(-100px);
           }
         }
-        @keyframes fadeOutToRight {
+        @keyframes fadeOut {
           0% {
             opacity: 1;
-            transform: translateX(0);
           }
           100% {
             opacity: 0;
-            transform: translateX(100px);
+          }
+        }
+        @keyframes moveRight {
+          0% {
+            transform: translateX(0px);
+          } 100% {
+            transform: translateX(20px);
           }
         }
         img {
