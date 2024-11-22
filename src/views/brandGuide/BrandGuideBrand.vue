@@ -407,9 +407,9 @@ const route = useRoute();
 const router = useRouter();
 
 const isDetailShow = ref(false);
-const showProduct = ref('all')
-const floorGuideBrand = ref(null)
-const productList = ref([])
+const showProduct = ref("all");
+const floorGuideBrand = ref(null);
+const productList = ref([]);
 
 function getRandomItemsFromFloorData(floorData, itemCount) {
   const allItems = Object.values(floorData).flat();
@@ -426,13 +426,14 @@ function getRandomItemsFromFloorData(floorData, itemCount) {
 
 const recommendList = getRandomItemsFromFloorData(product, 6);
 
-
 function clickProduct(query) {
-  showProduct.value = query.name
-  if(showProduct.value === 'all') {
-    productList.value = recommendList
+  showProduct.value = query.name;
+  if (showProduct.value === "all") {
+    productList.value = recommendList;
   } else {
-    productList.value = recommendList.filter(product => product.name === showProduct.value)
+    productList.value = recommendList.filter(
+      (product) => product.name === showProduct.value
+    );
   }
 }
 
@@ -441,12 +442,12 @@ function clickShowDetail() {
 }
 
 function clickCloseActiveProduct() {
-  showProduct.value = 'all'
-  productList.value = recommendList
+  showProduct.value = "all";
+  productList.value = recommendList;
 }
 
 onMounted(() => {
-  productList.value = recommendList
+  productList.value = recommendList;
   console.log(route.query);
 });
 </script>
@@ -473,29 +474,42 @@ onMounted(() => {
         </button>
       </div>
       <div class="extra">
-        <div class="title">
-          <img :src="ImageShoppingBag" alt="" />獨家推薦
-        </div>
+        <div class="title"><img :src="ImageShoppingBag" alt="" />獨家推薦</div>
         <ul class="brand-wrapper">
-          <li :style="{ display: showProduct === 'all' ? 'flex' : showProduct === recommend.name ?  'flex' : 'none'}" v-for="recommend in recommendList">
+          <li
+            :style="{
+              width:
+                showProduct === 'all'
+                  ? 'auto'
+                  : showProduct === recommend.name
+                  ? 'auto'
+                  : '0',
+            }"
+            v-for="recommend in recommendList"
+          >
             <button
               class="brand-link"
-              :class="{ 'active': showProduct === recommend.name }"
+              :class="{ active: showProduct === recommend.name }"
               type="button"
               @click="clickProduct(recommend)"
             >
-              <img :src="recommend.image" alt="" />
+              <img :style="{ border: showProduct !== 'all'&&showProduct !== recommend.name?'none':'1.2px solid #a9a9a9',
+                opacity: showProduct !== 'all'&&showProduct !== recommend.name? '0': '1'
+              }" :src="recommend.image" alt="" />
             </button>
-            <div class="product-intro" v-if="showProduct === recommend.name">
+            <div
+            class="product-intro"
+            :style="{ width: showProduct === recommend.name? '495px': '0',
+              transition: showProduct !== recommend.name? 'width 0s':'width .3s'
+            }"
+            >
               <div class="close-wrapper">
                 <button type="button" @click="clickCloseActiveProduct">
-                  <img :src="ImageCloseCover" alt="">
+                  <img :src="ImageCloseCover" alt="" />
                 </button>
-
               </div>
-              <div class="product-info">
+              <div class="product-info" :style="{ opacity: showProduct === recommend.name? '1':'0'}">
                 {{ recommend.name }}
-                
               </div>
             </div>
           </li>
@@ -594,32 +608,40 @@ onMounted(() => {
         li {
           display: flex;
           height: 399px;
+          transition: width 0.7s;
           .brand-link {
             width: 122.66px;
             height: 122.66px;
             background-color: transparent;
-            transition: width .3s, height .3s;
-            img {
-              width: 100%;
-              border: 1.2px solid #a9a9a9;
-            }
+            transition: width 0.3s, height 0.3s;
             &.active {
               width: 399px;
               height: 399px;
               margin-right: 24px;
             }
+            img {
+              width: 100%;
+              transition: opacity .3s;
+              transition-delay: .3s;
+            }
           }
           .product-intro {
-            width: 495px;
+            transition: width .3s;
+            overflow: hidden;
             .close-wrapper {
               display: flex;
               justify-content: end;
+              button {
+                background-color: transparent;
+              }
             }
             .product-info {
               font-size: 32px;
               font-weight: 500;
               color: #393334;
               padding-right: 10px;
+              transition: opacity .3s;
+              transition-delay: .3s;
             }
           }
         }
@@ -627,9 +649,9 @@ onMounted(() => {
     }
     .qrcode {
       margin-top: -220px;
-      transition: margin-top .3s;
+      transition: margin-top 0.3s;
       &.product-showing {
-        margin-top: 56px
+        margin-top: 56px;
       }
       .title {
         font-weight: 700;
