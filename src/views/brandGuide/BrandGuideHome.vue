@@ -407,45 +407,6 @@ const modules = [Autoplay];
 
 const router = useRouter();
 
-const productList = [
-  {
-    floor: "B2",
-  },
-  {
-    floor: "B1",
-  },
-  {
-    floor: "1F",
-  },
-  {
-    floor: "2F",
-  },
-  {
-    floor: "3F",
-  },
-  {
-    floor: "4F",
-  },
-  {
-    floor: "5F",
-  },
-  {
-    floor: "6F",
-  },
-  {
-    floor: "7F",
-  },
-  {
-    floor: "46F",
-  },
-  {
-    floor: "47F",
-  },
-  {
-    floor: "48F",
-  },
-];
-
 function clickLink(product) {
   console.log(product);
   router.push({
@@ -461,10 +422,7 @@ onMounted(() => {
 <template>
   <div class="product-guide">
     <div>
-      <div class="header">
-        <div class="intro">BRAND GUIDE</div>
-        <div class="intro" style="--unit: 48px">品牌導覽</div>
-      </div>
+      
       <div>
         <ul class="product-wrapper">
           <li class="product-item" v-for="product in product">
@@ -481,20 +439,9 @@ onMounted(() => {
 .product-guide {
   display: flex;
   justify-content: center;
-  margin-top: 48px;
   margin-left: 80px;
   margin-right: 80px;
-  .header {
-    text-align: center;
-    margin-bottom: 40px;
-    .intro {
-      --unit: 40px;
-      font-size: var(--unit);
-      font-weight: 700;
-      color: #222222;
-      letter-spacing: calc(var(--unit) * 12 / 100);
-    }
-  }
+  
   
   .swiper {
     position: fixed;

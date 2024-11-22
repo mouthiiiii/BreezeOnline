@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import QrcodeVue from "qrcode.vue";
 
 import ImageShoppingBag from "../../assets/shopping-bag.png";
 import ImageCloseCover from "../../assets/close-cover.png";
@@ -515,18 +516,24 @@ onMounted(() => {
           </li>
         </ul>
       </div>
-      <!-- <div class="qrcode" :class="{ 'product-showing': showProduct !== 'all'}">
+      <div class="qrcode" :class="{ 'product-showing': showProduct !== 'all'}">
         <div class="title">
           <img :src="ImagePhone" alt="">
           品牌線上官網連結
         </div>
-      </div> -->
+        <qrcode-vue
+          :value="route.query.link"
+          :size="120"
+          level="M"
+          foreground="black"
+          background="transparent"
+        />
+      </div>
     </div>
   </div>
 </template>
 <style lang="scss" scoped>
 .floor-guide-brand {
-  margin-top: 128px;
   margin-right: 40px;
   margin-left: 40px;
   padding-right: 40px;
