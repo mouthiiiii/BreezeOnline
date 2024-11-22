@@ -4,8 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev:main": "vite --mode main",
+    "dev:chatbot": "vite --mode chatbot",
+    "build:main": "vite build --mode main",
+    "build:chatbot": "vite build --mode chatbot",
     "preview": "vite preview"
   },
   "dependencies": {

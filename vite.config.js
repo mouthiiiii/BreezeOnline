@@ -1,8 +1,24 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import mkcert from "vite-plugin-mkcert"
+import path from 'path';
 
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [vue(), mkcert()],
-})
+export default defineConfig(({ mode }) => {
+  // 預設 root 資料夾是 src
+  let rootDir = './src';
+
+  // 根據 mode 切換 root 資料夾
+  if (mode === 'chatbot') {
+    rootDir = './src_chatbot';
+  }
+
+  return {
+    root: rootDir,
+    plugins: [vue(), mkcert()],
+    build: {
+      outDir: path.resolve(__dirname, `dist/${mode}`), // 輸出到 dist/<mode>
+      emptyOutDir: true,
+    },
+  };
+});
