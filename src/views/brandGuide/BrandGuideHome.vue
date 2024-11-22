@@ -115,12 +115,12 @@ const categoryList = [
 
 const router = useRouter();
 
-const animationFadeOut = ref(false)
+const animationFadeOut = ref(false);
 const activeCategory = ref("");
 const activeBrandList = ref([]);
 const brandWrapper = ref(null);
 const isScrollBottom = ref(false);
-const activeBrand = ref('no-active')
+const activeBrand = ref("no-active");
 
 function clickCategory(category) {
   console.log(category);
@@ -133,10 +133,10 @@ function clickCategory(category) {
 }
 
 function clickBrand(brand) {
-  console.log(brand)
-  activeBrand.value = brand
+  console.log(brand);
+  activeBrand.value = brand;
   setTimeout(() => {
-    animationFadeOut.value = true
+    animationFadeOut.value = true;
   }, 300);
   setTimeout(() => {
     router.push({
@@ -180,8 +180,10 @@ onBeforeUnmount(() => {
           <div
             class="icon-wrapper"
             :style="{
-              borderColor:
-                activeCategory === category.name ? '#67D5D9' : '#333333',
+              border:
+                activeCategory === category.name
+                  ? '4px solid #67D5D9'
+                  : '1px solid #333333',
               boxShadow:
                 activeCategory === category.name
                   ? '0px 0px 12px 0px #67D5D9'
@@ -209,14 +211,25 @@ onBeforeUnmount(() => {
         <button type="button" @click="clickBrand(brand)">
           <div
             class="brand-name"
-            :class="{ animation_fadeoutleft: activeBrand !== 'no-active' && activeBrand !== brand}"
-            :style="{ animationDelay: activeBrand === 'no-active'?`${index * 0.1}s`:'0s' }"
+            :class="{
+              animation_fadeoutleft:
+                activeBrand !== 'no-active' && activeBrand !== brand,
+            }"
+            :style="{
+              animationDelay:
+                activeBrand === 'no-active' ? `${index * 0.1}s` : '0s',
+            }"
           >
             {{ brand }}
           </div>
           <img
-          :class="{ animation_fadeoutright: activeBrand !== 'no-active' && activeBrand !== brand}"
-          :src="arrowBrand" alt="" />
+            :class="{
+              animation_fadeoutright:
+                activeBrand !== 'no-active' && activeBrand !== brand,
+            }"
+            :src="arrowBrand"
+            alt=""
+          />
         </button>
       </li>
       <div class="mask" v-if="!isScrollBottom"></div>
@@ -235,7 +248,7 @@ onBeforeUnmount(() => {
   &.opacity_0 {
     opacity: 0 !important;
   }
-  
+
   .category-wrapper {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -261,11 +274,11 @@ onBeforeUnmount(() => {
         .icon-wrapper {
           width: 115px;
           height: 115px;
-          border: 1px solid;
           border-radius: 4px;
           display: flex;
           justify-content: center;
           align-items: center;
+          box-sizing: border-box;
         }
         .category-name {
           font-family: "Noto Sans TC";
@@ -327,19 +340,21 @@ onBeforeUnmount(() => {
         @keyframes fadeOutToLeft {
           0% {
             opacity: 1;
-            transform: translateX(0)
-          } 100% {
+            transform: translateX(0);
+          }
+          100% {
             opacity: 0;
-            transform: translateX(-100px)
+            transform: translateX(-100px);
           }
         }
         @keyframes fadeOutToRight {
           0% {
             opacity: 1;
-            transform: translateX(0)
-          } 100% {
+            transform: translateX(0);
+          }
+          100% {
             opacity: 0;
-            transform: translateX(100px)
+            transform: translateX(100px);
           }
         }
         img {
@@ -359,7 +374,6 @@ onBeforeUnmount(() => {
         rgba(255, 255, 255, 0) 0%,
         #ffffff 100%
       );
-
     }
   }
   button {
