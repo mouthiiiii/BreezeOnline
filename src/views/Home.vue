@@ -129,12 +129,14 @@ function clickLink(path) {
           }
         }
         .name {
+          font-family: "SourceHanSerifTC";
           font-weight: 700;
           font-size: 48px;
           letter-spacing: 9.6px;
           color: #333333;
         }
         .name-en {
+          font-family: "SourceHanSerifTC";
           font-weight: 500;
           font-size: 36px;
           letter-spacing: 1.44px;

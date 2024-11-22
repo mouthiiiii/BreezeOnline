@@ -64,17 +64,21 @@ onUnmounted(() => {
     .local-time {
         min-width: 382px;
         height: 60px;
-        font-family: Noto Sans TC Medium;
+        font-family: "Noto Sans TC";
         font-weight: 500;
         display: flex;
         justify-content: space-around;
         align-items: center;
 
         .time {
+            font-family: "SourceHanSerifTC";
+            font-weight: 600;
             font-size: 64px;
         }
 
         .date {
+            font-family: "SourceHanSerifTC";
+            font-weight: 600;
             font-size: 32px;
             line-height: 32px;
         }

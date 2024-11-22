@@ -539,6 +539,7 @@ onMounted(() => {
   padding-right: 40px;
   padding-left: 40px;
   width: 920px;
+  height: 1440px;
   max-height: calc(100vh - 480px);
   overflow: auto;
   .logo-wrapper {
@@ -548,7 +549,6 @@ onMounted(() => {
     overflow-y: hidden;
     border: 1px solid #a9a9a9;
     box-sizing: border-box;
-    border-radius: 12px;
     img {
       width: 100%;
     }
@@ -558,12 +558,14 @@ onMounted(() => {
       margin-top: 36px;
       margin-bottom: 48px;
       .title {
+        font-family: "SourceHanSerifTC";
         font-weight: 700;
         font-size: 48px;
         color: #303030;
         margin-bottom: 36px;
       }
       pre {
+        font-family: "Noto Sans TC";
         font-weight: 500;
         font-size: 32px;
         line-height: 50px;
@@ -574,7 +576,7 @@ onMounted(() => {
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 3;
         overflow: hidden;
-        margin-bottom: 16px;
+        margin-bottom: 8px;
       }
       .show_all_detail {
         -webkit-line-clamp: 100 !important;
@@ -597,6 +599,7 @@ onMounted(() => {
     }
     .extra {
       .title {
+        font-family: "SourceHanSerifTC";
         font-weight: 700;
         font-size: 32px;
         color: #222222;
@@ -661,6 +664,7 @@ onMounted(() => {
         margin-top: 56px;
       }
       .title {
+        font-family: "SourceHanSerifTC";
         font-weight: 700;
         font-size: 32px;
         color: #222222;

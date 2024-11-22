@@ -88,10 +88,13 @@ onUnmounted(() => {
   .intro {
     --unit: 48px;
     font-size: var(--unit);
+    font-family: "SourceHanSerifTC";
     font-weight: 500;
     letter-spacing: calc(var(--unit) * 12 / 100);
   }
   .note {
+    font-family: "SourceHanSerifTC";
+    font-weight: 500;
     font-size: 32px;
   }
   .btn-red {
@@ -100,7 +103,7 @@ onUnmounted(() => {
     background-color: #67D5D9;
     margin-top: 42px;
     color: #ffffff;
-    font-family: inherit;
+    font-family: "SourceHanSerifTC";
     font-weight: 900;
     &:active {
         box-shadow: 8px 8px 16px 0px #00000040 inset;

@@ -42,6 +42,10 @@ console.log(recommendList)
         <img class="airbot_info" src="../../assets/airbot_info.png" alt="" v-if="showMask">
         <img class="airbot" :class="{ animation_hide: airbotHide}" src="../../assets/airobot_right-side.png" alt="">
     </div>
+    <div class="header">
+        <div class="intro">RECOMMENDED BRAND</div>
+        <div class="intro" style="--unit: 48px">品牌推薦</div>
+      </div>
     <swiper
       class="swiper"
       :slidesPerView="2"
@@ -122,8 +126,22 @@ console.log(recommendList)
             }
         }
     }
+    .header {
+  margin-top: 48px;
+  text-align: center;
+  margin-bottom: 40px;
+  .intro {
+    --unit: 40px;
+    font-family: "SourceHanSerifTC";
+    font-weight: 700;
+    font-size: var(--unit);
+    font-weight: 700;
+    color: #222222;
+    letter-spacing: calc(var(--unit) * 12 / 100);
+  }
+}
   .swiper {
-    margin-top: 364px;
+    margin-top: 220px;
     overflow: visible;
     .swiper-slide {
       width: 570px !important;
@@ -131,7 +149,6 @@ console.log(recommendList)
       height: 786px;
       border: 4px solid #222222;
       background-color: #FFFFFF;
-      border-radius: 19.2px;
       transition: transform 0.3s;
       transition-delay: 0.1s;
       overflow: hidden;
@@ -139,11 +156,11 @@ console.log(recommendList)
         position: absolute;
         width: 162px;
         height: 68px;
-        border-radius: 0 0 19.2px 0;
-        background-color: #e30013;
+        background-color: #67D5D9;
         display: flex;
         justify-content: center;
         align-items: center;
+        font-family: "Noto Sans TC";
         font-weight: 500;
         font-size: 43.2px;
         color: #ffffff;
@@ -157,6 +174,7 @@ console.log(recommendList)
         }
       }
       .title {
+        font-family: "SourceHanSerifTC";
         font-weight: 700;
         font-size: 36px;
         letter-spacing: 5.76px;
@@ -167,7 +185,7 @@ console.log(recommendList)
         display: flex;
         justify-content: center;
         pre {
-                font-family: Noto Sans TC;
+                font-family: "Noto Sans TC";
                 font-weight: 500;
                 font-size: 28.8px;
                 line-height: 40px;
