@@ -33,7 +33,7 @@ watch(route, (newValue) => {
 </script>
 
 <template>
-  <Header v-if="route.fullPath !== '/ChatBot'" />
+  <!-- <Header v-if="route.fullPath !== '/ChatBot'" />
   <router-view />
   <div class="public-router" v-if="showPublicRouter">
     <button type="button" @click="clickLink(-1)" v-if="route.fullPath !== '/recommendation/RecommendationAnaylze'">
@@ -60,8 +60,8 @@ watch(route, (newValue) => {
     <div>
       <img :src="QRcode" alt="" />
     </div>
-  </div>
-  <!-- <ChatBot /> -->
+  </div> -->
+  <ChatBot />
 </template>
 
 <style lang="scss" scoped>

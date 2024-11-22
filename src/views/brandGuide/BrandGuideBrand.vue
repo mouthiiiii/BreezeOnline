@@ -407,6 +407,7 @@ const product = [
 const route = useRoute();
 const router = useRouter();
 
+const animationFadeIn = ref(false)
 const isDetailShow = ref(false);
 const showProduct = ref("all");
 const floorGuideBrand = ref(null);
@@ -449,11 +450,13 @@ function clickCloseActiveProduct() {
 
 onMounted(() => {
   productList.value = recommendList;
-  console.log(route.query);
+  setTimeout(() => {
+    animationFadeIn.value = true
+  }, 300);
 });
 </script>
 <template>
-  <div class="floor-guide-brand" ref="floorGuideBrand">
+  <div class="floor-guide-brand" :class="{ opacity_1: animationFadeIn }" ref="floorGuideBrand">
     <div class="logo-wrapper">
       <img :src="route.query.image" alt="" />
     </div>
@@ -542,6 +545,12 @@ onMounted(() => {
   height: 1440px;
   max-height: calc(100vh - 480px);
   overflow: auto;
+  opacity: 0;
+  transition: opacity 0.3s;
+  &.opacity_1 {
+    opacity: 1 !important;
+  }
+  
   .logo-wrapper {
     width: 100%;
     margin-bottom: 36px;
