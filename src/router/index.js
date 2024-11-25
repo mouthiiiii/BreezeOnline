@@ -36,26 +36,9 @@ const router = createRouter({
         ]
       },
       {
-        path: "/MemberShip",
-        name: "MemberShip",
-        component: () => import("../views/MemberShip.vue")
-      },
-      {
-        path: "/Product",
-        name: "Product",
-        component: () => import("../views/Product.vue"),
-        children: [
-          {
-            path: "",
-            name: "ProductHome",
-            component: () => import("../views/product/ProductHome.vue")
-          },
-          {
-            path: "/ProductInner",
-            name: "ProductInner",
-            component: () => import("../views/product/ProductInner.vue")
-          }
-        ]
+        path: "/BreezeonlineShopNow",
+        name: "BreezeonlineShopNow",
+        component: () => import("../views/BreezeonlineShopNow.vue")
       },
       {
         path: "/Recommendation",

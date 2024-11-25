@@ -18,7 +18,7 @@ const portalList = [
     name: "微風精品線上",
     nameEn: "BREEZEONLINE SHOP NOW",
     image: BreezonlineShopNow,
-    link: "",
+    link: "/BreezeonlineShopNow",
   },
   {
     name: "品牌導覽",
