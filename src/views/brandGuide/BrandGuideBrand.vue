@@ -407,7 +407,7 @@ const product = [
 const route = useRoute();
 const router = useRouter();
 
-const animationFadeIn = ref(false)
+const animationFadeIn = ref(false);
 const isDetailShow = ref(false);
 const showProduct = ref("all");
 const floorGuideBrand = ref(null);
@@ -451,12 +451,16 @@ function clickCloseActiveProduct() {
 onMounted(() => {
   productList.value = recommendList;
   setTimeout(() => {
-    animationFadeIn.value = true
+    animationFadeIn.value = true;
   }, 0);
 });
 </script>
 <template>
-  <div class="floor-guide-brand" :class="{ opacity_1: animationFadeIn }" ref="floorGuideBrand">
+  <div
+    class="floor-guide-brand"
+    :class="{ opacity_1: animationFadeIn }"
+    ref="floorGuideBrand"
+  >
     <div class="logo-wrapper">
       <img :src="route.query.image" alt="" />
     </div>
@@ -497,31 +501,48 @@ onMounted(() => {
               type="button"
               @click="clickProduct(recommend)"
             >
-              <img :style="{ border: showProduct !== 'all'&&showProduct !== recommend.name?'none':'1.2px solid #a9a9a9',
-                opacity: showProduct !== 'all'&&showProduct !== recommend.name? '0': '1'
-              }" :src="recommend.image" alt="" />
+              <img
+                :style="{
+                  border:
+                    showProduct !== 'all' && showProduct !== recommend.name
+                      ? 'none'
+                      : '1.2px solid #a9a9a9',
+                  opacity:
+                    showProduct !== 'all' && showProduct !== recommend.name
+                      ? '0'
+                      : '1',
+                }"
+                :src="recommend.image"
+                alt=""
+              />
             </button>
             <div
-            class="product-intro"
-            :style="{ width: showProduct === recommend.name? '495px': '0',
-              transition: showProduct !== recommend.name? 'width 0s':'width .3s'
-            }"
+              class="product-intro"
+              :style="{
+                width: showProduct === recommend.name ? '495px' : '0',
+                transition:
+                  showProduct !== recommend.name ? 'width 0s' : 'width .3s',
+                transitionDelay: showProduct !== recommend.name ? '0s' : '.3s',
+              }"
             >
               <div class="close-wrapper">
                 <button type="button" @click="clickCloseActiveProduct">
                   <img :src="ImageCloseCover" alt="" />
                 </button>
               </div>
-              <div class="product-info" :style="{ opacity: showProduct === recommend.name? '1':'0'}">
+              <div
+                class="product-info"
+                :style="{ opacity: showProduct === recommend.name ? '1' : '0' }"
+              >
                 {{ recommend.name }}
               </div>
             </div>
           </li>
         </ul>
       </div>
-      <div class="qrcode" :class="{ 'product-showing': showProduct !== 'all'}">
+      <div class="qrcode" :class="{ 'product-showing': showProduct !== 'all' }">
         <div class="title">
-          <img :src="ImagePhone" alt="">
+          <img :src="ImagePhone" alt="" />
           品牌線上官網連結
         </div>
         <qrcode-vue
@@ -550,7 +571,7 @@ onMounted(() => {
   &.opacity_1 {
     opacity: 1 !important;
   }
-  
+
   .logo-wrapper {
     width: 100%;
     margin-bottom: 36px;
@@ -593,10 +614,11 @@ onMounted(() => {
       .intro-btn {
         width: 200px;
         height: 40px;
-        border-radius: 56px;
-        background-color: #e0e0e0;
+        font-family: "Noto Sans TC";
         font-size: 32px;
-        color: #666666;
+        font-weight: 500;
+        background-color: transparent;
+        color: #797979;
         font-weight: 500;
         display: flex;
         justify-content: center;
@@ -624,10 +646,27 @@ onMounted(() => {
         justify-content: space-between;
         width: 100%;
         overflow-x: hidden;
+        @for $i from 1 through 6 { // 假设最多有 10 个 li
+          li:nth-child(#{$i}) {
+            animation-delay: #{($i - 1) * 0.1}s; // 每个索引间隔 0.1s
+          }
+        }
         li {
           display: flex;
           height: 399px;
           transition: width 0.7s;
+          transform: scale(.3);
+          opacity: 0;
+          animation: largeIn 0.3s forwards;
+          @keyframes largeIn {
+            0% {
+              transform: scale(.3);
+              opacity: 0;
+            } 100% {
+              transform: scale(1);
+              opacity: 1;
+            }
+          }
           .brand-link {
             width: 122.66px;
             height: 122.66px;
@@ -640,12 +679,11 @@ onMounted(() => {
             }
             img {
               width: 100%;
-              transition: opacity .3s;
-              transition-delay: .3s;
+              transition: opacity 0.3s;
+              transition-delay: 0.3s;
             }
           }
           .product-intro {
-            transition: width .3s;
             overflow: hidden;
             .close-wrapper {
               display: flex;
@@ -659,8 +697,8 @@ onMounted(() => {
               font-weight: 500;
               color: #393334;
               padding-right: 10px;
-              transition: opacity .3s;
-              transition-delay: .3s;
+              transition: opacity 0.3s;
+              transition-delay: 0.3s;
             }
           }
         }

@@ -300,6 +300,7 @@ onBeforeUnmount(() => {
     margin-top: 40px;
     &::-webkit-scrollbar {
       width: 0px;
+      display: none;
     }
     .brand-item {
       width: 100%;
