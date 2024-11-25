@@ -70,7 +70,7 @@ onUnmounted(() => {
   video {
     // width: 100%;
     height: 100%;
-    margin-left: -185px;
+    margin-left: -180px;
     rotate: 90deg;
   }
 }

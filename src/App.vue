@@ -27,8 +27,9 @@ function clickLink(path) {
 }
 
 watch(route, (newValue) => {
-  console.log(newValue.fullPath)
-  showPublicRouter.value = newValue.fullPath !== "/" && newValue.fullPath !== "/ChatBot";
+  console.log(newValue.fullPath);
+  showPublicRouter.value =
+    newValue.fullPath !== "/" && newValue.fullPath !== "/ChatBot";
 });
 </script>
 
@@ -36,15 +37,28 @@ watch(route, (newValue) => {
   <Header v-if="route.fullPath !== '/ChatBot'" />
   <router-view />
   <div class="public-router" v-if="showPublicRouter">
-    <button type="button" @click="clickLink(-1)" v-if="route.fullPath !== '/recommendation/RecommendationAnaylze'">
+    <button
+      type="button"
+      @click="clickLink(-1)"
+      v-if="route.fullPath !== '/recommendation/RecommendationAnaylze'"
+    >
       <img :src="previousIcon" alt="" />
     </button>
-    <span class="divider" v-if="route.fullPath !== '/recommendation/RecommendationAnaylze'"></span>
+    <span
+      class="divider"
+      v-if="route.fullPath !== '/recommendation/RecommendationAnaylze'"
+    ></span>
     <button type="button" @click="clickLink('/')">
       <img :src="home" alt="" />
     </button>
   </div>
-  <div class="footer" v-if="route.fullPath === '/' || route.fullPath === '/recommendation/RecommendationAnaylze'">
+  <div
+    class="footer"
+    v-if="
+      route.fullPath === '/' ||
+      route.fullPath === '/recommendation/RecommendationAnaylze'
+    "
+  >
     <div>
       <img :src="airobot" alt="" />
     </div>
@@ -73,7 +87,7 @@ watch(route, (newValue) => {
   display: flex;
   align-items: center;
   height: 100px;
-  background-color: #84DADE;
+  background-color: #84dade;
   .divider {
     height: 48px !important;
     border-right: 2px solid #ffffff99;
