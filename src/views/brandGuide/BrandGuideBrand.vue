@@ -522,7 +522,6 @@ onMounted(() => {
                 width: showProduct === recommend.name ? '495px' : '0',
                 transition:
                   showProduct !== recommend.name ? 'width 0s' : 'width .3s',
-                transitionDelay: showProduct !== recommend.name ? '0s' : '.3s',
               }"
             >
               <div class="close-wrapper">
