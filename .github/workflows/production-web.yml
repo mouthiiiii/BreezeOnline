@@ -1,0 +1,15 @@
+name: breeze-web-edge workflow
+
+on:
+  push:
+    branches: 
+      - web-production
+
+jobs:
+  deploy:
+    runs-on: breeze-edge
+    steps:
+    - uses: actions/checkout@v2  
+    - name: Deployment
+      run: |
+        ./scripts/build_web.sh
