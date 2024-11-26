@@ -1,408 +1,1364 @@
 <script setup>
 import { onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import QrcodeVue from "qrcode.vue";
 
 import ImageShoppingBag from "../../assets/shopping-bag.png";
 import ImageCloseCover from "../../assets/close-cover.png";
-import ImagePhone from "../../assets/phone.png";
 
-import product001 from "../../assets/product/001.jpg";
-import product002 from "../../assets/product/002.jpg";
-import product003 from "../../assets/product/003.jpg";
-import product004 from "../../assets/product/004.jpg";
-import product005 from "../../assets/product/005.jpg";
-import product006 from "../../assets/product/006.jpg";
-import product007 from "../../assets/product/007.jpg";
-import product008 from "../../assets/product/008.jpg";
-import product009 from "../../assets/product/009.jpg";
-import product010 from "../../assets/product/010.jpg";
-import product011 from "../../assets/product/011.jpg";
-import product012 from "../../assets/product/012.jpg";
-import product013 from "../../assets/product/013.jpg";
-import product014 from "../../assets/product/014.jpg";
-import product015 from "../../assets/product/015.jpg";
-import product016 from "../../assets/product/016.jpg";
-import product017 from "../../assets/product/017.jpg";
-import product018 from "../../assets/product/018.jpg";
-import product019 from "../../assets/product/019.jpg";
-import product020 from "../../assets/product/020.jpg";
-import product021 from "../../assets/product/021.jpg";
-import product022 from "../../assets/product/022.jpg";
-import product023 from "../../assets/product/023.jpg";
-import product024 from "../../assets/product/024.jpg";
-import product025 from "../../assets/product/025.jpg";
-import product026 from "../../assets/product/026.jpeg";
-import product027 from "../../assets/product/027.jpg";
-import product028 from "../../assets/product/028.jpg";
-import product029 from "../../assets/product/029.jpg";
-import product030 from "../../assets/product/030.jpg";
-import product031 from "../../assets/product/031.jpg";
-import product032 from "../../assets/product/032.jpg";
-import product033 from "../../assets/product/033.jpg";
-import product034 from "../../assets/product/034.jpg";
-import product035 from "../../assets/product/035.jpg";
-import product036 from "../../assets/product/036.jpg";
-import product037 from "../../assets/product/037.jpg";
-import product038 from "../../assets/product/038.jpg";
-import product039 from "../../assets/product/039.jpeg";
-import product040 from "../../assets/product/040.jpg";
-import product041 from "../../assets/product/041.jpg";
-import product042 from "../../assets/product/042.jpg";
-import product043 from "../../assets/product/043.jpg";
-import product044 from "../../assets/product/044.jpg";
-import product045 from "../../assets/product/045.jpg";
-import product046 from "../../assets/product/046.jpg";
-import product047 from "../../assets/product/047.jpg";
-import product048 from "../../assets/product/048.jpg";
-import product049 from "../../assets/product/049.jpg";
-import product050 from "../../assets/product/050.jpg";
+import AcneStudiosKids from "../../assets/brand/Acne-Studios-Kids.jpg";
+import AlexanderMcQueen from "../../assets/brand/Alexander-McQueen.jpg";
+import AMIParis from "../../assets/brand/AMI-Paris.jpg";
+import Aquascutum from "../../assets/brand/Aquascutum.jpg";
+import AspinalOfLondon from "../../assets/brand/Aspinal-of-London.jpg";
+import Balenciaga from "../../assets/brand/Balenciaga.jpg";
+import BERBRICK from "../../assets/brand/BE@RBRICK.jpg";
+import BreezeBeauty from "../../assets/brand/BreezeBeauty.jpg";
+import BurberryKids from "../../assets/brand/Burberry-kids.jpg";
+import BURBERRY from "../../assets/brand/BURBERRY.jpg";
+import ByersChoice from "../../assets/brand/Byer_s-Choice.jpg";
+import Celine from "../../assets/brand/Celine.jpg";
+import CHANEL from "../../assets/brand/CHANEL.jpg";
+import DolceGabbanaKids from "../../assets/brand/Dolce&Gabbana-Kids.jpg";
+import EvaSolo from "../../assets/brand/Eva-solo.jpg";
+import FENDIKids from "../../assets/brand/FENDI-Kids.jpg";
+import Hermes from "../../assets/brand/Hermes.jpg";
+import HumanMade from "../../assets/brand/Human-Made.jpg";
+import Jacquemus from "../../assets/brand/Jacquemus.jpg";
+import Moncler from "../../assets/brand/Moncler.jpg";
+import NIKE from "../../assets/brand/NIKE.jpg";
+import OffWhiteKids from "../../assets/brand/Off-White KIDS.jpg";
+import OffWhite from "../../assets/brand/Off-White.jpg";
+import SCAB from "../../assets/brand/S.CAB.jpg";
+import SelfPortrait from "../../assets/brand/Self-portrait.jpg";
+import SergioRossi from "../../assets/brand/Sergio-Rossi--.jpg";
+import Spiegelau from "../../assets/brand/Spiegelau.jpg";
+import StellaMcCartney from "../../assets/brand/Stella-McCartney.jpg";
+import Stelton from "../../assets/brand/Stelton.jpg";
+import Supreme from "../../assets/brand/Supreme.jpg";
+import ToyoSasaki from "../../assets/brand/Toyo-Sasaki.jpg";
+import VEJA from "../../assets/brand/VEJA.jpg";
+import VivienneWestwood from "../../assets/brand/Vivienne-Westwood.jpg";
+import VOODOOMOI from "../../assets/brand/VÖODÖOMÖI.jpg";
+import YoungVersaceKids from "../../assets/brand/Young-Versace-Kids.jpg";
+import RAMPIECEPLUS from "../../assets/brand/孫麥傑｜RAM-PIECE-PLUS.jpg";
+import KuansLiving from "../../assets/brand/寬庭-Kuan_s-Living.jpg";
 
-const product = [
-  {
-    name: "AVEDA 木質髮梳24.8X8.6cm-大",
-    intro:
-      "每個人都應該擁有的一把好梳子，一把擁有多種功用，並可按摩頭皮，輕鬆完成造型需求。<br><br>產品功效:按摩頭皮，梳理髮絲。<br>適用髮質:所有髮質，長、短髮皆適用。<br><br>使用方法:<br>梳針排列設計，橫梳時可牢牢抓緊頭髮，讓吹風造型更好上手。<br>直梳時可輕鬆化解糾結，避免拉扯造成髮絲受損。",
-    link: "https://www.breezeonline.com/product/7770/54220",
-    image: product001,
-  },
-  {
-    name: "Aesop Tacit 悟香水 50ml_P",
-    intro:
-      "香水加入大量羅勒調配，並散發出陣陣柑橘清香，極具鮮明的現代感，令人感到活力充沛，精神振奮。<br><br>前調:日本香橙、羅勒、丁香<br>中調:迷迭香、薄荷、甜茴香<br>後調:雪松、岩蘭草之心、琥珀",
-    link: "https://www.breezeonline.com/product/7772/54192",
-    image: product002,
-  },
-  {
-    name: "CHANEL N5 L'EAU清新晨露淡香水 50ml",
-    intro:
-      "-經典香氛傳奇之作CHANEL N°5衍伸創作<br>-清新脫俗且優雅迷人的活力香氛<br>-隨時隨地都能散發清新迷人魅力<br>經典地位無可取代的當代香氛傳奇之作CHANEL N°5，融匯當代的靈魂，創作出嶄新N°5 L’EAU清新晨露淡香水，清新脫俗又優雅迷人的活力香氛，搭配極致簡約的包裝設計， 是現代女性獨一無二的美麗首選。<br>富質感的外盒上留有品牌經典浮雕，圓角玻璃瓶身的線條與輪廓不僅傳達香奈兒品牌的理念，也融入現代香水美學的概念。",
-    link: "https://www.breezeonline.com/product/7416/67306",
-    image: product003,
-  },
-  {
-    name: "Dior 迪奧 J'Adore 真我宣言淡香水 50ml_P",
-    intro:
-      "J'adore 淡香水是一款沐浴在金燦光芒中的香水。<br>燦爛的花束香調核心來自法國南部格拉斯瓦洛里地區的花中瑰寶格拉斯橙花。迪奧首席調香師 François Demachy把兒時於格拉斯回憶中的苦橙樹林化為香氣，更珍稀甜美。",
-    link: "https://www.breezeonline.com/product/7397/48905",
-    image: product004,
-  },
-  {
-    name: "ELEMIS 隨身護膚英倫禮盒[卸妝膏50g+洗面乳30ml+潔膚片14片+飾底乳60ml+晚霜15ml+化妝包]_P",
-    intro:
-      "該系列提供客戶喜愛的日常護理。附贈獨家ELEMIS旅行包，可存放您最愛的美容產品。",
-    link: "https://www.breezeonline.com/product/7771/57659",
-    image: product005,
-  },
-  {
-    name: "Guerlain 嬌蘭 花草水語 沐光沁檸淡香水 Bergamote calabria 125ml_P",
-    intro:
-      "繽紛熱情的夏日氣息<br>在聚光燈下，佛手柑被小荳蔻、粉紅胡椒和生薑調味，被苦橙葉檸檬加熱，並被白麝香包圍。<br><br>香 調： 柑橘調<br>前 味： 綠色調、粉紅胡椒、香檸皮<br>中 味： 小荳蔻、苦橙葉、薑、香檸檬果<br>後 味： 白麝香、琥珀香草",
-    link: "https://www.breezeonline.com/product/8251/54212",
-    image: product006,
-  },
-  {
-    name: "LArtisan Parfumeur 阿蒂仙之香 東方系列 小香禮盒四入組(5mlX4)[專屬你心+極致琥珀+阿瓦德沉香+精緻黑咖啡]_P",
-    intro:
-      "阿蒂仙之香，東方系列，收錄四種不同人氣經典香味，將法式韻味盡收其中。<br>Timbuktu 專屬你心<br> 前調：粉紅胡椒 芒果 小荳蔻<br> 中調：紙莎草 焚香 卡羅花<br> 基調：廣藿香 安息香脂 香根草 沒藥<br><br> L’Eau Ambre Extreme 極致琥珀<br> 前調： 荳蔻、胡椒<br> 中調： 夜來香、邁索爾檀香<br> 基調： 香草、琥珀、麝香<br><br> Al Oudh 阿瓦德沉香<br> 前調：小荳蔻 粉紅胡椒 葛縷子 大棗 橙花 乾果<br> 中調：鳶尾花 橙花油 藏紅花 焚香 玫瑰 沉香(烏木) 皮革<br> 基調：檀香木 廣藿香 雪松 零陵香豆 香草 沒藥 麝貓香 麝香<br><br> Noir Exquis 精緻黑咖啡<br> 前調：板栗、橙子<br> 中調：橙花、咖啡、楓糖漿<br> 基調：黑檀、天芥菜、香草、零陵香豆、檀香木",
-    link: "https://www.breezeonline.com/product/7641/49460",
-    image: product007,
-  },
-  {
-    name: "LE LABO 玫瑰31 淡香精 50ml",
-    intro:
-      "LE LABO 香水「玫瑰 31」有著與眾不同的玫瑰香氣。在擁有柔美浪漫特質的格拉斯玫瑰中，加入了辛香、木香和大量的麝香，賦予這瓶香水更加迷人的特質。從原本女性特質較強的玫瑰味轉為充滿陽剛又醉人的氣質。讓玫瑰香水擺脫原本只有女性可以使用的既定印象，是瓶不管男女生都可以使用的玫瑰調香水。<br><br>Le Labo的Rose 31絕對不是大眾印象中的玫瑰香，雖然名為Rose，但玫瑰味沒有那麼的單一與突出，比較偏向是中性溫潤木質調混玫瑰的香味，所以常常第一次聞的人都不會直覺它是玫瑰調製的香水，而且每個人穿上它，所呈現出的味道也略微不同。Rose 31顛覆了玫瑰一貫的印象，不溫柔婉約反而是酷酷的感覺，由玫瑰搭配上小茴香的辛辣與雪松交織出略帶煙燻的氣息，不論是擴散度還是持久度都非常好，非常適合在寒冷的冬天穿上它！<br><br>前調：玫瑰 小茴香<br>中調：玫瑰 香根草 雪松<br>後調：麝香 癒創木 乳香 岩薔薇 沉香",
-    link: "https://www.breezeonline.com/product/7767/58930",
-    image: product008,
-  },
-  {
-    name: "Tom Ford 私人調香系列-東方玫瑰淡香精 Rose DE Chine 50ml_P",
-    intro:
-      "以頂級玫瑰精油、玫瑰原精作為起點。<br><br>主香調為頂級玫瑰精油、玫瑰原精、雲南黃牡丹、快樂鼠尾草、零陵香豆、岩玫瑰，是款帶有野性氣息和煙霧繚繞的性感玫瑰香調。",
-    link: "https://www.breezeonline.com/product/8290/62401",
-    image: product009,
-  },
-  {
-    name: "Tamburins 貝殼香氛護手霜 VEIN 15ML _P",
-    intro:
-      "精品級「貝殼香氛護手霜」清爽膏狀質地。<br><br>香調 : 月桂葉、鈴蘭、鑲邊皮革。<br><br>使用方法：取適量塗抹於手部肌膚。",
-    link: "https://www.breezeonline.com/product/8565/54902",
-    image: product010,
-  },
-  {
-    name: "MARVIS 牙膏旅行組 黑盒(25ml*7)",
-    intro:
-      "專業的配方和高級的質感而被譽為「牙膏中的愛馬仕」<br>在保留經典薄荷配方的基礎上研發出了七種不同功能和口味的牙膏<br>產品包裝設計也打造出專屬於 Marvis 的復古高級<br>口味<br>經典薄荷 -綠色-最為經典的口味，薄荷的味道<br>肉桂薄荷 -紅色-肉桂的異國甜味，混和薄荷<br>茴香薄荷 -淺藍綠色-茴香的迷人和辛辣風味與涼爽的薄荷結合 <br>生薑薄荷(甜薑薄荷) -橘色-薄荷經典甜味與生薑的微辣混合<br>藍色海洋 -藍色-淡淡的清涼甜美薄荷味，帶來海洋清新的感受<br>甘草薄荷 -黑色-甘草帶點苦甜而大膽的口味，和清爽的薄荷結合<br>亮白薄荷 -銀色-助於牙齒自然亮白，涼爽薄荷的味道留下持久的清新感<br>",
-    link: "https://www.breezeonline.com/product/9773/69952",
-    image: product011,
-  },
-  {
-    name: "Molton Brown 花果香調沐浴組合 (50mlX4)",
-    intro:
-      "為您的晚餐客人準備的一個華麗驚喜；以經典的花香水果香氛系列中的標誌性沐浴露來交替擺放座位。我們在彩袋、外包裝盒和底部標籤紙上使用了100％回收材料，以及45％回收塑料製成的緞帶。<br><br>媚惑大黃玫瑰沐浴膠 50ml<br>塞維亞苦橙沐浴膠 50ml<br>聖境花舞沐浴膠 50ml<br>韶光花水沐浴膠 50ml",
-    link: "https://www.breezeonline.com/product/7344/54720",
-    image: product012,
-  },
-  {
-    name: "BURBERRY Kids 徽標圖案羊毛嬰兒毯",
-    intro:
-      "柔軟的羊毛嬰兒毯，飾有生動的提花梭織徽標圖案，並飾有對比色條紋。本產品 100% 的羊毛來源可靠。",
-    link: "https://www.breezeonline.com/product/3470/46432",
-    image: product013,
-  },
-  {
-    name: "FENDI Kids FF logo 印花羊毛毯",
-    intro:
-      "採用柔軟的棉與喀什米爾羊毛絨混紡材質編織而成，帶來無與倫比的舒適感，讓寶寶在溫暖的包裹中感受極致的柔軟呵護。兩面均印有 FENDI 標誌性的 FF 字母圖案，為這款毯子增添了品牌獨有的時尚氣息，讓它成為不僅實用也非常精緻的單品。無論是日常使用還是外出攜帶，這款毛毯都是為寶寶準備的理想選擇，讓媽媽們輕鬆展現品味與質感。這是結合奢華與舒適的完美嬰兒用品。<br>滿版 FF logo 印花送禮推薦保暖矩形",
-    link: "https://www.breezeonline.com/product/7729/69157",
-    image: product014,
-  },
-  {
-    name: "YOUNG VERSACE Kids 巴洛克印花媽媽包",
-    intro:
-      "巴洛克印花媽媽包<br><br>商品描述:<br>巴洛克印花<br>黃色<br>包款<br>可調節肩帶<br>義大利製造",
-    link: "https://www.breezeonline.com/product/4319/49507",
-    image: product015,
-  },
-  {
-    name: "FENDI Kids 鏤空條紋襯衫洋裝",
-    intro:
-      "鏤空條紋襯衫洋裝<br><br>產品敘述:粉色腰部鏤空FF logo 腰帶裝飾鈕扣開合logo 字樣刺繡",
-    link: "https://www.breezeonline.com/product/7769/66140",
-    image: product016,
-  },
-  {
-    name: "Moncler Enfant Kids 紅色連帽外套",
-    intro: "紅色連帽外套<br>產品敘述:logo紅色",
-    link: "https://www.breezeonline.com/product/7959/70917",
-    image: product017,
-  },
-  {
-    name: "Young Versace Kids 巴洛克印花拼接連帽外套",
-    intro: "巴洛克印花拼接連帽外套<br>巴洛克印花拼接設計連帽螺紋正面插式口袋",
-    link: "https://www.breezeonline.com/product/3508/65474",
-    image: product018,
-  },
-  {
-    name: "ASSOULINE_Louis Vuitton Manufactures",
-    intro:
-      "以專為本書拍攝的照片為特色，展示了路易威登工作室的非凡位置和建築。<br>通過路易威登的創作（行李箱、包袋、香水、手錶、鞋履、高級珠寶和成衣）展現才華非凡的工匠，同時將創始人的技術和技藝帶入二十一世紀。本書獻給這些工作室和在那裡工作鼓舞人心的人們。",
-    link: "https://www.breezeonline.com/product/5306/29600",
-    image: product019,
-  },
-  {
-    name: "Alexander McQueen 休閒鞋 運動鞋 經典小白鞋",
-    intro: "Alexander McQueen 百搭休閒鞋 運動鞋",
-    link: "https://www.breezeonline.com/product/9410/67287",
-    image: product020,
-  },
-  {
-    name: "VEJA 休閒鞋 運動鞋 經典小白鞋",
-    intro: "VEJA 百搭休閒鞋 運動鞋 奶油底  ",
-    link: "https://www.breezeonline.com/product/9410/67290",
-    image: product021,
-  },
-  {
-    name: "Serve醒酒器+酒杯組",
-    intro:
-      "Spiegelau秉承德國嚴謹的生產製造工藝，每一只無鉛水晶玻璃杯，作工精良，杯口以雷射切割，平滑如絲。<br><br>Spiegelau — 傲立世界五百年的德國頂級酒器擁有500年歷史的無鉛酒具品牌Spiegelau，起源於德國巴伐利亞的一個古老玻璃製造區，最早被提及於1521年Erasmus Mospurger先生的遺囑裡，當時是為歐洲皇室宮廷製造精美鏡子的玻璃工廠。19世紀初，在經歷工廠重建與現代化革新後，開始以頂尖水晶玻璃工藝著稱。Spiegelau至今仍保留傳統匠人手工玻璃吹管技術，並以現代化生產結合卓越設計，打造出形制優美、晶瑩透亮的水晶玻璃杯。傑出的產品品質讓Spiegelau一直傲立於最頂尖的酒杯品牌之列，並享有「酒杯中的賓士」美譽。在2004年由Riedel glass works納入集團中的一員。",
-    link: "https://www.breezeonline.com/product/6580/52554",
-    image: product022,
-  },
-  {
-    name: "Milano水晶玻璃碗5入禮盒組",
-    intro:
-      "秉承德國嚴謹的生產製造工藝，每一只無鉛水晶玻璃杯，作工精良，杯口以雷射切割，平滑如絲。",
-    link: "https://www.breezeonline.com/product/9147/61120",
-    image: product023,
-  },
-  {
-    name: "Adina Prestige勃根地紅酒杯 2入禮盒-615ml",
-    intro:
-      "．完全滿足不同酒款與各種餐飲場合<br>．專利技術的白金製程堅硬耐用<br>．德國LGA認證，安心使用洗碗機",
-    link: "https://www.breezeonline.com/product/9108/61152",
-    image: product024,
-  },
-  {
-    name: "Arabesque雕花水瓶-1100ml",
-    intro:
-      "．完全滿足不同酒款與各種餐飲場合<br>．專利技術的白金製程堅硬耐用<br>．德國LGA認證，安心使用洗碗機",
-    link: "https://www.breezeonline.com/product/9108/61196",
-    image: product025,
-  },
-  {
-    name: "Spah堆疊水杯2入組/灰/210ml",
-    intro:
-      "TSG 主要以生產營業用的玻璃器皿為主，其生產的各式機器製的強化玻璃杯酒杯玻璃盤等因耐撞力佳以及破損率低，而受到世界各國的喜愛及認證<br>Toyo-Sasaki Glass（東洋佐佐木玻璃）成立於 2004 年，是由「東洋玻璃」的家庭用品部門與「佐佐木玻璃」合併而成，兩者皆擁有百年歷史。結合了悠久的傳統技術與廣泛的銷售網絡，使 TSG 成為日本最大的玻璃器皿製造商，並標誌著日本玻璃器皿行業的新篇章",
-    link: "https://www.breezeonline.com/product/6580/40123",
-    image: product026,
-  },
-  {
-    name: "和心對杯組 285ml",
-    intro:
-      "小巧的杯身造型，加上粉嫩的櫻花紋樣飄飛其上；約杯壁1/2處包覆霧面質地，為視覺帶來一種霜冷清涼之感。趁著好天氣，在微風徐徐的庭園空間中啜飲冰涼，不用飛日本，也能體驗一段日式的浪漫。",
-    link: "https://www.breezeonline.com/product/9108/61227",
-    image: product027,
-  },
-  {
-    name: "琥珀啤酒對杯組 360ml",
-    intro:
-      "TSG 主要以生產營業用的玻璃器皿為主，其生產的各式機器製的強化玻璃杯酒杯玻璃盤等因耐撞力佳以及破損率低，而受到世界各國的喜愛及認證<br>Toyo-Sasaki Glass（東洋佐佐木玻璃）成立於 2073 年，是由「東洋玻璃」的家庭用品部門與「佐佐木玻璃」合併而成，兩者皆擁有百年歷史。結合了悠久的傳統技術與廣泛的銷售網絡，使 TSG 成為日本最大的玻璃器皿製造商，並標誌著日本玻璃器皿行業的新篇章",
-    link: "https://www.breezeonline.com/product/6580/40174",
-    image: product028,
-  },
-  {
-    name: "啄木鳥真空保溫壺-黑-1L",
-    intro:
-      "北歐人的幸福，來自於對生活的熱愛，並展現在生活細節上。Stelton啄木鳥真空保溫壺即是北歐人生活美學的具體體現。",
-    link: "https://www.breezeonline.com/product/9108/61397",
-    image: product029,
-  },
-  {
-    name: "Amphora 真空保溫茶壺-粉紅色-1L",
-    intro:
-      "這款Stelton Amphora保溫壺，是丹麥設計師 Sebastian Holmbäck ，以古希臘用儲存陶瓶為名，汲取圓形瓶身和獨特的肩線，將其設計轉化為當代風格設計。 真空水銀玻璃內膽保溫保冰四季皆宜，盛入95°C 熱水，16小時候仍有62°C ，保溫效果優異。盛入5°C冰水，24小時候僅上升10°C，隨時飲用透心涼。",
-    link: "https://www.breezeonline.com/product/9108/61404",
-    image: product030,
-  },
-  {
-    name: "Nordic Kitchen不鏽鋼雙耳湯鍋D20cm-附蓋",
-    intro:
-      "丹麥百年工藝，居家精品象徵，想簡單料理一份蔬菜、調味醬汁、甚至是一顆雞蛋，不鏽鋼單手鍋是最好的選擇",
-    link: "https://www.breezeonline.com/product/9107/68624",
-    image: product031,
-  },
-  {
-    name: "圓底編織T泡茶壺1L-綠",
-    intro:
-      "防滴漏設計 時尚保溫外衣，有折極高的保溫、保冰，特性，具有細緻而柔軟的觸感，富彈性，不透水，其材質類似使用於製作太空衣與潛水衣的布料。 特殊的設計讓茶葉放置在內，倒出時茶葉不會隨著茶湯留出，可以輕鬆的享受一杯好茶時光。",
-    link: "https://www.breezeonline.com/product/9108/68625",
-    image: product032,
-  },
-  {
-    name: "Dr.Vranjes Firenze 250ml 擴香 初綻木蘭250ml",
-    intro:
-      "義大利翡冷翠香氛<br><br>翡冷翠香氛成立於1983年，所有產品皆於佛羅倫斯當地製造：瓶身設計靈感來自聖母百花大教堂圓頂，再由當地玻璃工匠手工吹製而成，並以佛羅倫斯最負聲名的手工紙包裝。選用世界知名香料產地－格拉斯的香精，是追求極品與質感的您的首選香氛品牌<br><br>• 前味：含羞草花 <br>• 中味：木蘭<br>• 後味：蘭花<br>• 建議空間 : 客廳、小孩房、起居室",
-    link: "https://www.breezeonline.com/product/3743/19095",
-    image: product033,
-  },
-  {
-    name: "Addison Ross 現代波紋金屬相框 8x108x10",
-    intro:
-      "高品質金屬材質堅固耐用，水波紋設計現代簡約，百搭各式居家布置空間。<br>背面採用灰色天鵝背蓋設計，展現高雅品質。<br>送給親朋好友，傳遞您對他們的關心與愛，展現品味與貼心。<br>不論是婚禮紀念、生日慶祝，還是家庭聚會的回憶，都能將美好時光永久定格，成為最溫暖的記憶載體。<br><br>艾狄生 (Addison Ross) 是家族經營的英國奢華家居配飾品牌，專注於製作精美時尚的家居定制禮品。品牌自 1978 年成立，早期在貝爾格萊維亞經營一家成功的畫廊，為嶄露頭角的藝術家、西區頂級畫廊和室內設計師製作手工製作的相框。<br><br>現今，這家總部位於英國諾森伯蘭郡美麗的切維厄特山的家族品牌，以其受人尊敬的高品質設計與製作，以及出色精緻的色彩運用，成為了世界領先的相框設計師和製造商之一，向全球提供其一系列優雅的英式設計一相框、鐘錶、擺飾盒、托盤、筆記本和其他家居用品等，並持續擴大。",
-    link: "https://www.breezeonline.com/product/3749/70864",
-    image: product034,
-  },
-  {
-    name: "KAMASANA 涼感凝膠透氣記憶枕 Memo Gel(高支撐度)",
-    intro:
-      "• 涼感降溫：藉由藍色記憶凝膠夾層能有效地消除熱能並降溫<br>• 高度支撐專用：通過結合明膠泡沫塊和記憶泡沫塊雙重彈性材料，確保枕頭支撐度<br>• 適用各種季節：擁有高空氣導熱性的核心，即時散熱，透氣涼爽<br>• 可拆式外層枕套，清洗便利<br><br>KAMASANA (坎瑪莎納) 由寬庭獨家代理的西班牙原裝進口品牌，成立於1970年代，專注於提供高品質的睡眠解決方案。品牌致力於環保與永續發展，使用高品質和可持續的面料，結合創新科技與紡織技術，發展出多樣化的功能性產品。<br><br>隨著氣候變遷與現代人對睡眠品質的需求日益增長，KAMASANA 提供可依個人需求調整的床墊及枕頭，幫助使用者提升睡眠體驗，享受每一個美好的夜晚。品牌強調人體工學與健康睡眠，將舒適與支撐完美結合，打造理想的睡眠環境。",
-    link: "https://www.breezeonline.com/product/3249/68427",
-    image: product035,
-  },
-  {
-    name: "Kuan's Living 夏紫Outlast 雙重舒適指壓感記憶鵝絨複合枕(高度可調整)",
-    intro:
-      "• 記憶綿升級為高密度記憶綿100D，融合指壓按摩頭部效果<br>• 結合鵝絨與記憶材質複合枕讓睡眠可依天氣與喜好做選擇，彈性佳/柔軟度佳<br>• 鵝絨面 : 填充規格採高品質日規JIS 50/ 50鵝絨, 表布為360T<br>• 記憶綿面: Shiatsu記憶枕其表布為Outlast®專利 太空控溫科技的複合纖維，確保了枕頭的舒適性和保溫性<br>• 採立體車縫，支撐度適中，享受透氣、舒適、膨鬆、保暖的睡眠品質<br>• 獨立可抽取記憶綿層，可自由調整適合的睡眠高度，一枕多用<br><br>專利科技，溫暖冬日，清涼夏夜，枕頭全年適用<br>放鬆肌肉，減緩肩頸背痛，幫助快速入睡<br>",
-    link: "https://www.breezeonline.com/product/3249/68412",
-    image: product036,
-  },
-  {
-    name: "KENZO 虎頭 午安毯 野莓紅 90x160cm90x160cm",
-    intro:
-      "歐美的鮮明活力和東方的舒適禪意，在KENZO中達到完美融合<br><br>來自東方島國─日本的設計師高田賢三先生在法國創立的KENZO，結合了東方文化的神秘莫測和拉丁種族的熱情活潑，繽紛絢麗的色彩和鮮豔的花朵融合一體，創造出活潑明亮卻不失優雅的獨特作品，並為歐美的文化設計注入了清新的東方神韻。<br><br>此款100%純棉海灘巾，由法國精品KENZO設計，除顏色活潑明亮外，搭配經典logo緹花設計，親膚舒適，吸水性佳，獻給重視生活品質的您。<br><br>•法國精品KENZO設計<br>•顏色活潑明亮，經典logo緹花<br>•100%棉，親膚舒適，吸水性佳<br>",
-    link: "https://www.breezeonline.com/product/3249/50714",
-    image: product037,
-  },
-  {
-    name: "孫麥傑｜RAM PIECE PLUS 領頭羊藝術公仔",
-    intro:
-      "創作者 孫麥傑 Mai<br>類別 ｜ RAM PIECE PLUS 領頭羊藝術公仔<br>尺寸 ｜高16.8cm<br>媒材 ｜ GK 樹脂、磁鐵<br>版數 ｜全球限量200件<br>生日密碼｜ 1022<br>官方預購價 ｜ $16,800 (含實體作品 + NFT)<br>配件 ｜精美禮盒、提袋、保證卡、NFT兌換序號、RFID防偽晶片<br>",
-    link: "https://www.breezeonline.com/product/9414/64531",
-    image: product038,
-  },
-  {
-    name: "S.CAB / HUG Armchair 浮雕設計扶手椅可堆疊奶油米灰",
-    intro:
-      "好好擁抱自己，與自己所愛的⋯<br>HUG-擁抱椅是一把深具意義的單椅、分為有扶手與無扶手版本。由義大利知名設計師Meneghello Paolelli所設計、概念在將其椅面與靠背設計為兩個互相平衡的形狀、並為扶手椅引入了浮雕條紋飾面的帶狀元素這個象徵擁抱的概念。<br>•義大利嚴格監測CATAS 評級<br>•帶有增高零件、可堆疊6張<br>•適合戶外使用與室內使用軟墊版<br>•材質：高科技聚合物<br><br>HUG 採用經過認證的再生消費後回收 (PCR) 材料製成。",
-    link: "https://www.breezeonline.com/product/8745/56582",
-    image: product039,
-  },
-  {
-    name: "Tripe' Folding 可折疊 h.75 VB白 金屬Ø 70 cm亞麻白/石英藍",
-    intro:
-      "Tripé絕對是一個突破性的設計！它將功能性、極簡主義和辨識度完美結合，呈現出令人難以置信的有機設計。<br>不同於傳統桌子的單一結構，Tripé的鋼質底座和壓鑄鋁接合件由多個元件組成，提供了無限的差異化和替換可能性。<br>這是一個注重經濟性的工業項目，而且它的靈活性和多功能性讓您能夠根據需要打造出各種形狀和大小的桌子和補充品。<br>無論您是在家庭還是公共區域使用，Tripé絕對是您的最佳選擇！<br><br>此產品為Floding版本，桌板可折疊方便收納",
-    link: "https://www.breezeonline.com/product/8745/66915",
-    image: product040,
-  },
-  {
-    name: "SHIAMAL X VÖODÖOMÖI 火山岩擴香組 (檀香)",
-    intro:
-      "檀香 - 青金石 - 冥想 ⊹ <br><br>香調 – 檀木與水沉香幽微，暗芳沈靜最適合靜心內觀，也適宜書齋爾雅自適。",
-    link: "https://www.breezeonline.com/product/9749/69533",
-    image: product041,
-  },
-  {
-    name: "AOL Mayfair Bag (黑)(鱷魚壓紋)",
-    intro:
-      "精緻的復古風格與現代風格<br>可用頂部手柄攜帶，或使用可拆卸鏈帶斜挎在身上<br>100%全正品、皆有購買憑證<br><br>ASPINAL of LONDON Mayfair Bag 梅菲爾黑色漆皮鱷魚壓紋銀釦手提/肩背二用包",
-    link: "https://www.breezeonline.com/product/9218/69522",
-    image: product042,
-  },
-  {
-    name: "Jacquemus Le Bambino單肩包(黑/細紋/較長)",
-    intro: "Jacquemus Le Grand Bambino 經典手提/肩背信封包(黑/金)",
-    link: "https://www.breezeonline.com/product/9218/62668",
-    image: product043,
-  },
-  {
-    name: "Vivienne Westwood Vivienne棉質天鵝絨手拿包(紅/附背帶)",
-    intro: "Vivienne Westwood Vivienne 天鵝絨口金手拿包/單肩包(酒紅)",
-    link: "https://www.breezeonline.com/product/9221/62669",
-    image: product044,
-  },
-  {
-    name: "BE@RBRICK Bape 金 100%+400%",
-    intro:
-      "● 部分商品上色塗裝及組裝多採手工處理，商品製作過程中產生的細微塗裝或組裝差異屬正常現象。 <br>● 商品顏色會因電腦螢幕設定而有些許差異，網頁圖片僅供參考，請以收到實品為準。 <br>● 商品尺寸因樣式、測量基準不同，會略有誤差，請以收到實品為準。",
-    link: "https://www.breezeonline.com/product/6297/63132",
-    image: product045,
-  },
-  {
-    name: "Nike x Off-White™ 運動外套 草綠色 DV4452-389",
-    intro:
-      "這款寬鬆 Nike x Off-White™ 小高領田徑外套，讓你拉上拉鍊就鎖住溫暖。柔軟高磅數 Fleece 材質經刷毛處理，平滑舒適。高級細節和聯名圖樣，為品牌合作注入生命力。",
-    link: "https://www.breezeonline.com/product/8627/59733",
-    image: product046,
-  },
-  {
-    name: "Supreme 24SS Woven Shoulder Bag 編織BV 肩背小包 銀灰/寶藍/黑 SS24B43",
-    intro:
-      "<Supreme編織包>特點每季人氣包包系列的最新上市作品！這是一款將SUPREME標誌編織成同色織帶製成的豪華單肩包！SUPREME標誌包含在中央部分，完美的品牌吸引力專案，即使顏色相同，也有存在感！",
-    link: "https://www.breezeonline.com/product/9247/66472",
-    image: product047,
-  },
-  {
-    name: "Human Made 6 Panel Twill Cap 老帽 卡其/黑 HM27GD104",
-    intro:
-      "簡約的素色棒球帽，小巧的心形刺繡在側邊作為點綴，整頂帽子樣式簡單卻不樸素。",
-    link: "https://www.breezeonline.com/product/8954/66708",
-    image: product048,
-  },
-  {
-    name: "Burberry 直條logo圍巾(棕/黑)",
-    intro: "BURBERRY 經典羊毛雙色大字母LOGO圍巾(深棕色)",
-    link: "https://www.breezeonline.com/product/9225/66950",
-    image: product049,
-  },
-  {
-    name: "Hermes Evelyne 16 Amazone (象灰/金扣)",
-    intro:
-      "HERMES Evelyne 16 經典小牛皮鏤空洞飾H LOGO金扣肩背包(Gold/金棕/銀釦)",
-    link: "https://www.breezeonline.com/product/9218/62657",
-    image: product050,
-  },
-];
+import ACNESTUDIOSKIDS1 from "../../assets/productt/ACNE STUDIOS KIDS/1.jpg"
+import ACNESTUDIOSKIDS2 from "../../assets/productt/ACNE STUDIOS KIDS/2.jpg"
+import ACNESTUDIOSKIDS3 from "../../assets/productt/ACNE STUDIOS KIDS/3.jpg"
+import ACNESTUDIOSKIDS4 from "../../assets/productt/ACNE STUDIOS KIDS/4.jpg"
+import ACNESTUDIOSKIDS5 from "../../assets/productt/ACNE STUDIOS KIDS/5.jpg"
+import ACNESTUDIOSKIDS6 from "../../assets/productt/ACNE STUDIOS KIDS/6.jpg"
+import AlexanderMcQueen1 from "../../assets/productt/Alexander McQueen/1.jpg"
+import AlexanderMcQueen2 from "../../assets/productt/Alexander McQueen/2.jpg"
+import AlexanderMcQueen3 from "../../assets/productt/Alexander McQueen/3.jpg"
+import AlexanderMcQueen4 from "../../assets/productt/Alexander McQueen/4.jpg"
+import AlexanderMcQueen5 from "../../assets/productt/Alexander McQueen/5.jpg"
+import AlexanderMcQueen6 from "../../assets/productt/Alexander McQueen/6.jpg"
+import AMIParis1 from "../../assets/productt/AMI Paris/1.jpg"
+import Aquascutum1 from "../../assets/productt/Aquascutum/1.jpg"
+import Aquascutum2 from "../../assets/productt/Aquascutum/2.jpg"
+import AspinalOfLondon1 from "../../assets/productt/Aspinal of London/1.jpg"
+import AspinalOfLondon2 from "../../assets/productt/Aspinal of London/2.jpg"
+import AspinalOfLondon3 from "../../assets/productt/Aspinal of London/3.jpg"
+import AspinalOfLondon4 from "../../assets/productt/Aspinal of London/4.jpg"
+import AspinalOfLondon5 from "../../assets/productt/Aspinal of London/5.jpg"
+import AspinalOfLondon6 from "../../assets/productt/Aspinal of London/6.jpg"
+import Balenciaga1 from "../../assets/productt/Balenciaga/1.jpg"
+import BERBRICK1 from "../../assets/productt/BE@RBRICK/1.jpg"
+import BERBRICK2 from "../../assets/productt/BE@RBRICK/2.jpg"
+import BERBRICK3 from "../../assets/productt/BE@RBRICK/3.jpg"
+import BERBRICK4 from "../../assets/productt/BE@RBRICK/4.jpg"
+import BERBRICK5 from "../../assets/productt/BE@RBRICK/5.jpg"
+import BERBRICK6 from "../../assets/productt/BE@RBRICK/6.jpg"
+import BreezeBeauty1 from "../../assets/productt/Breeze Beauty/1.jpg"
+import BreezeBeauty2 from "../../assets/productt/Breeze Beauty/2.jpg"
+import BreezeBeauty3 from "../../assets/productt/Breeze Beauty/3.jpg"
+import BreezeBeauty4 from "../../assets/productt/Breeze Beauty/4.jpg"
+import BreezeBeauty5 from "../../assets/productt/Breeze Beauty/5.jpg"
+import BreezeBeauty6 from "../../assets/productt/Breeze Beauty/6.jpg"
+import BURBERRY1 from "../../assets/productt/BURBERRY/1.jpg"
+import BURBERRY2 from "../../assets/productt/BURBERRY/2.jpg"
+import BURBERRY3 from "../../assets/productt/BURBERRY/3.jpg"
+import BURBERRY4 from "../../assets/productt/BURBERRY/4.png"
+import BURBERRY5 from "../../assets/productt/BURBERRY/5.jpg"
+import BURBERRY6 from "../../assets/productt/BURBERRY/6.jpg"
+import BUBBERRYKids1 from "../../assets/productt/BURBERRY Kids/1.jpg"
+import BUBBERRYKids2 from "../../assets/productt/BURBERRY Kids/2.jpg"
+import BUBBERRYKids3 from "../../assets/productt/BURBERRY Kids/3.jpg"
+import BUBBERRYKids4 from "../../assets/productt/BURBERRY Kids/4.jpg"
+import BUBBERRYKids5 from "../../assets/productt/BURBERRY Kids/5.jpg"
+import BUBBERRYKids6 from "../../assets/productt/BURBERRY Kids/6.jpg"
+import ByersChoice1 from "../../assets/productt/Byers_ Choice/1.jpg"
+import ByersChoice2 from "../../assets/productt/Byers_ Choice/2.jpg"
+import ByersChoice3 from "../../assets/productt/Byers_ Choice/3.jpg"
+import ByersChoice4 from "../../assets/productt/Byers_ Choice/4.jpg"
+import ByersChoice5 from "../../assets/productt/Byers_ Choice/5.jpg"
+import ByersChoice6 from "../../assets/productt/Byers_ Choice/6.jpg"
+import Celine1 from "../../assets/productt/Celine/1.jfif"
+import Celine2 from "../../assets/productt/Celine/2.jfif"
+import Celine3 from "../../assets/productt/Celine/3.jfif"
+import Celine4 from "../../assets/productt/Celine/4.jfif"
+import Celine5 from "../../assets/productt/Celine/5.jpg"
+import Celine6 from "../../assets/productt/Celine/6.jpg"
+import Chanel1 from "../../assets/productt/Chanel/1.jpg"
+import Chanel2 from "../../assets/productt/Chanel/2.jpg"
+import Chanel3 from "../../assets/productt/Chanel/3.jpg"
+import Chanel4 from "../../assets/productt/Chanel/4.jpg"
+import Chanel5 from "../../assets/productt/Chanel/5.jpg"
+import Chanel6 from "../../assets/productt/Chanel/6.jpg"
+import DolceGabbanaKids1 from "../../assets/productt/Dolce & Gabbana Kids/1.jpg"
+import DolceGabbanaKids2 from "../../assets/productt/Dolce & Gabbana Kids/2.jpg"
+import DolceGabbanaKids3 from "../../assets/productt/Dolce & Gabbana Kids/3.jpg"
+import DolceGabbanaKids4 from "../../assets/productt/Dolce & Gabbana Kids/4.jpg"
+import DolceGabbanaKids5 from "../../assets/productt/Dolce & Gabbana Kids/5.jpg"
+import DolceGabbanaKids6 from "../../assets/productt/Dolce & Gabbana Kids/6.jpg"
+import EvaSolo1 from "../../assets/productt/Eva Solo/1.jpg"
+import EvaSolo2 from "../../assets/productt/Eva Solo/2.jpg"
+import EvaSolo3 from "../../assets/productt/Eva Solo/3.jpg"
+import EvaSolo4 from "../../assets/productt/Eva Solo/4.jpg"
+import EvaSolo5 from "../../assets/productt/Eva Solo/5.jpg"
+import EvaSolo6 from "../../assets/productt/Eva Solo/6.jpg"
+import FENDIKids1 from "../../assets/productt/FENDI Kids/1.jpg"
+import FENDIKids2 from "../../assets/productt/FENDI Kids/2.jpg"
+import FENDIKids3 from "../../assets/productt/FENDI Kids/3.jpg"
+import FENDIKids4 from "../../assets/productt/FENDI Kids/4.jpg"
+import FENDIKids5 from "../../assets/productt/FENDI Kids/5.jpg"
+import FENDIKids6 from "../../assets/productt/FENDI Kids/6.jpg"
+import Hermes1 from "../../assets/productt/Hermes/1.jfif"
+import Hermes2 from "../../assets/productt/Hermes/2.jpg"
+import Hermes3 from "../../assets/productt/Hermes/3.jpg"
+import Hermes4 from "../../assets/productt/Hermes/4.jpg"
+import Hermes5 from "../../assets/productt/Hermes/5.jfif"
+import Hermes6 from "../../assets/productt/Hermes/6.jpg"
+import HumanMade1 from "../../assets/productt/Human Made/1.jpg"
+import HumanMade2 from "../../assets/productt/Human Made/2.jpg"
+import HumanMade3 from "../../assets/productt/Human Made/3.jpg"
+import HumanMade4 from "../../assets/productt/Human Made/4.jpg"
+import HumanMade5 from "../../assets/productt/Human Made/5.jpg"
+import HumanMade6 from "../../assets/productt/Human Made/6.jpg"
+import Jacquemus1 from "../../assets/productt/Jacquemus/1.jpg"
+import Jacquemus2 from "../../assets/productt/Jacquemus/2.jpg"
+import Jacquemus3 from "../../assets/productt/Jacquemus/3.jpg"
+import Jacquemus4 from "../../assets/productt/Jacquemus/4.jpg"
+import Jacquemus5 from "../../assets/productt/Jacquemus/5.jpg"
+import Jacquemus6 from "../../assets/productt/Jacquemus/6.jpg"
+import MonclerEnfantKids1 from "../../assets/productt/Moncler Enfant Kids/1.jpg"
+import MonclerEnfantKids2 from "../../assets/productt/Moncler Enfant Kids/2.jpg"
+import MonclerEnfantKids3 from "../../assets/productt/Moncler Enfant Kids/3.jpg"
+import MonclerEnfantKids4 from "../../assets/productt/Moncler Enfant Kids/4.jpg"
+import MonclerEnfantKids5 from "../../assets/productt/Moncler Enfant Kids/5.jpg"
+import MonclerEnfantKids6 from "../../assets/productt/Moncler Enfant Kids/6.jpg"
+import Nike1 from "../../assets/productt/Nike/1.jpg"
+import Nike2 from "../../assets/productt/Nike/2.jpg"
+import Nike3 from "../../assets/productt/Nike/3.jpg"
+import Nike4 from "../../assets/productt/Nike/4.jpg"
+import Nike5 from "../../assets/productt/Nike/5.jpg"
+import Nike6 from "../../assets/productt/Nike/6.jpg"
+import OffWhiteKids1 from "../../assets/productt/Off White Kids/1.jpg"
+import OffWhiteKids2 from "../../assets/productt/Off White Kids/2.jpg"
+import OffWhiteKids3 from "../../assets/productt/Off White Kids/3.jpg"
+import OffWhiteKids4 from "../../assets/productt/Off White Kids/4.jpg"
+import OffWhiteKids5 from "../../assets/productt/Off White Kids/5.jpg"
+import OffWhiteKids6 from "../../assets/productt/Off White Kids/6.jpg"
+import OffWhite1 from "../../assets/productt/Off-White/1.jpg"
+import OffWhite2 from "../../assets/productt/Off-White/2.jpg"
+import OffWhite3 from "../../assets/productt/Off-White/3.jpg"
+import OffWhite4 from "../../assets/productt/Off-White/4.jpg"
+import OffWhite5 from "../../assets/productt/Off-White/5.jpg"
+import OffWhite6 from "../../assets/productt/Off-White/6.jpg"
+import SCABDesign1 from "../../assets/productt/S.CAB Design/1.jpeg"
+import SCABDesign2 from "../../assets/productt/S.CAB Design/2.jpeg"
+import SCABDesign3 from "../../assets/productt/S.CAB Design/3.jpeg"
+import SCABDesign4 from "../../assets/productt/S.CAB Design/4.jpg"
+import SCABDesign5 from "../../assets/productt/S.CAB Design/5.jpg"
+import SCABDesign6 from "../../assets/productt/S.CAB Design/6.jpg"
+import SelfPortrait1 from "../../assets/productt/Self-portrait/1.jpg"
+import SergioRossi1 from "../../assets/productt/Sergio Rossi/1.jpg"
+import SergioRossi2 from "../../assets/productt/Sergio Rossi/2.jpg"
+import SergioRossi3 from "../../assets/productt/Sergio Rossi/3.jpg"
+import SergioRossi4 from "../../assets/productt/Sergio Rossi/4.jpg"
+import SergioRossi5 from "../../assets/productt/Sergio Rossi/5.jpg"
+import SergioRossi6 from "../../assets/productt/Sergio Rossi/6.jpg"
+import Spiegelau1 from "../../assets/productt/Spiegelau/1.jpg"
+import Spiegelau2 from "../../assets/productt/Spiegelau/2.jpg"
+import Spiegelau3 from "../../assets/productt/Spiegelau/3.jpg"
+import Spiegelau4 from "../../assets/productt/Spiegelau/4.jpg"
+import Spiegelau5 from "../../assets/productt/Spiegelau/5.jpg"
+import Spiegelau6 from "../../assets/productt/Spiegelau/6.jpg"
+import StellaMcCartney1 from "../../assets/productt/Stella McCartney/1.jpg"
+import StellaMcCartney2 from "../../assets/productt/Stella McCartney/2.jpg"
+import Stelton1 from "../../assets/productt/Stelton/1.jpg"
+import Stelton2 from "../../assets/productt/Stelton/2.jpg"
+import Stelton3 from "../../assets/productt/Stelton/3.jpg"
+import Stelton4 from "../../assets/productt/Stelton/4.jpg"
+import Stelton5 from "../../assets/productt/Stelton/5.jpg"
+import Stelton6 from "../../assets/productt/Stelton/6.jpg"
+import Supreme1 from "../../assets/productt/Supreme/1.jpg"
+import Supreme2 from "../../assets/productt/Supreme/2.jpg"
+import Supreme3 from "../../assets/productt/Supreme/3.jpg"
+import Supreme4 from "../../assets/productt/Supreme/4.jpg"
+import Supreme5 from "../../assets/productt/Supreme/5.jpg"
+import Supreme6 from "../../assets/productt/Supreme/6.jpg"
+import ToyoSasaki1 from "../../assets/productt/Toyo-Sasaki/1.jpg"
+import ToyoSasaki2 from "../../assets/productt/Toyo-Sasaki/2.jpg"
+import ToyoSasaki3 from "../../assets/productt/Toyo-Sasaki/3.jpg"
+import ToyoSasaki4 from "../../assets/productt/Toyo-Sasaki/4.jpg"
+import ToyoSasaki5 from "../../assets/productt/Toyo-Sasaki/5.jpg"
+import ToyoSasaki6 from "../../assets/productt/Toyo-Sasaki/6.jpg"
+import VEJA1 from "../../assets/productt/Toyo-Sasaki/1.jpg"
+import VEJA2 from "../../assets/productt/Toyo-Sasaki/2.jpg"
+import VEJA3 from "../../assets/productt/Toyo-Sasaki/3.jpg"
+import VEJA4 from "../../assets/productt/Toyo-Sasaki/4.jpg"
+import VEJA5 from "../../assets/productt/Toyo-Sasaki/5.jpg"
+import VEJA6 from "../../assets/productt/Toyo-Sasaki/6.jpg"
+import VivienneWestwood1 from "../../assets/productt/Vivienne Westwood/1.jpg"
+import VivienneWestwood2 from "../../assets/productt/Vivienne Westwood/2.jpg"
+import VivienneWestwood3 from "../../assets/productt/Vivienne Westwood/3.jpg"
+import VivienneWestwood4 from "../../assets/productt/Vivienne Westwood/4.jpg"
+import VivienneWestwood5 from "../../assets/productt/Vivienne Westwood/5.jpg"
+import VivienneWestwood6 from "../../assets/productt/Vivienne Westwood/6.jpg"
+import VOODOOMOI1 from "../../assets/productt/VÖODÖOMÖI/1.jpg"
+import VOODOOMOI2 from "../../assets/productt/VÖODÖOMÖI/2.jpg"
+import VOODOOMOI3 from "../../assets/productt/VÖODÖOMÖI/3.jpg"
+import VOODOOMOI4 from "../../assets/productt/VÖODÖOMÖI/4.jpg"
+import VOODOOMOI5 from "../../assets/productt/VÖODÖOMÖI/5.jpg"
+import VOODOOMOI6 from "../../assets/productt/VÖODÖOMÖI/6.jpg"
+import YoungVersaceKids1 from "../../assets/productt/Young Versace Kids/1.jpg"
+import YoungVersaceKids2 from "../../assets/productt/Young Versace Kids/2.jpg"
+import YoungVersaceKids3 from "../../assets/productt/Young Versace Kids/3.jpg"
+import YoungVersaceKids4 from "../../assets/productt/Young Versace Kids/4.jpg"
+import YoungVersaceKids5 from "../../assets/productt/Young Versace Kids/5.jpg"
+import YoungVersaceKids6 from "../../assets/productt/Young Versace Kids/6.jpg"
+import RAMPIECEPLUS1 from "../../assets/productt/孫麥傑｜RAM PIECE PLUS/1.jpg"
+import KuansLiving1 from "../../assets/productt/寬庭 Kuan_s Living/1.jpg"
+import KuansLiving2 from "../../assets/productt/寬庭 Kuan_s Living/2.jpg"
+import KuansLiving3 from "../../assets/productt/寬庭 Kuan_s Living/3.jpg"
+import KuansLiving4 from "../../assets/productt/寬庭 Kuan_s Living/4.jpg"
+import KuansLiving5 from "../../assets/productt/寬庭 Kuan_s Living/5.jpg"
+import KuansLiving6 from "../../assets/productt/寬庭 Kuan_s Living/6.jpg"
+
+
+
+const product = {
+    "Byer's Choice": {
+        name: "Byer's Choice",
+        type: ["兒童"],
+        intro: "Byers' Choice 為歐美知名品牌聖誕裝飾品牌，主要商品為聖誕佳音吟唱人偶與聖誕倒數盒，產品長銷美國與歐洲，常見於聖誕擺設店，各大博物館與節前的百貨通路。Byers' Choice 成立短短四十年，但已深植歐美市場，其長期與英國 Fortnum & Mason 英國限定版聯名聖誕倒數盒，去年更受白宮邀請，設計白宮版聖誕倒數盒，目前在白宮紀念品店販售。在聖誕節前夕，希望讓這個作工精緻的溫馨擺設，為每個家庭創造美好的佳節回憶，讓擁有 Byers' Choice 聖誕倒數盒的家，都有自己獨特的聖誕傳統，代代相傳。",
+        link: "https://www.breezeonline.com/category/brand/4545?id=brand&id=4545&page=1",
+        image: ByersChoice,
+        product: [
+            {
+                name: "美國經典品牌 BC 聖誕倒數盒 - 雪橇聖誕老人音樂盒",
+                image: ByersChoice1
+            },
+            {
+                name: "美國經典品牌 BC 聖誕倒數盒 - 知更報佳音",
+                image: ByersChoice2
+            },
+            {
+                name: "美國經典品牌 BC 聖誕倒數盒 - 雪橇聖誕老人",
+                image: ByersChoice3
+            },
+            {
+                name: "美國經典品牌 BC 聖誕倒數盒 - 玩具屋音樂盒",
+                image: ByersChoice4
+            },
+            {
+                name: "美國經典品牌 BC 聖誕倒數盒 - 聖誕雪屋",
+                image: ByersChoice5
+            },
+            {
+                name: "美國經典品牌 BC 聖誕倒數盒 - 聖誕樹",
+                image: ByersChoice6
+            },
+        ]
+    },
+    "ASPINAL of LONDON": {
+        name: "ASPINAL of LONDON",
+        type: ["女士"],
+        intro: "連凱特王妃都默默包色！英國知名的精品品牌 ASPINAL of LONDON ，以高端皮革製品與優雅設計著稱。品牌致力於結合傳統工藝與現代風格，熱門單品有 Mayfair 和 Lottie 等包款，無論是為日常，還是特別場合搭配，都展現了英倫品牌的低調奢華與精緻品味。",
+        link: "https://www.breezeonline.com/category/brand/9197?id=brand&id=9197&page=1",
+        image: AspinalOfLondon,
+        product: [
+            {
+                name: "ASPINAL of LONDON  梅菲爾黑色漆皮鱷魚壓紋銀釦手提/肩背二用包",
+                image: AspinalOfLondon1
+            },
+            {
+                name: "ASPINAL of LONDON 拉菲草單肩包(棕/掀蓋較窄)",
+                image: AspinalOfLondon2
+            },
+            {
+              name: "AOL 星星造型手拿肩背包(香檳金/閃光銀)",
+              image: AspinalOfLondon3
+            },
+            {
+              name: "AOL MIDI London Tote (暗棕/鱷魚壓紋)",
+              image: AspinalOfLondon4
+            },
+            {
+              name: "AOL MIDI Mayfair Bag (孔雀刺繡/深藍)(天鵝絨/金藍雙色鍊帶)",
+              image: AspinalOfLondon5
+            },
+            {
+                name: "AOL Portobello馬鞍型肩背包(黑)",
+                image: AspinalOfLondon6
+            },
+        ]
+    },
+    "Burberry": {
+        name: "Burberry",
+        type: ["女士","男士"],
+        intro: "源自英國的奢華時尚品牌，品牌以其經典的格紋圖案而聞名，設計風格融合了英倫傳統與現代創新，並始終強調高品質的手工製作，深受世界各地名人和時尚愛好者的喜愛。",
+        link: "https://www.breezeonline.com/category/brand/8065?id=brand&id=8065&page=1",
+        image: BURBERRY,
+        product: [
+            {
+                name: "Burberry 半月包(格紋)",
+                image: BURBERRY1
+            },
+            {
+                name: "Burberry 半月包(黑色)",
+                image: BURBERRY2
+            },
+            {
+                name: "Burberry 格紋圍巾(深灰)",
+                image: BURBERRY3
+            },
+            {
+                name: "BURBERRY 經典羊毛雙色大字母LOGO圍巾(駝色/黑色)",
+                image: BURBERRY4
+            },
+            {
+                name: "Burberry 經典披肩(米色)",
+                image: BURBERRY5
+            },
+            {
+                name: "Burberry Olympia半月包(棕)",
+                image: BURBERRY6
+            },
+        ]
+    },
+    "Sergio Rossi": {
+        name: "Sergio Rossi",
+        type: ["女士"],
+        intro: "Sergio Rossi 品牌建立於 1960 年代義大利 San Mauro Pascoli，有著豐富的經驗和悠久的歷史。靈巧的工匠們在過去 50 多年一直親手製造 Sergio Rossi 鞋履，義式工藝貫穿最初的構思、草圖及成品。一雙完美的 Sergio Rossi 鞋履需要經過 120 道工序和 14 小時工作製成。",
+        link: "",
+        image: SergioRossi,
+        product: [
+            {
+                name: "Sergio Rossi 高跟鞋 (黑)",
+                image: SergioRossi1
+            },
+            {
+                name: "Sergio Rossi 高跟鞋 (米)",
+                image: SergioRossi2
+            },
+            {
+                name: "Sergio Rossi 涼鞋",
+                image: SergioRossi3
+            },
+            {
+                name: "Sergio Rossi 球鞋",
+                image: SergioRossi4
+            },
+            {
+                name: "Sergio Rossi 莫卡辛軟皮鞋",
+                image: SergioRossi5
+            },
+            {
+                name: "Sergio Rossi 踝靴",
+                image: SergioRossi6
+            },
+        ]
+    },
+    "Spiegelau": {
+        name: "Spiegelau",
+        type: ["LIFESTYLE"],
+        intro: "歷經五個世紀的淬鍊，Spiegelau 秉承德國嚴謹的製造工藝，結合卓越設計，打造出優美、晶瑩透亮的無鉛水晶玻璃杯。其白金專利技術讓產品更加耐用。傑出品質讓 Spiegelau 享有「酒杯中的賓士」美譽。",
+        link: "https://www.breezeonline.com/category/brand/6480?id=brand&id=6480&page=1",
+        image: Spiegelau,
+        product: [
+            {
+                name: "Spiegelau Adina Prestige波爾多紅酒杯2入禮盒組",
+                image: Spiegelau1
+            },
+            {
+                name: "Spiegelau Adina Prestige香檳杯2入禮盒組",
+                image: Spiegelau2
+            },
+            {
+                name: "Spiegelau Arabesque雕花水瓶1.1L單入彩盒",
+                image: Spiegelau3
+            },
+            {
+                name: "Spiegelau Arabesque雕花白酒杯2入禮盒組",
+                image: Spiegelau4
+            },
+            {
+                name: "Spiegelau Milano水晶玻璃碗5入禮盒組",
+                image: Spiegelau5
+            },
+            {
+                name: "Spiegelau Serve醒酒器+酒杯組",
+                image: Spiegelau6
+            },
+        ]
+    },
+    "Jacquemus": {
+        name: "Jacquemus",
+        type: ["女士"],
+        intro: "來自法國的高級時尚品牌，由設計師 Simon Porte Jacquemus 創立。以其簡約、時尚且具有藝術感的設計風格而著稱。作品常以柔和的色調、創新的剪裁和獨特的線條設計為特色，呈現出一種前衛而不失優雅的美感。Jacquemus 同時也受到自然、農村生活等元素的啟發，將這些元素融入到他們的設計中，營造出一種質樸而富有詩意的氛圍。",
+        link: "https://www.breezeonline.com/search?q=Jacquemus",
+        image: Jacquemus,
+        product: [
+            {
+              name: "Jacquemus Le Bambino單肩包(黑/細紋/較長)",
+              image: Jacquemus1
+            },
+            {
+                name: "Jacquemus Le Grand Bambino肩背/手提包(深卡其綠/絨面)",
+                image: Jacquemus2
+            },
+            {
+                name: "Jacquemus Le Grand Bambino肩背/手提包(淡灰藍/荔枝紋)",
+                image: Jacquemus3
+            },
+            {
+                name: "Jacquemus x W Nike J Force 1 Low White 白編織",
+                image: Jacquemus4
+            },
+            {
+                name: "W Nike Air Max 1 x Jacquemus 'University Red and Metallic Silver全紅",
+                image: Jacquemus5
+            },
+            {
+                name: "W Nike Air Max 1 x Jacquemus 'University Red and Metallic Silver' 米白",
+                image: Jacquemus6
+            },
+        ]
+    },
+    "Vivienne Westwood": {
+        name: "Vivienne Westwood",
+        type: ["女士"],
+        intro: "作品常常融合前衛、叛逆、朋克與英國傳統元素，她的品牌設計中，對經典英國風格不斷創新 ，尤其是對格紋、碎花、軍事風和華麗裝飾等元素。 以大膽的色彩、非傳統的剪裁和細緻的手工藝技術，創造了許多引領潮流的服飾和配件。",
+        link: "https://www.breezeonline.com/search?q=Vivienne+Westwood",
+        image: VivienneWestwood,
+        product: [
+            {
+                name: "Vivienne Westwood 三排施華洛世奇串珠+珍珠立體土星墜飾項鍊",
+                image: VivienneWestwood1
+            },
+            {
+                name: "Vivienne Westwood 紅寶石水晶反向愛心黑行星土星項鍊 金色",
+                image: VivienneWestwood2
+            },
+            {
+                name: "Vivienne Westwood 時尚素面光滑皮革轉釦手提/斜背兩用包 鍊條包 黑色",
+                image: VivienneWestwood3
+            },
+            {
+                name: "Vivienne Westwood 浮雕閃耀水晶行星土星銀色耳針式耳環",
+                image: VivienneWestwood4
+            },
+            {
+                name: "Vivienne Westwood 密鑲閃耀海藍寶x淺玫瑰水晶土星耳環 金色",
+                image: VivienneWestwood5
+            },
+            {
+                name: "Vivienne Westwood Vivienne棉質天鵝絨手拿包(紅/附背帶)",
+                image: VivienneWestwood6
+            },
+        ]
+    },
+    "AMI Paris": {
+        name: "AMI Paris",
+        type: ["女士"],
+        intro: "AMI 是由法國設計師 Alexandre Mattiussi 於 2011 年創立的巴黎品牌，其標誌性的紅色「Ami de Cœur」愛心刺繡，以簡約實穿的設計風格聞名，無論是休閒穿搭還是正式場合都游刃有餘。",
+        link: "",
+        image: AMIParis,
+        product: [
+            {
+                name: "AMI Paris logo米白針織背心(XS)",
+                image: AMIParis1
+            }
+        ]
+    },
+    "Aquascutum": {
+        name: "Aquascutum",
+        type: ["女士","男士"],
+        intro: "被譽為「風衣之父」，來自英國的百年經典品牌 Aquascutum，憑藉優雅實用的風衣設計、標誌性的英倫格紋以及卓越的工藝聞名。曾多次獲得英國皇室的青睞，成為王室成員的御用品牌之一。",
+        link: "",
+        image: Aquascutum,
+        product: [
+            {
+                name: "Aquascutum New Styles 風衣(卡其) (UK6-背扣)",
+                image: Aquascutum1
+            },
+            {
+                name: "Aquascutum New Styles 風衣(卡其) (UK8-背扣)",
+                image: Aquascutum2
+            },
+            {
+                name: "Aquascutum New Styles 風衣(深藍) (UK6-背扣)",
+                image: "-lack-"
+            },
+            {
+                name: "Aquascutum New Styles 風衣(深藍) (UK8-前扣)",
+                image: '-lack-'
+            }
+        ]
+    },
+    "Balenciaga": {
+        name: "Balenciaga",
+        type: ["女士"],
+        intro: "來自法國的奢侈品牌，被譽為「設計師中的設計師」，前衛設計、精湛剪裁和創新精神成為時尚界的翹楚。將奢華與實用完美融合，成為文化與時尚的標誌性符號。其成衣系列、皮包為品牌代表性商品。",
+        link: "https://www.breezeonline.com/category/brand/8522?id=brand&id=8522&page=1",
+        image: Balenciaga,
+        product: [
+            {
+                name: "Balenciaga B WOC (紅)",
+                image: Balenciaga1
+            }
+        ]
+    },
+    "Acne Studios Kids": {
+        name: "Acne Studios Kids",
+        type: ["兒童"],
+        intro: "Acne Studios 是瑞典時尚品牌，以現代、極簡和創新的設計風格聞名，並且常融入藝術、街頭文化以及高端時尚元素。童裝系列風格簡約大方，色彩多樣，注重細節和高品質的製作，並常以簡潔的線條和圖案呈現其品牌特色，讓孩子們也能展現獨特的品味和風格。",
+        link: "https://www.breezeonline.com/category/brand/4225?id=brand&id=4225&page=1",
+        image: AcneStudiosKids,
+        product: [
+            {
+                name: "Acne Studios Kids 男/女童紅色襪子",
+                image: ACNESTUDIOSKIDS1
+            },
+            {
+                name: "ACNE STUDIOS KIDS 棉質運動褲",
+                image: ACNESTUDIOSKIDS2
+            },
+            {
+                name: "Acne Studios Kids 男/女童黃色長袖針織衫",
+                image: ACNESTUDIOSKIDS3
+            },
+            {
+                name: "ACNE STUDIOS KIDS 圓領運動衫",
+                image: ACNESTUDIOSKIDS4
+            },
+            {
+                name: "ACNE STUDIOS KIDS 輕質 T 恤",
+                image: ACNESTUDIOSKIDS5
+            },
+            {
+                name: "Acne Studios Unisex白色經典印花短袖T-shirt",
+                image: ACNESTUDIOSKIDS6
+            },
+        ]
+    },
+    "Burberry Kids": {
+        name: "Burberry Kids",
+        type: ["兒童"],
+        intro: "BURBERRY Kids 童裝和嬰兒系列以繽紛的精品呈現品牌標誌性的設計，如風衣和格紋羊絨圍巾，適合各年齡階段的女孩和男孩們，經典格紋與 Thomas 泰迪熊刺繡巧妙結合，完美搭配外套、洋裝和童鞋，為寶貝帶來最純真可愛的笑容。除了基本款單品外，BURBERRY Kids 還提供淺色經典格紋風格的單品，讓小朋友的穿搭更加具有品牌經典英倫風的特質。",
+        link: "https://www.breezeonline.com/category/brand/3403?id=brand&id=3403&page=1",
+        image: BurberryKids,
+        product: [
+            {
+              name: "BURBERRY Kids 卡其經典格紋正式洋裝",
+              image: BUBBERRYKids1
+            },
+            {
+                name: "BURBERRY Kids 防水連帽夾克",
+                image: BUBBERRYKids2
+            },
+            {
+                name: "BURBERRY Kids 黑色衍縫外套",
+                image: BUBBERRYKids3
+            },
+            {
+                name: "BURBERRY Kids 經典格紋短裙",
+                image: BUBBERRYKids4
+            },
+            {
+                name: "BURBERRY Kids 嬰幼兒兩件組 - 帽子 + 連身裙",
+                image: BUBBERRYKids5
+            },
+            {
+                name: "BURBERRY Kids 嬰幼兒連身衣",
+                image: BUBBERRYKids6
+            },
+        ]
+    },
+    "Dolce & Gabbana Kids": {
+        name: "Dolce & Gabbana Kids",
+        type: ["兒童"],
+        intro: "Dolce & Gabbana Kids 運用從花卉圖案到檸檬黃色等亮麗色彩提供了多種搭配，並加入刺繡細節和流行印花，為衣櫥增添趣味與功能性的完美融合。這種亮麗的色調搭配純白色，喚起夏日光影在面朝大海的西西里傳統建築上舞動的景象。這是品牌向小朋友自由生命的禮讚，邀請孩子們勇敢且無拘無束地進行混搭，創造個性風格。透過亮麗的色彩與輕盈的設計，讓小女孩們展現出令人驚豔的時尚感，散發著光采與朝氣。",
+        link: "https://www.breezeonline.com/category/brand/2736?id=brand&id=2736&page=1",
+        image: DolceGabbanaKids,
+        product: [
+            {
+                name: "Dolce & Gabbana Kids 灰色羊羔毛外套",
+                image: DolceGabbanaKids1
+            },
+            {
+                name: "Dolce & Gabbana Kids 扭結造型 T-Shirt",
+                image: DolceGabbanaKids2
+            },
+            {
+                name: "Dolce & Gabbana Kids 扭結短袖上衣",
+                image: DolceGabbanaKids3
+            },
+            {
+                name: "Dolce & Gabbana Kids 洗舊連帽衛衣",
+                image: DolceGabbanaKids4
+            },
+            {
+              name: "Dolce & Gabbana Kids 酒紅色短版衛衣",
+              image: DolceGabbanaKids5
+            },
+            {
+                name: "Dolce & Gabbana Kids 嬰幼兒花卉洋裝",
+                image: DolceGabbanaKids6
+            },
+        ]
+    },
+    "Fendi Kids": {
+        name: "Fendi Kids",
+        type: ["兒童"],
+        intro: "Fendi Kids 將經典與創新巧妙結合，為孩子們的校園穿搭注入時尚與活力，精緻的剪裁和高品質的面料，打造出既實用又別具風格的單品，柔和的色調與經典印花相互輝映，既適合日常穿搭又不失品味，每一件單品都展現了品牌對細節的極致追求。",
+        link: "https://www.breezeonline.com/category/brand/1388?id=brand&id=1388&page=1",
+        image: FENDIKids,
+        product: [
+            {
+                name: "FENDI Kids 羽絨背心",
+                image: FENDIKids1
+            },
+            {
+                name: "FENDI Kids 泰迪熊短袖 T-Shirt",
+                image: FENDIKids2
+            },
+            {
+                name: "FENDI Kids 海軍藍連帽大衣",
+                image: FENDIKids3
+            },
+            {
+                name: "FENDI Kids 黑色長袖衛衣",
+                image: FENDIKids4
+            },
+            {
+                name: "FENDI Kids 滿版印花無袖洋裝",
+                image: FENDIKids5
+            },
+            {
+                name: "FENDI Kids 嬰幼兒三件組 - 連身衣+圍兜+帽子",
+                image: FENDIKids6
+            },
+        ]
+    },
+    "Moncler Enfant": {
+        name: "Moncler Enfant",
+        type: ["兒童"],
+        intro: "Moncler Enfant 將數十年的專業技術融入兒童戶外及休閒服系列中。從日常必備單品到寒冷氣候專用服飾，Moncler Enfant 將運動奢華風格與科技面料和耐用材質結合，為小朋友們提供極致的性能、防風保暖穿搭。現代時尚的羽絨童裝，帥氣、可愛的設計剪裁風格讓小朋友穿上，在戶外趴趴走時，保暖之餘也能展現魅力，拍照更好看！",
+        link: "https://www.breezeonline.com/category/brand/1620?id=brand&id=1620&page=1",
+        image: Moncler,
+        product: [
+            {
+                name: "Moncler Enfant Kids 米色羽絨背心",
+                image: MonclerEnfantKids1
+            },
+            {
+                name: "Moncler Enfant Kids 羊羔毛羽絨外套",
+                image: MonclerEnfantKids2
+            },
+            {
+                name: "Moncler Enfant Kids 粉色連帽衛衣",
+                image: MonclerEnfantKids3
+            },
+            {
+                name: "Moncler Enfant Kids 剪裁口袋洋裝",
+                image: MonclerEnfantKids4
+            },
+            {
+                name: "Moncler Enfant Kids 深紅色棉質 T-Shirt",
+                image: MonclerEnfantKids5
+            },
+            {
+                name: "Moncler Enfant Kids 嬰幼兒休閒套裝",
+                image: MonclerEnfantKids6
+            },
+        ]
+    },
+    "Off White (Kids)": {
+        name: "Off White (Kids)",
+        type: ["兒童"],
+        intro: "Off-White 身為高端街頭時尚品牌，以其獨特的設計風格、標誌性的斜條紋圖案和引人注目的標籤而聞名。童裝系列以簡約的設計、鮮明的顏色、以及具有辨識度的圖案和字母為特色。這些服裝不僅注重時尚，還具有高品質的面料和精緻的做工，完美體現了 Off-White 品牌的獨特魅力，讓小朋友也能穿上與大人一樣時尚、潮流的服裝。",
+        link: "https://www.breezeonline.com/category/brand/5716?id=brand&id=5716&page=1",
+        image: OffWhiteKids,
+        product: [
+            {
+                name: "Off White Kids 米色花卉 logo 連帽衛衣",
+                image: OffWhiteKids1
+            },
+            {
+                name: "Off White Kids 長袖格紋襯衫",
+                image: OffWhiteKids2
+            },
+            {
+                name: "Off White Kids 珊瑚粉色針織外套",
+                image: OffWhiteKids3
+            },
+            {
+                name: "Off White Kids 氣球標誌衛衣",
+                image: OffWhiteKids4
+            },
+            {
+                name: "Off White Kids 藍色連帽休閒外套",
+                image: OffWhiteKids5
+            },
+            {
+                name: "Off-White Kids 丹寧牛仔夾克",
+                image: OffWhiteKids6
+            }
+        ]
+    },
+    "Young Versace": {
+        name: "Young Versace",
+        type: ["兒童"],
+        intro: "Young Versace 憑藉奢華與魅力在時尚界脫穎而出，以大膽的個性單品和獨特設計為特色。無論是男孩的上衣、女孩的洋裝還是嬰幼兒的連身衣，都採用了著名的巴洛克印花和美杜莎圖案，彰顯出品牌獨特的風格與工藝，並展現了義大利傳統奢華的精髓。",
+        link: "https://www.breezeonline.com/category/brand/1621?id=brand&id=1621&page=1",
+        image: YoungVersaceKids,
+        product: [
+            {
+                name: "Young Versace Kids 天鵝絨設計連帽外套",
+                image: YoungVersaceKids1
+            },
+            {
+                name: "Young Versace Kids 巴洛克印花拼接連衣裙",
+                image: YoungVersaceKids2
+            },
+            {
+                name: "Young Versace Kids 刺繡羊毛圓帽",
+                image: YoungVersaceKids3
+            },
+            {
+                name: "Young Versace Kids 美杜莎印花連帽衛衣",
+                image: YoungVersaceKids4
+            },
+            {
+                name: "Young Versace Kids 嬰幼兒花卉 T-Shirt",
+                image: YoungVersaceKids5
+            },
+            {
+                name: "Young Versace Kids logo 印花衛衣",
+                image: YoungVersaceKids6
+            },
+        ]
+    },
+    "孫麥傑｜RAM PIECE PLUS": {
+        name: "孫麥傑｜RAM PIECE PLUS",
+        type: ["LIFESTYLE"],
+        intro: "在當代藝術文化的創意浪潮中，藝術家的創作結合流行時尚的公仔作品，所碰撞出來的火花，無疑是一個全新的新創藝術里程碑，值得大眾典藏。藝站當代藝廊將於 2022 年底重磅推出『RAM PIECE PLUS』迷你領頭羊實體公仔，身高 16.8 公分，取其諧音 168 象徵「一路發」，藉以祝福擁有者或藏家們事事一路發。我們同時將每一件迷你作品轉為動畫或影像的 NFT 領頭羊，讓藏家們一次擁有領頭羊實體作品及 NFT 內容，大大的豐富收藏價值。『RAM PIECE PLUS』領頭羊藝術公仔預計發行 365 款，象徵一年 365 天、 365 行，各行各業行行出狀元的領頭羊，此款全球限量 200 件，藏家將有機會收藏到和自己生日相同的藝術作品，請大家拭目以待！",
+        link: "https://www.breezeonline.com/category/brand/9404?id=brand&id=9404&page=1",
+        image: RAMPIECEPLUS,
+        product: [
+            {
+                name: "孫麥傑｜RAM PIECE PLUS 領頭羊藝術公仔",
+                image: RAMPIECEPLUS1
+            }
+        ]
+    },
+    "Alexander McQueen": {
+        name: "Alexander McQueen",
+        type: ["女士","男士"],
+        intro: "Alexander McQueen 是英國知名時尚品牌，由時裝設計師 Lee Alexander McQueen 創立於 1992 年。設計充滿天馬行空的創意，極具戲劇性，作品常以狂野的方式表達情感力量、天然能量、浪漫但又決絕的現代感，具有很高的辨識度。現有產品線涵蓋男女成衣、配飾、眼鏡、香水等。",
+        link: "https://www.breezeonline.com/search?q=Alexander+McQueen",
+        image: AlexanderMcQueen,
+        product: [
+            {
+                name: "Alexander McQueen 休閒鞋 運動鞋 經典小白鞋",
+                image: AlexanderMcQueen1
+            },
+            {
+                name: "Alexander Mcqueen 品牌經典壓紋戒指手拿包",
+                image: AlexanderMcQueen2
+            },
+            {
+                name: "Alexander McQueen 時尚性感車線牛仔馬甲",
+                image: AlexanderMcQueen3
+            },
+            {
+                name: "Alexander Mcqueen 時尚流行拼色拉鍊造型短靴",
+                image: AlexanderMcQueen4
+            },
+            {
+                name: "Alexander McQueen 時尚經典品牌Logo 棉質連帽大學衣",
+                image: AlexanderMcQueen5
+            },
+            {
+                name: "Alexander McQueen 時尚潮流鑽飾V領羊毛針衣",
+                image: AlexanderMcQueen6
+            }
+        ]
+    },
+    "VEJA": {
+        name: "VEJA",
+        type: ["女士","男士"],
+        intro: "VEJA 是創辦於 2004 年的法國鞋履品牌，以簡單斜「V」字 Logo 設計及繽紛顏色搭配稱霸名人鞋櫃。品牌以西班牙文命名，翻成中文即為「看」的意思，創辦人希望消費者不僅能看見設計巧思，同時也能看到品牌在設計與製造背後的流程與意義。在生產過程中，VEJA 一路保持支持環保原則、堅持永續概念！",
+        link: "https://www.breezeonline.com/search?q=VEJA",
+        image: VEJA,
+        product: [
+            {
+                name: "VEJA 休閒鞋 運動鞋 經典小白鞋 (白)",
+                image: VEJA1
+            },
+            {
+                name: "VEJA 休閒鞋 運動鞋 經典小白鞋 女鞋",
+                image: VEJA2
+            },
+            {
+                name: "VEJA 休閒鞋 運動鞋 經典小白鞋 男鞋",
+                image: VEJA3
+            },
+            {
+                name: "VEJA 休閒鞋 運動鞋 經典小白鞋 (白黑)",
+                image: VEJA4
+            },
+            {
+                name: "VEJA 休閒鞋 運動鞋 經典帆布鞋 女鞋",
+                image: VEJA5
+            },
+            {
+                name: "VEJA 休閒鞋 運動鞋",
+                image: VEJA6
+            },
+        ]
+    },
+    "BE@RBRICK": {
+        name: "BE@RBRICK",
+        type: ["LIFESTYLE"],
+        intro: "BE@RBRICK 庫柏力克熊是由日本玩具公司 MEDICOM TOY 主理人赤司龍彥所打造出的人氣公仔，經常攜手知名潮流、精品品牌以及藝術家聯名合作推出獨一無二限定款，吸引了不少死忠粉絲與公仔收藏家購買，成為瘋迷全球的夢幻收藏品。",
+        link: "https://www.breezeonline.com/search?q=BE%40RBRICK",
+        image: BERBRICK,
+        product: [
+            {
+                name: "BE@RBRICK Bape 金 100%+400%",
+                image: BERBRICK1
+            },
+            {
+                name: "BE@RBRICK Bape 銀 100%+400%",
+                image: BERBRICK2
+            },
+            {
+                name: "BE@RBRICK Exit 100%+400%",
+                image: BERBRICK3
+            },
+            {
+                name: "BE@RBRICK Keith Haring Andy Mouse 400%",
+                image: BERBRICK4
+            },
+            {
+                name: "BE@RBRICK Marvin 100%+400%",
+                image: BERBRICK5
+            },
+            {
+                name: "BE@RBRICK The Great Wave Off Kanagawa 神奈川 400% + 100%",
+                image: BERBRICK6
+            }
+        ]
+    },
+    "Supreme": {
+        name: "Supreme",
+        type: ["女士","男士"],
+        intro: "品牌初期以滑板文化為基礎，將街頭藝術、音樂和時尚巧妙融合，這樣的獨特組合迅速吸引了一眾年輕潮流追隨者，奠定了 Supreme 歷史的基石。以紅框白字的 Supreme 字樣著稱，這不僅僅是一個標誌，更是一種態度的象徵。",
+        link: "https://www.breezeonline.com/search?q=Supreme",
+        image: Supreme,
+        product: [
+            {
+                name: "Supreme 24SS Cinch Bag 水桶包 迷彩",
+                image: Supreme1
+            },
+            {
+                name: "Supreme 24SS Cinch Bag 水桶包 黑",
+                image: Supreme2
+            },
+            {
+                name: "Supreme 24SS Shoulder Bag 肩包 深藍",
+                image: Supreme3
+            },
+            {
+                name: "Supreme 24SS Woven Shoulder Bag 編織BV 肩背小包 銀灰/寶藍/黑 SS24B43",
+                image: Supreme4
+            },
+            {
+                name: "Supreme Bogo Cap",
+                image: Supreme5
+            },
+            {
+                name: "Supreme x Nike Air Force 1 黑 CU9225-001",
+                image: Supreme6
+            },
+        ]
+    },
+    "Human Made": {
+        name: "Human Made",
+        type: ["女士","男士","LIFESTYLE"],
+        intro: "HUMAN MADE 是由 A BATHING APE 的創辦人 NIGO 全新打造的時尚品牌，其風格主打古著，每一款服飾都散發著經典且充滿年代感的吸引力。這些設計靈感源自 NIGO 本人對 VINTAGE 服飾的熱愛與收藏，他作為一位狂熱的收藏家，善於在現有服飾基礎上進行重新組合和創新，呈現出嶄新的作品。",
+        link: "https://www.breezeonline.com/search?q=Human+Made",
+        image: HumanMade,
+        product: [
+            {
+                name: "Human Made 6 Panel Twill Cap 老帽 卡其/黑 HM27GD104",
+                image: HumanMade1
+            },
+            {
+                name: "Human Made 愛心毛毯 紅/黑 HM27GD152",
+                image: HumanMade2
+            },
+            {
+                name: "Human Made Heart Silver Earring 純銀耳環 HM28GD069",
+                image: HumanMade3
+            },
+            {
+                name: "Human Made Heart Silver Necklace 純銀項鍊 HM28GD067",
+                image: HumanMade4
+            },
+            {
+                name: "Human Made Heart Sliver Bracelet 純銀手鍊 HM28GD068",
+                image: HumanMade5
+            },
+            {
+                name: "Human Made Heart Sliver Ring 純銀戒指 黑色 HM28GD066",
+                image: HumanMade6
+            }
+        ]
+    },
+    "S.CAB Design": {
+        name: "S.CAB Design",
+        type: ["LIFESTYLE"],
+        intro: "S.CAB Design 始於 1957 年，位於義大利北部布雷西亞擁有三座工廠、從原料到成品製作過程 100% 來自義大利。一直以來對環境的關注引導我們採用尖端的技術設計與當代知名的建築師、設計師合作，70 年來從未停止研發開拓新的材料，並在高科技聚合物家具領域受到科思創專利材料認可，產品在探討永續、尊重環境方面獲得許多獎項的肯定。",
+        link: "https://www.breezeonline.com/category/brand/8647?id=brand&id=8647&page=1",
+        image: SCAB,
+        product: [
+            {
+                name: "S.CAB / HUG Armchair 浮雕設計扶手椅可堆疊奶油米灰",
+                image: SCABDesign1
+            },
+            {
+                name: "S.CAB / HUG Armchair 浮雕設計扶手椅可堆疊鼠尾草綠",
+                image: SCABDesign2
+            },
+            {
+                name: "S.CAB / HUG chair 擁抱椅＿單椅無扶手可堆疊純白色",
+                image: SCABDesign3
+            },
+            {
+                name: "Dress Code 41x41 h.40咖啡邊桌方桌VOVO天空藍",
+                image: SCABDesign4
+            },
+            {
+                name: "Sisi-Bold Arm 扶手椅NL 時髦銀管TGF6銀管、織面粉藍",
+                image: SCABDesign5
+            },
+            {
+                name: "Tripe' Folding 可折疊 h.75 VB白 金屬Ø 70 cm亞麻白/石英藍",
+                image: SCABDesign6
+            },
+        ]
+    },
+    "VÖODÖOMÖI": {
+        name: "VÖODÖOMÖI",
+        type: ["美妝保養","香水香氛"],
+        intro: "起源於法文音韻裡的祈願自麗，好魔 VÖODÖOMÖI 期盼與您同行，告別寂寞，喚醒深埋在肌膚與心緒裡，獨一無二的美。",
+        link: "https://www.breezeonline.com/category/brand/4575?id=brand&id=4575&page=1",
+        image: VOODOOMOI,
+        product: [
+            {
+                name: "VÖODÖOMÖI 好魔 X 文華旅行組三件組",
+                image: VOODOOMOI1
+            },
+            {
+                name: "SHIAMAL X VÖODÖOMÖI 火山岩擴香組 (玫瑰)",
+                image: VOODOOMOI2
+            },
+            {
+                name: "SHIAMAL X VÖODÖOMÖI 火山岩擴香組 (青檸)",
+                image: VOODOOMOI3
+            },
+            {
+                name: "SHIAMAL X VÖODÖOMÖI 火山岩擴香組 (茉莉)",
+                image: VOODOOMOI4
+            },
+            {
+                name: "SHIAMAL X VÖODÖOMÖI 火山岩擴香組 (廣藿)",
+                image: VOODOOMOI5
+            },
+            {
+                name: "SHIAMAL X VÖODÖOMÖI 火山岩擴香組 (檀香)",
+                image: VOODOOMOI6
+            },
+        ]
+    },
+    "Off-White": {
+        name: "Off-White",
+        type: ["男士"],
+        intro: "Off-White 由 Virgil Abloh 於 2013 年創立，以都市奢華風格驚艷了眾人，並且「以典雅方法演繹當代風尚」，設計出一件又一件備受追捧的作品。前衛潮流的設計、充滿趣味的細節以及別出心裁的剪裁使 Off-White 傳達出濃厚的時尚氣質，是打造摩登造型不容忽視的品牌。",
+        link: "https://www.breezeonline.com/search?q=Off-White",
+        image: OffWhite,
+        product: [
+            {
+                name: "AIR JORDAN 4 X OFF-WHITE",
+                image: OffWhite1
+            },
+            {
+                name: "Nike x Off-White™ 防水外套 黑色 DV4451-010",
+                image: OffWhite2
+            },
+            {
+                name: "Nike x Off-White™ 防水風褲 草綠色 DV4453-389",
+                image: OffWhite3
+            },
+            {
+                name: "Nike x Off-White™ 防水風褲 黑色 DV4453-010",
+                image: OffWhite4
+            },
+            {
+                name: "Nike x Off-White™ 運動外套 草綠色 DV4452-389",
+                image: OffWhite5
+            },
+            {
+                name: "Nike x Off-White™ 運動外套 黑色 DV4452-010",
+                image: OffWhite6
+            },
+        ]
+    },
+    "Self-portrait": {
+        name: "Self-portrait",
+        type: ["女士"],
+        intro: "來自英國倫敦的 Self-Portrait 成立於 2013 年， 品牌精神充滿女人味同時結合了街頭元素。品牌設計使用大量拼接、蕾絲編織工藝以及俐落的版型設計，打造出女性化又帶點個性的獨特風格，相當有現代風格卻又保有浪漫感。",
+        link: "",
+        image: SelfPortrait,
+        product: [
+            {
+                name: "Self-portrait Hotfix 滿水鑽蝴蝶結迷你單肩包(灰)",
+                image: SelfPortrait1
+            }
+        ]
+    },
+    "Stella McCartney": {
+        name: "Stella McCartney",
+        type: ["女士"],
+        intro: "英國設計師 Stella McCartney 於 2001 年成立同名品牌，致力於以「永續」和「合乎道德」的方式引領潮流。",
+        link: "",
+        image: StellaMcCartney,
+        product: [
+            {
+                name: "Stella McCartney 穿孔logo肩背包(大象灰)",
+                image: StellaMcCartney1
+            },
+            {
+                name: "Stella McCartney 穿孔logo肩背包(黑色)",
+                image: StellaMcCartney2
+            },
+        ]
+    },
+    "CELINE": {
+        name: "CELINE",
+        type: ["女士","男士"],
+        intro: "法國的奢侈品牌，創立於 1945 年，由設計師 Celine Vipiana 所創立。最初，Celine 專注於定制兒童鞋和皮革製品，隨著時間推移，品牌逐漸發展成為知名的高端時裝品牌，並以簡約、優雅且現代的設計風格著稱。Celine 在時尚界的地位不容小覷，無論是在服裝、皮具還是配飾方面，均深受全球時尚愛好者和名人的青睞。",
+        link: "https://www.breezeonline.com/search?q=CELINE",
+        image: Celine,
+        product: [
+            {
+                name: "Celine 展示品 Triomphe 亮澤牛皮凱旋門斜背包(VINTAGE)",
+                image: Celine1
+            },
+            {
+                name: "Celine 凱旋門經典短夾(老花)",
+                image: Celine2
+            },
+            {
+                name: "Celine Claude Mini 牛皮斜背包(VINTAGE)",
+                image: Celine3
+            },
+            {
+                name: "Celine Triomphe 帆布斜背貝殼鍊包(VINTAGE)",
+                image: Celine4
+            },
+            {
+                name: "Celine Triomphe 飾面黃銅不對稱圈形耳環(VINTAGE)",
+                image: Celine5
+            },
+            {
+                name: "Celine Triomphe帆布八卡對開短夾(VINTAGE)",
+                image: Celine6
+            },
+        ]
+    },
+    "CHANEL": {
+        name: "CHANEL",
+        type: ["女士"],
+        intro: "法國著名的奢侈時尚品牌，創立於 1910 年，由傳奇設計師 Coco Chanel（可可·香奈兒）創辦。香奈兒不僅是全球最具影響力的時尚品牌之一，其獨特的設計理念和不拘一格的創新精神，也深刻改變了 20 世紀的時尚面貌。香奈兒以其簡約優雅、永恆經典的設計風格聞名，尤其在女裝、香水、包袋、珠寶等領域擁有無與倫比的影響力。",
+        link: "https://www.breezeonline.com/category/brand/8038?id=brand&id=8038&page=1",
+        image: CHANEL,
+        product: [
+            {
+                name: "Chanel 19短夾(深焦糖/金)",
+                image: Chanel1
+            },
+            {
+                name: "Chanel 菱格中夾(白/香檳金logo)",
+                image: Chanel2
+            },
+            {
+                name: "Chanel 經典中夾(黑/荔枝紋/金logo)",
+                image: Chanel3
+            },
+            {
+                name: "Chanel 經典WOC (黑/銀/荔枝紋)",
+                image: Chanel4
+            },
+            {
+                name: "Chanel boy woc (黑/金)",
+                image: Chanel5
+            },
+            {
+                name: "Chanel Flap bag (細紋/中型菱格/金黑雙色鏈帶掛愛心吊飾)",
+                image: Chanel6
+            },
+        ]
+    },
+    "Hermès": {
+        name: "Hermès",
+        type: ["女士"],
+        intro: "是一家源自法國的奢侈品牌，創立於 1837 年，專注於高端皮革製品、時裝、香水、珠寶、配飾等領域。以卓越的工藝、極致的品質和經典的設計而聞名，愛馬仕是世界上最具代表性和最具影響力的奢侈品牌之一。品牌的每一件產品都體現了愛馬仕對傳統工藝和精緻設計的堅持，其包袋、絲巾、皮具等經典產品幾乎成為奢華和高端生活的象徵。",
+        link: "https://www.breezeonline.com/category/brand/8100?id=brand&id=8100&page=1",
+        image: Hermes,
+        product: [
+            {
+                name: "Hermes Constance To go 鱷魚皮金釦長夾_斜背包",
+                image: Hermes1
+            },
+            {
+                name: "HERMES Evelyne 16 經典小牛皮鏤空洞飾H LOGO金扣肩背包(Gold/金棕/銀釦)",
+                image: Hermes2
+            },
+            {
+                name: "Hermes Evelyne 16 Amazone (象灰/金扣)",
+                image: Hermes3
+            },
+            {
+                name: "Hermes Picotin Lock 18 (暗夜藍金扣)(偏黑)",
+                image: Hermes4
+            },
+            {
+                name: "Hermes Roulis slim 錢包/腰包",
+                image: Hermes5
+            },
+            {
+                name: "Hermes Roulis Slim 錢包/腰包(黑)",
+                image: Hermes6
+            },
+        ]
+    },
+    "Toyo-Sasaki": {
+        name: "Toyo-Sasaki",
+        type: ["LIFESTYLE"],
+        intro: "日本高質量玻璃代表，主要以生產營業用的玻璃器皿為主，其生產的各式機器製的強化玻璃杯酒杯玻璃盤等因耐撞力佳以及破損率低，而受到世界各國的喜愛及認證。",
+        link: "https://www.breezeonline.com/search?q=Toyo-Sasaki",
+        image: ToyoSasaki,
+        product: [
+            {
+                name: "Toyo-Sasaki 和心對杯組285ml(櫻花紋)(2杯)",
+                image: ToyoSasaki1
+            },
+            {
+                name: "Toyo-Sasaki 高濑川冷酒壺杯套組(雪藍)(1壺2杯)",
+                image: ToyoSasaki2
+            },
+            {
+                name: "Toyo-Sasaki 琥珀啤酒對杯組 360ml",
+                image: ToyoSasaki3
+            },
+            {
+                name: "Toyo-Sasaki 銀之月冷茶杯5入組(附杯碟)",
+                image: ToyoSasaki4
+            },
+            {
+                name: "Toyo-Sasaki Spah堆疊水杯2入組/灰/210ml",
+                image: ToyoSasaki5
+            },
+            {
+                name: "Toyo-Sasaki Spah堆疊水杯2入組/藍/210ml",
+                image: ToyoSasaki6
+            },
+        ]
+    },
+    "Stelton": {
+        name: "Stelton",
+        type: ["LIFESTYLE"],
+        intro: "Stelton 是丹麥最知名的居家設計品牌之一。其設計核心為：永恆、簡約、功能、創新。品牌除了獨創工藝技術外，多年來致力於與才華橫溢的國際知名設計師合作，展現獨特且實用的風格，產品廣受喜愛。",
+        link: "https://www.breezeonline.com/search?q=Stelton",
+        image: Stelton,
+        product: [
+            {
+                name: "Stelton 啄木鳥真空保溫壺-白-1L",
+                image: Stelton1
+            },
+            {
+                name: "Stelton 啄木鳥真空保溫壺(雲朵藍)",
+                image: Stelton2
+            },
+            {
+                name: "Stelton 啄木鳥真空保溫壺(霧黑)",
+                image: Stelton3
+            },
+            {
+                name: "Stelton Amphora真空保溫茶壺(粉紅)",
+                image: Stelton4
+            },
+            {
+                name: "Stelton Keep Cool保溫隨身瓶(古銅金)",
+                image: Stelton5
+            },
+            {
+                name: "Stelton啄木鳥真空保溫壺(紅)",
+                image: Stelton6
+            },
+        ]
+    },
+    "Eva Solo": {
+        name: "Eva Solo",
+        type: ["LIFESTYLE"],
+        intro: "1913 年創立的丹麥品牌 Eva Solo 是全球國際設計獎項的常勝軍，承襲百年精湛的工藝技術，融合時代潮流的創新設計，堅持創造出「簡單、漂亮且真正有用途的產品」，讓生活成為經典，並將北歐設計哲學傳遞至你我家中。",
+        link: "https://www.breezeonline.com/search?q=Eva+Solo",
+        image: EvaSolo,
+        product: [
+            {
+                name: "Eva Solo 編織T冷水瓶1L-橘",
+                image: EvaSolo1
+            },
+            {
+                name: "Evasolo 圓底編織T泡茶壺1L-綠",
+                image: EvaSolo2
+            },
+            {
+                name: "Evasolo Nordic Kitchen不鏽鋼16cm單手鍋(附蓋/1.5L)",
+                image: EvaSolo3
+            },
+            {
+                name: "Evasolo Nordic Kitchen不鏽鋼平底鍋附蓋D24cm",
+                image: EvaSolo4
+            },
+            {
+                name: "Evasolo Nordic Kitchen不鏽鋼雙耳湯鍋D20cm-附蓋",
+                image: EvaSolo5
+            },
+            {
+                name: "Eva Solo Thimble真空保溫壺1L‧ 灰",
+                image: EvaSolo6
+            }
+        ]
+    },
+    "寬庭 Kuan's Living": {
+        name: "寬庭 Kuan's Living",
+        type: ["LIFESTYLE"],
+        intro: "寬庭 Kuan's Living 是一個源自台灣的生活品牌，專注於提供高品質、現代化且具有設計感的家居與生活用品。該品牌的理念是結合美學、實用性與舒適感，為消費者創造出符合現代生活需求的家居體驗。",
+        link: "https://www.breezeonline.com/category/brand/3248?id=brand&id=3248&page=1",
+        image: KuansLiving,
+        product: [
+            {
+                name: "Addison Ross 經典圓角琺瑯相框 5x7 銀灰",
+                image: KuansLiving1
+            },
+            {
+                name: "Dr. Vranjes Firenze 玫瑰菸草 擴香 250ml",
+                image: KuansLiving2
+            },
+            {
+                name: "Dr. Vranjes Firenze 貴族紅酒 擴香 500ml",
+                image: KuansLiving3
+            },
+            {
+                name: "KAMASANA 舒緩記憶枕-含生物萃取油 MemoMalva(高支撐度)（一對）",
+                image: KuansLiving4
+            },
+            {
+                name: "KENZO 虎頭 水藍 午安毯 (海灘巾) 90x160cm",
+                image: KuansLiving5
+            },
+            {
+                name: "KENZO 領帶物語 靠墊 45x45cm (含心)",
+                image: KuansLiving6
+            },
+        ]
+    },
+    "Nike": {
+        name: "Nike",
+        type: ["女士","男士"],
+        intro: "我們通過採取行動幫助運動員發揮潛力，為運動員和體育運動的持續進步提供支持。NIKE, Inc. 的每一項工作都以團隊為先的心態為基礎，培養創新文化和共同目標，以產生持久的影響。",
+        link: "https://www.breezeonline.com/search?q=Nike",
+        image: NIKE,
+        product: [
+            {
+                name: "Nike Air Force 1 Pixel 灰銀米白 大金鍊 像素結構",
+                image: Nike1
+            },
+            {
+                name: "Nike Dunk High X AMBUSH 黑白",
+                image: Nike2
+            },
+            {
+                name: "Travis Scott x Air Jordan 1 卡其 高筒",
+                image: Nike3
+            },
+            {
+                name: "Travis Scott x Air Jordan 1 Low OG Black Phantom 全黑幻影 倒勾 大尺碼",
+                image: Nike4
+            },
+            {
+                name: "Travis Scott x Air Jordan 1 Low OG Olive 橄欖綠 倒勾 男款",
+                image: Nike5
+            },
+            {
+                name: "Nike Zoom Vomero 5 Light Orewood Brown 淺棕",
+                image: Nike6
+            }
+        ]
+    },
+    "Breeze Beauty": {
+        name: "Breeze Beauty",
+        type: ["美妝保養","香水香氛"],
+        intro: "名媛、貴婦愛用的私藏美顏聖品，Breeze Beauty 專區應有盡有！匯集 Helena Rubinstein、Lancôme、La Mer、Hermès、SK-II 等國際暢銷品牌，獨家推出「明星跨品牌混搭組合」，以極致迷人的優惠價格提供消費者全方位的肌膚保養之選。",
+        link: "https://www.breezeonline.com/category/brand/2316?id=brand&id=2316&page=1",
+        image: BreezeBeauty,
+        product: [
+            {
+                name: "CHANEL 香奈兒 CHANCE 淡香精 100ml",
+                image: BreezeBeauty1
+            },
+            {
+              name: "ESTEE LAUDER/LANCOME 跨界雙天后修護賦活組",
+              image: BreezeBeauty2
+            },
+            {
+              name: "ESTEE LAUDER 小棕瓶加大版雙入組",
+              image: BreezeBeauty3
+            },
+            {
+              name: "Guerlain / YSL 皇家極效精華秒殺組",
+              image: BreezeBeauty4
+            },
+            {
+                name: "Lamer 海洋拉娜 經典乳霜 100ml",
+                image: BreezeBeauty5
+            },
+            {
+                name: "TOM FORD 香水三件組禮盒12mlX3",
+                image: BreezeBeauty6
+            }
+        ]
+    }
+}
 
 const route = useRoute();
 const router = useRouter();
@@ -412,28 +1368,41 @@ const isDetailShow = ref(false);
 const showProduct = ref("all");
 const floorGuideBrand = ref(null);
 const productList = ref([]);
+const recommendList = ref([
+  {
+    name: '',
+    image: '',
+  },
+  {
+    name: '',
+    image: '',
+  },
+  {
+    name: '',
+    image: '',
+  },
+  {
+    name: '',
+    image: '',
+  },
+  {
+    name: '',
+    image: '',
+  },
+  {
+    name: '',
+    image: '',
+  },
+])
 
-function getRandomItemsFromFloorData(floorData, itemCount) {
-  const allItems = Object.values(floorData).flat();
 
-  // 使用 Set 確保不重複選取
-  const result = new Set();
-  while (result.size < itemCount && result.size < allItems.length) {
-    const randomItem = allItems[Math.floor(Math.random() * allItems.length)];
-    result.add(randomItem);
-  }
-
-  return Array.from(result);
-}
-
-const recommendList = getRandomItemsFromFloorData(product, 6);
 
 function clickProduct(query) {
   showProduct.value = query.name;
   if (showProduct.value === "all") {
-    productList.value = recommendList;
+    productList.value = recommendList.value;
   } else {
-    productList.value = recommendList.filter(
+    productList.value = recommendList.value.filter(
       (product) => product.name === showProduct.value
     );
   }
@@ -449,7 +1418,11 @@ function clickCloseActiveProduct() {
 }
 
 onMounted(() => {
-  productList.value = recommendList;
+  console.log(product[route.query.brand])
+  product[route.query.brand].product.forEach((e,i) => {
+    recommendList.value[i] = e
+  })
+  console.log(recommendList.value)
   setTimeout(() => {
     animationFadeIn.value = true;
   }, 0);
@@ -462,21 +1435,21 @@ onMounted(() => {
     ref="floorGuideBrand"
   >
     <div class="logo-wrapper">
-      <img :src="route.query.image" alt="" />
+      <img :src="product[route.query.brand].image" alt="" />
     </div>
     <hr />
     <div class="intro">
       <div class="info">
-        <div class="title">{{ route.query.name }}</div>
+        <div class="title">{{ product[route.query.brand].name }}</div>
         <pre
-          v-html="route.query.intro"
+          v-html="product[route.query.brand].intro"
           :class="{ show_all_detail: isDetailShow }"
         ></pre>
         <button class="intro-btn" type="button" @click="clickShowDetail()">
-          {{ isDetailShow ? "收起全文" : "展開全文"
-          }}<img
+          {{ isDetailShow ? "收起全文" : "展開全文"}}
+          <img
             src="../../assets/arrow-down.png"
-            :style="{ rotate: isDetailShow ? '180deg' : '0deg' }"
+            :style="{ rotate: isDetailShow ? '-180deg' : '0deg' }"
             alt=""
           />
         </button>
@@ -538,19 +1511,6 @@ onMounted(() => {
             </div>
           </li>
         </ul>
-      </div>
-      <div class="qrcode" :class="{ 'product-showing': showProduct !== 'all' }">
-        <div class="title">
-          <img :src="ImagePhone" alt="" />
-          品牌線上官網連結
-        </div>
-        <qrcode-vue
-          :value="route.query.link"
-          :size="120"
-          level="M"
-          foreground="black"
-          background="transparent"
-        />
       </div>
     </div>
   </div>
@@ -624,6 +1584,7 @@ onMounted(() => {
         align-items: center;
         img {
           margin-left: 10px;
+          transition: rotate 0.3s;
         }
       }
     }
