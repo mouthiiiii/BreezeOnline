@@ -395,7 +395,6 @@ console.log(brandInfo.length)
       }
       .logo-wrapper {
         width: 100%;
-        min-height: 340px;
         display: flex;
         justify-content: center;
         align-items: center;

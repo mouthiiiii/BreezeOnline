@@ -8,7 +8,7 @@ import breezeonlineNow from '../assets/breezeonline_now.png'
           <div class="intro" style="--unit: 48px">微風精品線上</div>
         </div>
         <div>
-            <img :src="breezeonlineNow" alt="">
+            <img class="breezeonline-now" :src="breezeonlineNow" alt="">
         </div>
     </div>
   <router-view />
@@ -35,6 +35,9 @@ import breezeonlineNow from '../assets/breezeonline_now.png'
         color: #222222;
         letter-spacing: calc(var(--unit) * 12 / 100);
       }
+    }
+    .breezeonline-now {
+      width: 100%;
     }
 }
 </style>

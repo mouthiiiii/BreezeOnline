@@ -46,9 +46,9 @@ function clickLink(path) {
       class="swiper"
       :loop="true"
       :modules="modules"
-      :allowTouchMove="false"
+      :allowTouchMove="true"
       :autoplay="{
-        delay: 2500,
+        delay: 5000,
       }"
     >
       <swiper-slide>

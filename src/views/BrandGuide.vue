@@ -1,13 +1,15 @@
 <script setup>
-import { ref, watch } from "vue";
+import { onBeforeUnmount, ref, watch } from "vue";
 import { useRoute } from "vue-router"
 import QrcodeVue from "qrcode.vue";
 import { useBrandQrcodeStore } from "../store/brandQrcode";
+import { useCategoryStore } from "../store/brandCategory";
 
 import LinkBreezeonline from "../assets/link_breezeonline.png";
 
 const route = useRoute()
 const brandQrcodeStore = useBrandQrcodeStore();
+const categoryStore = useCategoryStore();
 
 // 小白點的初始位置
 const position = ref({ x: 902, y: 1440 });
@@ -70,6 +72,10 @@ watch(route, (newValue) => {
   }, 300);
 }, {
   immediate: true
+})
+
+onBeforeUnmount(() => {
+  categoryStore.setCategory('女士')
 })
 </script>
 <template>

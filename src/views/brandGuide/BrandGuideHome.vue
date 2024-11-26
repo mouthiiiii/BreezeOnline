@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from "vue";
 import { useRouter } from "vue-router";
+import { useCategoryStore } from "../../store/brandCategory";
 
 import SVGCategory01 from "../../assets/brand_category/SVGCategory01.vue";
 import SVGCategory02 from "../../assets/brand_category/SVGCategory02.vue";
@@ -114,6 +115,7 @@ const categoryList = [
 ];
 
 const router = useRouter();
+const categoryStore = useCategoryStore()
 
 const animationFadeOut = ref(false);
 const activeCategory = ref("");
@@ -124,6 +126,7 @@ const activeBrand = ref("no-active");
 
 function clickCategory(category) {
   console.log(category);
+  categoryStore.setCategory(category.name)
   activeCategory.value = category.name;
   activeBrandList.value = [];
   setTimeout(() => {
@@ -160,8 +163,18 @@ function onScroll() {
 }
 
 onMounted(() => {
-  activeCategory.value = "女士";
-  activeBrandList.value = brandList.women;
+  console.log(categoryStore.category)
+  if(categoryStore.category) {
+    activeCategory.value = categoryStore.category
+    categoryList.forEach((e) => {
+      if(e.name === categoryStore.category) {
+        activeBrandList.value = brandList[e.target]
+      }
+    })
+  } else {
+    activeCategory.value = '女士';
+    activeBrandList.value = brandList.women;
+  }
   if (brandWrapper.value) {
     brandWrapper.value.addEventListener("scroll", onScroll);
   }
