@@ -364,7 +364,7 @@ console.log(recommendList);
         align-items: center;
         border-bottom: 1px solid #A9A9A9;
         box-sizing: border-box;
-        margin-bottom: 42px;
+        margin-bottom: 38px;
         img {
           width: 100%;
         }
@@ -384,6 +384,7 @@ console.log(recommendList);
         letter-spacing: 5.76px;
         text-align: center;
         color: #222222;
+        margin-bottom: 36px;
       }
       .intro-wrapper {
         display: flex;
@@ -391,17 +392,17 @@ console.log(recommendList);
         pre {
           font-family: "Noto Sans TC";
           font-weight: 500;
-          font-size: 28.8px;
+          font-size: 27px;
           line-height: 40px;
           color: #222222;
-          letter-spacing: 5.76px;
+          letter-spacing: 1.08px;
           white-space: pre-wrap;
           word-wrap: break-word;
           margin-top: 0;
           margin-left: 55px;
           margin-right: 13px;
           padding-right: 20px;
-          height: 320px;
+          height: 300px;
           overflow-y: auto;
           // display: -webkit-box;
           // -webkit-box-orient: vertical;

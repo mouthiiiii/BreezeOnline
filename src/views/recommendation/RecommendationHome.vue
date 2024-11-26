@@ -2,6 +2,7 @@
 import { ref, onUnmounted, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import { useCameraStore } from "../../store/cameraStore";
+import gifLoading from "../../assets/gif/loading.gif"
 
 const router = useRouter();
 const cameraStore = useCameraStore();
@@ -16,7 +17,6 @@ function clickAnalyze() {
   isAnalyzing.value = true;
 
   analyzeTimeout = setTimeout(() => {
-    isAnalyzing.value = false;
     router.push({
       path: "/recommendation/RecommendationAnaylze",
     });
@@ -38,11 +38,13 @@ onUnmounted(() => {
     </div>
     <div class="action-wrapper">
       <div class="analyze-wrapper" v-if="isAnalyzing">
-        <img
-          class="analyze-loading"
-          src="../../assets/gif/loading.gif"
-          alt=""
-        />
+        <div class="header">
+          <div>分析中</div>
+          <div class="loading-gif">
+            <img :src="gifLoading" alt="">
+          </div>
+        </div>
+        <div class="analyze-loading"></div>
       </div>
       <div v-if="!isAnalyzing">
         <div class="intro">請脫下口罩、帽子進行辨識</div>
@@ -79,12 +81,60 @@ onUnmounted(() => {
   color: #222222;
   text-align: center;
   .analyze-wrapper {
-    height: 300px;
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    .header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: SourceHanSerifTC;
+      font-weight: 700;
+      font-size: 80px;
+      height: 72px;
+      color: #333333;
+      margin-bottom: 36px;
+      .loading-gif {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100px;
+        height: 100px;
+        img {
+
+          width: 200px;
+          height: 200px;
+        }
+      } 
+    }
     .analyze-loading {
-      width: 100%;
-      img {
-        max-width: 100%;
+      width: 830px;
+      height: 36px;
+      margin-top: 36px;
+      box-shadow: 1px 1px 4px 0px #00000040 inset;
+      border-radius: 4px;
+      &::after {
+        content: '';
+        display: block;
+        position: relative;
+        z-index: 10;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(to right, #84DADE 0%, #67D5D9 100%);
+        box-shadow: 0px 4px 16px 0px #68D3D9,2px 2px 4px 0px #22ACB2;
+        animation: animationWidthGrow 5s forwards;
+      }
+      @keyframes animationWidthGrow {
+        0% {
+          width: 0%;
+        } 50% {
+          width: 20%
+        } 70% {
+          width: 50%
+        } 100% {
+          width: 100%;
+        }
       }
     }
   }
