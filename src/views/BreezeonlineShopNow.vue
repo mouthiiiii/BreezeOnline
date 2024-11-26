@@ -1,4 +1,6 @@
-<script setup></script>
+<script setup>
+import breezeonlineNow from '../assets/breezeonline_now.png'
+</script>
 <template>
     <div class="breezeonline-shop-now">
         <div class="header">
@@ -6,7 +8,7 @@
           <div class="intro" style="--unit: 48px">微風精品線上</div>
         </div>
         <div>
-            <img src="../assets/demo.png" alt="">
+            <img :src="breezeonlineNow" alt="">
         </div>
     </div>
   <router-view />

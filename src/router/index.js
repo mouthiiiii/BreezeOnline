@@ -24,11 +24,6 @@ const router = createRouter({
             component: () => import("../views/brandGuide/BrandGuideHome.vue"),
           },
           {
-            path: "BrandGuideInner",
-            name: "BrandGuideInner",
-            component: () => import("../views/brandGuide/BrandGuideInner.vue")
-          },
-          {
             path: "BrandGuideBrand",
             name: "BrandGuideBrand",
             component: () => import("../views/brandGuide/BrandGuideBrand.vue")

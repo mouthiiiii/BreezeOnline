@@ -238,7 +238,7 @@ import KuansLiving3 from "../../assets/productt/寬庭 Kuan_s Living/3.jpg"
 import KuansLiving4 from "../../assets/productt/寬庭 Kuan_s Living/4.jpg"
 import KuansLiving5 from "../../assets/productt/寬庭 Kuan_s Living/5.jpg"
 import KuansLiving6 from "../../assets/productt/寬庭 Kuan_s Living/6.jpg"
-
+import productAlt from "../../assets/productt/product_alt.jpg"
 
 
 const product = {
@@ -503,11 +503,11 @@ const product = {
             },
             {
                 name: "Aquascutum New Styles 風衣(深藍) (UK6-背扣)",
-                image: "-lack-"
+                image: productAlt
             },
             {
                 name: "Aquascutum New Styles 風衣(深藍) (UK8-前扣)",
-                image: '-lack-'
+                image: productAlt
             }
         ]
     },
