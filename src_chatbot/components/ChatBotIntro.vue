@@ -53,7 +53,7 @@ function addWord(sentence) {
   }
 }
 onMounted(() => {
-  addWord('你好，我是微風南山小助手請問有甚麼需求嗎?')
+  addWord('你好，我是微風小助手請問有甚麼需求嗎?')
 })
 </script>
 <style scoped>

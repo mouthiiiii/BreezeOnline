@@ -98,7 +98,7 @@ import '../assets/main.css'
 
   const responseContainer = ref(null)
   let link =
-    'https://docs.google.com/forms/d/e/1FAIpQLSc63PkiCXwACDuHleBNVnEq9iBlYioXgISByzmnS7AnBI-MIQ/viewform'
+    'https://www.breezeonline.com/'
   
   onClickOutside(dropdown, () => {
     isShowContactUs.value = false
