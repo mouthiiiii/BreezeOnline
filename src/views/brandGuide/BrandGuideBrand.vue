@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import { useBrandQrcodeStore } from "../../store/brandQrcode";
 
 import ImageShoppingBag from "../../assets/shopping-bag.png";
 import ImageCloseCover from "../../assets/close-cover.png";
@@ -1362,6 +1363,7 @@ const product = {
 
 const route = useRoute();
 const router = useRouter();
+const brandQrcodeStore = useBrandQrcodeStore();
 
 const animationFadeIn = ref(false);
 const isDetailShow = ref(false);
@@ -1418,11 +1420,11 @@ function clickCloseActiveProduct() {
 }
 
 onMounted(() => {
-  console.log(product[route.query.brand])
+  console.log(product[route.query.brand].link)
+  brandQrcodeStore.setValue(product[route.query.brand].link)
   product[route.query.brand].product.forEach((e,i) => {
     recommendList.value[i] = e
   })
-  console.log(recommendList.value)
   setTimeout(() => {
     animationFadeIn.value = true;
   }, 0);

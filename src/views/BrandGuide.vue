@@ -2,10 +2,12 @@
 import { ref, watch } from "vue";
 import { useRoute } from "vue-router"
 import QrcodeVue from "qrcode.vue";
+import { useBrandQrcodeStore } from "../store/brandQrcode";
 
 import LinkBreezeonline from "../assets/link_breezeonline.png";
 
 const route = useRoute()
+const brandQrcodeStore = useBrandQrcodeStore();
 
 // 小白點的初始位置
 const position = ref({ x: 902, y: 1440 });
@@ -59,10 +61,13 @@ watch(route, (newValue) => {
   isDialogOpen.value = false;
   console.log(newValue.fullPath)
   if(newValue.fullPath === '/BrandGuide') {
-    qrcodeValue.value = 'https://www.breezeonline.com/'
-  } else {
-    qrcodeValue.value = ''
+    brandQrcodeStore.setValue('https://www.breezeonline.com/')
   }
+  setTimeout(() => {
+    qrcodeValue.value = brandQrcodeStore.value
+    console.log(brandQrcodeStore.value)
+    
+  }, 300);
 }, {
   immediate: true
 })
