@@ -52,13 +52,22 @@ function clickLink(path) {
       }"
     >
       <swiper-slide>
-        <img src="../assets/banner/banner001.png" alt="" />
+        <img src="../assets/banner/banner001.jpg" alt="" />
       </swiper-slide>
       <swiper-slide>
-        <img src="../assets/banner/banner002.png" alt="" />
+        <img src="../assets/banner/banner002.jpg" alt="" />
       </swiper-slide>
       <swiper-slide>
-        <img src="../assets/banner/banner003.png" alt="" />
+        <img src="../assets/banner/banner003.jpg" alt="" />
+      </swiper-slide>
+      <swiper-slide>
+        <img src="../assets/banner/banner004.jpg" alt="" />
+      </swiper-slide>
+      <swiper-slide>
+        <img src="../assets/banner/banner005.jpg" alt="" />
+      </swiper-slide>
+      <swiper-slide>
+        <img src="../assets/banner/banner006.png" alt="" />
       </swiper-slide>
     </swiper>
     <ul class="portal">
