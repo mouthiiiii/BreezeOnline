@@ -1434,6 +1434,7 @@ const recommendList = ref([
 ]);
 
 function clickProduct(query) {
+  if(!query.name) return
   showProduct.value = query.name;
   if (showProduct.value === "all") {
     productList.value = recommendList.value;
