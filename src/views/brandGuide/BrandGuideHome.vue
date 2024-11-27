@@ -33,6 +33,7 @@ const brandList = {
     "CELINE",
     "CHANEL",
     "Hermès",
+    "Nike",
   ],
   men: [
     "Burberry",
@@ -43,6 +44,7 @@ const brandList = {
     "Human Made",
     "Off-White",
     "CELINE",
+    "Nike",
   ],
   kids: [
     "Byer's Choice",
@@ -55,8 +57,8 @@ const brandList = {
     "Young Versace",
   ],
   market: [],
-  beauty: ["VÖODÖOMÖI"],
-  fragrance: ["VÖODÖOMÖI"],
+  beauty: ["VÖODÖOMÖI", "Breeze Beauty"],
+  fragrance: ["VÖODÖOMÖI", "Breeze Beauty"],
   electronics: [],
   lifestyle: [
     "Spiegelau",
