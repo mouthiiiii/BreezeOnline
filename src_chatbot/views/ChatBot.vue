@@ -11,17 +11,31 @@
         <div
           ref="dropdown"
           class="contact_us_btn-xs d-none d-xs-flex"
+          :style="{ color: subwayCallColor === '#FFFFFF' ? '#FFFFFF':'black',
+            backgroundColor: subwayCallColor === '#FFFFFF' ? '#67D5D9':'#FFFFFF'
+          }"
           v-show="isShowContactUs"
+          @touchstart="handleContactStart"
+          @touchend="handleContactEnd"
           @click="trackClickRobot('聯絡我們')"
         >
-          <a :href="`${link}`" target="_blank" class="contact_tag">聯絡我們</a>
+          <SVGSubwayCall :color="subwayCallColor" />
+          
+          <a :href="`${link}`" target="_blank" class="contact_tag" :style="{ color: subwayCallColor === '#FFFFFF' ? '#FFFFFF':'black'
+          }">聯絡我們</a>
         </div>
         <div
           ref="dropdown"
           class="contact_us_btn d-xs-none"
+          :style="{ color: subwayCallColor === '#FFFFFF' ? '#FFFFFF':'black',
+            backgroundColor: subwayCallColor === '#FFFFFF' ? '#67D5D9':'#FFFFFF'
+          }"
+          @touchstart="handleContactStart"
+          @touchend="handleContactEnd"
           @click="trackClickRobot('聯絡我們')"
         >
-          <a :href="`${link}`" target="_blank" class="contact_tag">聯絡我們</a>
+          <SVGSubwayCall :color="subwayCallColor" />
+          <a :href="`${link}`" target="_blank" class="contact_tag" :style="{ color: subwayCallColor === '#FFFFFF' ? '#FFFFFF':'black'}">聯絡我們</a>
         </div>
       </div>
       <div class="response-container" ref="responseContainer">
@@ -77,6 +91,7 @@ import '../assets/main.css'
 
   
   //picture
+  import SVGSubwayCall from '../assets/SVGSubwayCall.vue'
   import sendIcon from '../assets/user_input_arrow.svg'
   import threeDots from '../assets/contact_dot_btn.svg'
   import iconSpeech from '../components/icons/iconSpeech.vue'
@@ -93,6 +108,7 @@ import '../assets/main.css'
   const answer_question = ref({
     text: ''
   })
+  const subwayCallColor = ref('#898888')
   const dropdown = ref(null)
   const speechButton = ref(null)
 
@@ -111,6 +127,13 @@ import '../assets/main.css'
       microStatus.value.stop()
     }
   })
+
+  function handleContactStart() {
+    subwayCallColor.value = '#FFFFFF'
+  }
+  function handleContactEnd() {
+    subwayCallColor.value = '#898888'
+  }
   
   // 機器人小助手自動提交問題-----------------
   function handleIntroQuestion(question) {
@@ -247,7 +270,6 @@ import '../assets/main.css'
     position: absolute;
     height: 40px;
     right: 30px;
-    color: black;
     padding: 3px 16px;
     border-radius: 4px;
     border: 1px solid #00000020;
@@ -255,11 +277,7 @@ import '../assets/main.css'
     align-items: center;
     // justify-content: center;
     background-color: white;
-    &::before {
-      display: inline-flex;
-      line-height: 20px;
-      content: url('../assets/subway_call.svg');
-    }
+    
     .contact_tag {
       font-size: 16px;
       font-weight: 700;
@@ -336,9 +354,8 @@ import '../assets/main.css'
       border-radius: 50px;
       &:has(.user-input:focus) {
         outline: none;
-        border: 1px solid #D2BA84;
-        box-shadow: 0px 0px 0px 4px #D2BA8440;
-
+        border: 1px solid #84DADE;
+        box-shadow: 0px 0px 0px 4px #84DADE40;
       }
       .speech-icon-wrap {
         background-color: #fff;
