@@ -12,5 +12,5 @@ fi
 
 npm install
 npm run build:main
-
-sudo mv -f -T  dist/main /var/www/html
+sudo rm /var/www/html/*
+sudo mv -f -T dist/main /var/www/html
