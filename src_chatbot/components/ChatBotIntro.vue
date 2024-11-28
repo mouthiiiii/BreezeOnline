@@ -80,6 +80,7 @@ onMounted(() => {
   margin-left: auto;
   height: 50px;
   width: fit-content;
+  max-width: calc(100% - 96px);
   border-radius: 16px;
   border: 1px solid #00000020;
   position: relative;
@@ -95,26 +96,29 @@ onMounted(() => {
   padding-bottom: 17px;
 }
 .chatbot_intro_options::after {
+  --unit: 2px;
   content: '';
   position: absolute;
   width: 20px;
   height: 20px;
-  left: calc(50% - 25px);
-  bottom: -50px;
-  border: 25px solid;
+  left: calc(50% - 10px);
+  bottom: -20px;
+  clip-path: polygon(0 0, 50% calc(100% - var(--unit)), 100% 0, 100% var(--unit), 50% 100%, 0 var(--unit));
+  background-color: #00000020;
+  /* border: 10px solid;
   border-color: transparent transparent #00000020 transparent;
   transform: rotate(-180deg);
-  box-sizing: border-box;
+  box-sizing: border-box; */
 }
 .chatbot_intro_options::before {
   content: '';
   position: absolute;
   width: 5px;
   height: 5px;
-  left: calc(50% - 25px);
-  bottom: -48px;
+  left: calc(50% - 10px);
+  bottom: -19px;
   z-index: 1;
-  border: 25px solid;
+  border: 10px solid;
   border-color: transparent transparent white transparent;
   transform: rotate(-180deg);
   box-sizing: border-box;

@@ -53,6 +53,38 @@ const router = createRouter({
         ]
       },
       {
+        path: "/Sticker",
+        name: "Sticker",
+        component: () => import("../views/Sticker.vue"),
+        children: [
+          {
+            path: "",
+            name: "StickerHome",
+            component: () => import("../views/Sticker/StickerHome.vue")
+          },
+          {
+            path: "TakePhoto",
+            name: "TakePhoto",
+            component: () => import("../views/Sticker/TakePhoto.vue")
+          },
+          {
+            path: "PhotoConfirm",
+            name: "PhotoConfirm",
+            component: () => import("../views/Sticker/PhotoConfirm.vue")
+          },
+          {
+            path: "SendEmail",
+            name: "SendEmail",
+            component: () => import("../views/Sticker/SendEmail.vue")
+          },
+          {
+            path: "PhotoReceive",
+            name: "PhotoReceive",
+            component: () => import("../views/Sticker/PhotoReceive.vue")
+          },
+        ]
+      },
+      {
         path: "/ChatBot",
         name: "ChatBot",
         component: () => import("../views/ChatBot.vue"),

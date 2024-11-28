@@ -352,6 +352,7 @@ import '../assets/main.css'
       width: 100%;
       max-width: 1075px;
       border-radius: 50px;
+      box-sizing: border-box;
       &:has(.user-input:focus) {
         outline: none;
         border: 1px solid #84DADE;

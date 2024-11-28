@@ -54,10 +54,9 @@ watch(route, (newValue) => {
   </div>
   <div
     class="footer"
-    v-if="
-      route.fullPath === '/' ||
-      route.fullPath === '/recommendation/RecommendationAnaylze'
-    "
+    :class="{ hide_footer: route.fullPath !== '/' &&
+      route.fullPath !== '/recommendation/RecommendationAnaylze'}"
+  
   >
     <div>
       <img :src="airobot" alt="" />
@@ -104,6 +103,7 @@ watch(route, (newValue) => {
 }
 .footer {
   position: fixed;
+  z-index: 10000;
   bottom: 0;
   left: 0;
   height: 330px;
@@ -113,6 +113,12 @@ watch(route, (newValue) => {
   justify-content: space-around;
   align-items: center;
   background-color: #222222;
+  transition: bottom 0.3s;
+
+  &.hide_footer {
+    bottom: -330px;
+  }
+  
   button {
     width: 224px;
     height: 68px;
@@ -149,5 +155,20 @@ watch(route, (newValue) => {
       color: #f0f0f0;
     }
   }
+  .tips {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 81px;
+  color: #FFFFFF;
+  font-family: "Noto Sans TC";
+  font-size: 40px;
+  font-weight: 400;
+  background-color: #333333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 }
 </style>
