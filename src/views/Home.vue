@@ -160,25 +160,25 @@ onMounted(() => {
 </template>
 <style lang="scss" scoped>
 .home {
-  width: 1080px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   .swiper {
-    max-width: 1080px;
-    width: 100vh;
+    width: 100%;
     .swiper-slide {
       display: flex;
       align-items: end;
       img {
         width: 100%;
+        aspect-ratio: 135/76;
       }
     }
   }
   .portal {
     width: 100%;
-    height: calc(100vh - 1118px);
+    height: calc(100% - 1118px);
     // display: grid;
     // column-gap: 24px;
     // row-gap: 24px;
@@ -187,11 +187,10 @@ onMounted(() => {
     // background-color: #444444;
     li {
       width: 100%;
+      height: calc((100vh - 510px - 1080px * 76 / 135)/2);
       display: flex;
       border-bottom: 1px solid #a9a9a9;
       button {
-        width: 100%;
-        height: 100%;
         background-color: #ffffff;
         display: flex;
         flex-direction: column;
@@ -210,7 +209,7 @@ onMounted(() => {
         }
         &.square {
           width: 50%;
-          height: 401px;
+          height: 100%;
           &:not(:last-of-type) {
             border-right: 1px solid #a9a9a9;
           }

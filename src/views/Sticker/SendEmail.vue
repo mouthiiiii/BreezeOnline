@@ -281,16 +281,20 @@ watch(imageStore, (newValue) => {
   button {
     width: 22px;
     height: 22px;
+    box-sizing: border-box;
     background-color: transparent;
     margin-right: 10px;
     display: flex;
     justify-content: center;
     border: 2.5px solid #333333;
+    background-color: #FFFFFF;
+    overflow: hidden;
+    padding: 0;
 
     img {
       background-color: #67D5D9;
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
     }
   }
 }

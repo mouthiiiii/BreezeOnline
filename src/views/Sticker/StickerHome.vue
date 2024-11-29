@@ -225,7 +225,7 @@ onMounted(() => {
       }
     }
     .my-swiper {
-      height: 1200px;
+      height: 1400px;
       padding-top: 60px;
       .swiper-slide {
         width: 430px;
