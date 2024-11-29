@@ -1,14 +1,15 @@
 <script setup>
 import { onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { useImageStore } from "../../stores/imageStore";
-import { useTimerStore } from "../../stores/timerStore";
+import { useImageStore } from "../../store/imageStore";
+import { useTimerStore } from "../../store/timerStore";
 
 import QrcodeVue from "qrcode.vue";
 
-import GifEmailSended from "../../assets/gif/GifEmailSended.gif";
+import GifEmailSended from "../../assets/gif/send.gif";
 import QRCodeCard from "../../assets/QRCodeCard.png";
-import QRCodeCardnoQRCode from "../../assets/QRCodeCardnoQRCode.png"
+
+// import QRCodeCardnoQRCode from "../../assets/QRCodeCardnoQRCode.png"
 
 import { postUploadCamera, postSendingEmail } from "../../api/apiSticker";
 
@@ -100,14 +101,14 @@ onUnmounted(() => {
   <div v-if="viewsStatus === 'gettingQRCode'">
     <div class="QRCode-wrapper">
       <img :src="QRCodeCard" alt="" />
-      <qrcode-vue
+      <!-- <qrcode-vue
         class="qr_img"
         :value="qrcodeUrl"
         :size="120"
         level="M"
         foreground="black"
         background="transparent"
-      />
+      /> -->
     </div>
     <div class="QRCode-btn-wrapper">
       <button class="btn T4-color" type="button" @click="goTo('/Sticker')">
@@ -134,7 +135,7 @@ onUnmounted(() => {
   text-align: center;
   font-size: 48px;
   font-weight: 500;
-  font-family: Noto Sans TC Medium;
+  font-family: Noto Sans TC;
   color: #000000;
 }
 .email-btn-wrapper {
@@ -146,18 +147,17 @@ onUnmounted(() => {
   button {
     width: 240px;
     height: 90px;
-    background-color: var(--T1-color);
-    border-radius: 12px;
+    background-color: #67D5D9;
     border: none;
     padding-left: 48px;
     padding-right: 48px;
     padding-top: 10px;
     padding-bottom: 10px;
-    font-family: Noto Sans TC Medium;
-    font-weight: 500;
+    font-family: SourceHanSerifTC;
+    font-weight: 900;
     font-size: 48px;
     line-height: 69.5px;
-    color: var(--T5-color);
+    color: #FFFFFF;
     box-shadow: 0px 0px 16px 0px #00000029;
   }
 }
@@ -166,7 +166,7 @@ onUnmounted(() => {
   width: 100%;
   display: flex;
   justify-content: center;
-  margin-top: 207px;
+  margin-top: 288px;
   .qr_img {
     position: absolute;
     margin-top: 560px;
@@ -181,26 +181,26 @@ onUnmounted(() => {
   margin-top: 120px;
   .btn {
     height: 90px;
-    border-radius: 12px;
     border: none;
-    font-family: GenSenRounded;
-    font-weight: 500;
+    font-family: SourceHanSerifTC;
+    font-weight: 900;
     font-size: 48px;
     line-height: 48px;
     padding-left: 48px;
     padding-right: 48px;
     padding-top: 21px;
     padding-bottom: 21px;
-    color: var(--T3-color);
     margin-right: 25px;
     margin-left: 25px;
   }
 }
 
 .T4-color {
-  background: var(--T4-color);
+  color: #FFFFFF;
+  background-color: #67D5D9;
 }
 .T1-color {
-  background-color: var(--T1-color);
+  color: #A9A9A9;
+  background-color: #FFFFFF;
 }
 </style>

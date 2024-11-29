@@ -8,7 +8,6 @@ import DialogConsent from "../../components/dialog/DialogConsent.vue";
 import Keyboard from "../../components/keyboard/Keyboard.vue";
 
 import tick from "../../assets/tick.svg";
-import bgSticker from "../../assets/bg-sticker.png";
 
 import zhTw from "../../../locales/zh-tw";
 
@@ -25,7 +24,7 @@ const optionList = [
 ];
 const consentInfo = zhTw.Sticker.PhotoConfirm.consent
 
-const imgWidth = ref("680px");
+const imgWidth = ref("580px");
 const imgMarginTop = ref("60px");
 const toggleConsent = ref(false);
 const sendOpacity = ref("50%");
@@ -125,7 +124,6 @@ watch(imageStore, (newValue) => {
 })
 </script>
 <template>
-  <img class="position-absolute" :src="bgSticker" alt="">
   <div class="dialog-wrapper" v-if="btnActive">
     <DialogConsent
       :header="'個人資料提供同意書'"
@@ -211,10 +209,6 @@ watch(imageStore, (newValue) => {
   </div>
 </template>
 <style lang="scss" scoped>
-.position-absolute {
-  position: absolute;
-  z-index: -1;
-}
 .dialog-wrapper {
   position: absolute;
   z-index: 9999;
@@ -239,7 +233,7 @@ watch(imageStore, (newValue) => {
 }
 .email-info {
   font-size: 48px;
-  font-family: GenSenRounded;
+  font-family: Noto Sans TC;
   font-weight: 500;
   text-align: center;
   box-sizing: border-box;
@@ -278,7 +272,7 @@ watch(imageStore, (newValue) => {
   align-items: center;
   font-size: 36px;
   line-height: 36px;
-  font-family: GenSenRounded;
+  font-family: Noto Sans TC;
   margin-top: 30px;
 
   button {
@@ -288,9 +282,10 @@ watch(imageStore, (newValue) => {
     margin-right: 10px;
     display: flex;
     justify-content: center;
+    border: 2.5px solid #333333;
 
     img {
-      background-color: var(--T1-color);
+      background-color: #67D5D9;
       width: 18px;
       height: 18px;
     }
@@ -304,23 +299,22 @@ watch(imageStore, (newValue) => {
     width: 192px;
     height: 90px;
     border: none;
-    border-radius: 12px;
     padding-top: 21px;
     padding-bottom: 21px;
     padding-left: 48px;
     padding-right: 48px;
-    background-color: var(--T1-color);
+    background-color: #67D5D9;
     box-shadow: 0px 0px 16px 0px #00000029;
 
-    font-family: GenSenRounded;
+    font-family: SourceHanSerifTC;
     font-weight: 500;
     font-size: 48px;
-    color: var(--T3-color);
+    color: #FFFFFF;
     line-height: 48px;
   }
 }
 .T1-color {
-  color: var(--T1-color);
+  color: #002BFF;
 }
 .text-underline {
   text-decoration: underline;

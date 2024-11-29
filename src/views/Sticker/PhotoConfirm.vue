@@ -4,8 +4,6 @@ import { useRoute, useRouter } from "vue-router";
 import { useImageStore } from "../../store/imageStore";
 import html2canvas from "html2canvas";
 
-import bgSticker from "../../assets/bg-sticker.png";
-
 const route = useRoute();
 const router = useRouter();
 const imageStore = useImageStore();
@@ -28,7 +26,7 @@ function goTo(path, query) {
   }
 }
 async function photoConfirm() {
-  await getImage(finalImage.value);
+  
   clearInterval(idle);
   goTo("/Sticker/SendEmail");
 }
@@ -39,7 +37,7 @@ async function getImage(image) {
     allowTaint: true, // 允许跨域图像
     useCORS: true, // 处理跨域
     width: image.scrollWidth, // 设置画布宽度为元素的实际宽度
-    height: image.scrollHeight, // 设置画布高度为元素的实际高度
+    height: 1224, // 设置画布高度为元素的实际高度
   });
 
   const resultDataURL = canvas.toDataURL("image/png");
@@ -49,7 +47,6 @@ async function getImage(image) {
 const ulDynamicStyles = computed(() => {
   const styles = {
     paddingTop: '0'
-
     // Add more properties as needed
   };
 
@@ -142,8 +139,8 @@ const imgDynamicStyles = computed(() => {
       styles.marginTop = "-550px"
       break;
     case "4":
-      styles.width = "480px"
-      styles.marginLeft = "-110px"
+      styles.width = "380px"
+      styles.marginLeft = "-60px"
       styles.marginTop = "100px"
       break;
     default:
@@ -169,8 +166,12 @@ const idle = setInterval(() => {
   }
 }, 10000000);
 
-onMounted(() => {
+onMounted(async() => {
   photo.value = imageStore.imageData;
+  setTimeout(async () => {
+    
+    await getImage(finalImage.value);
+  }, 500);
 });
 
 onUnmounted(() => {
@@ -178,29 +179,29 @@ onUnmounted(() => {
 });
 </script>
 <template>
-  <img class="position-absolute" :src="bgSticker" alt="">
   <div class="idle-reminder">{{ backword }}秒後自動返回首頁</div>
   <div class="confirm-wrapper">
     <div>
       <div class="complete-photo" ref="finalImage">
         <!-- <ul :style="{
           paddingTop: photoAmount === '2' ? '300px' : '170px',
-        }">
+          }">
           <li
-            :style="liDynamicStyles"
-            v-for="img in photo"
+          :style="liDynamicStyles"
+          v-for="img in photo"
           >
           <img class="photo" :style="imgDynamicStyles" :src="img" alt="" />
-          </li>
-        </ul> -->
-        <ul :style="ulDynamicStyles">
-          <li :style="liDynamicStyles" v-for="img in photo">
-            <img class="photo" :style="imgDynamicStyles" :src="img" alt="" />
-          </li>
-        </ul>
-        <img class="img-frame" :src="frame" alt="" />
-      </div>
-
+        </li>
+      </ul> -->
+      <ul :style="ulDynamicStyles">
+        <li :style="liDynamicStyles" v-for="img in photo">
+          <img class="photo" :style="imgDynamicStyles" :src="img" alt="" />
+        </li>
+      </ul>
+      <img class="img-frame" :src="frame" alt="" />
+    </div>
+    <img class="final-image" :src="imageStore.finalImageData" alt="">
+    
       <div class="mt-50 text-center">
         <button class="btn btn_reshoot" type="button" @click="reshoot">
           重新拍攝
@@ -213,15 +214,11 @@ onUnmounted(() => {
   </div>
 </template>
 <style lang="scss" scoped>
-.position-absolute {
-  position: absolute;
-  z-index: -1;
-}
 .idle-reminder {
-  font-family: GenSenRounded;
+  font-family: Noto Sans TC;
   font-weight: 500;
   font-size: 40px;
-  color: var(--T4-color);
+  color: #797979;
   text-align: center;
   margin-top: 96px;
   margin-bottom: 15px;
@@ -236,6 +233,8 @@ onUnmounted(() => {
     height: 1224px;
     overflow: hidden;
     text-align: center;
+    position: absolute;
+    z-index: -2;
     .img-frame {
       position: relative;
       z-index: 2;
@@ -254,6 +253,10 @@ onUnmounted(() => {
         }
       }
     }
+  }
+
+  .final-image {
+    width: 580px;
   }
 
   .btn {
@@ -280,9 +283,6 @@ onUnmounted(() => {
   }
 }
 
-.T1-color {
-  color: var(--T1-color);
-}
 .text-underline {
   text-decoration: underline;
 }

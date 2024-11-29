@@ -85,19 +85,13 @@ function agreeButton() {
     width: 905px;
     height: 1313px;
     border-radius: 10px 10px 0 0;
-    background: linear-gradient(
-      to bottom,
-      var(--T4-color) 0,
-      var(--T4-color) 20px,
-      var(--T3-color) 20px,
-      var(--T3-color) 100%
-    );
+    background: linear-gradient(to bottom, #84DADE 0, #84DADE 20px, #FFFFFF 20px, #FFFFFF 100%);
 
     .header {
       font-size: 48px;
-      font-family: GenSenRounded;
+      font-family: Noto Sans TC;
       font-weight: 700;
-      color: var(--T2-color);
+      color: #333333;
       width: 100%;
       display: flex;
       justify-content: center;
@@ -107,10 +101,10 @@ function agreeButton() {
     .info-wrapper {
       width: 100%;
       height: 1096px;
-      font-family: GenSenRounded;
+      font-family: Noto Sans TC;
       font-weight: 400;
       font-size: 32px;
-      color: var(--T2-color);
+      color: #333333;
       display: flex;
       justify-content: center;
       .info-content {
@@ -131,7 +125,7 @@ function agreeButton() {
           align-items: center;
           font-size: 36px;
           line-height: 36px;
-          font-family: GenSenRounded;
+          font-family: Noto Sans TC;
           padding-top: 30px;
           border-top: 1px solid #C4C4C4;
 
@@ -139,12 +133,13 @@ function agreeButton() {
             width: 22px;
             height: 22px;
             background-color: transparent;
+            border: 2.5px solid #333333;
             margin-right: 10px;
             display: flex;
             justify-content: center;
 
             img {
-              background-color: var(--T1-color);
+              background-color: #67D5D9;
               width: 18px;
               height: 18px;
             }
@@ -162,7 +157,7 @@ function agreeButton() {
       justify-content: center;
       align-items: center;
       border-radius: 50%;
-      background-color: var(--T3-color);
+      background-color: #FFFFFF;
       border: none;
     }
   }
@@ -175,6 +170,6 @@ function agreeButton() {
   }
 }
 .T1-color {
-  color: var(--T1-color);
+  color: #002BFF;
 }
 </style>
