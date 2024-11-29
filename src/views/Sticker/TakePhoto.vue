@@ -104,6 +104,7 @@ function goTo(path, query) {
 
 onMounted(() => {
   imageStore.clearImageData()
+  imageStore.clearFinalImageData()
   timerStore.startListening(180000, router) // 閒置 3min 進待機畫面
   cameraStore.cameraOn(videoDom.value)
 });

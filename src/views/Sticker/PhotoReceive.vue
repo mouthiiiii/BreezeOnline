@@ -1,8 +1,9 @@
 <script setup>
-import { onMounted, onUnmounted, ref, watch } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useImageStore } from "../../store/imageStore";
 import { useTimerStore } from "../../store/timerStore";
+import { useStageStore } from "../../store/stickerStage";
 
 import QrcodeVue from "qrcode.vue";
 
@@ -17,6 +18,7 @@ const route = useRoute();
 const router = useRouter();
 const imageStore = useImageStore();
 const timerStore = useTimerStore();
+const stageStore = useStageStore();
 // route.query = 用戶填入 email
 const viewsStatus = ref("sendingEmail");
 
@@ -59,6 +61,7 @@ function base64UrlEncode(img) {
 
 function statusChange(status) {
   viewsStatus.value = status;
+  stageStore.setStageToggle(false);
 }
 
 
@@ -100,7 +103,7 @@ onUnmounted(() => {
 
   <div v-if="viewsStatus === 'gettingQRCode'">
     <div class="QRCode-wrapper">
-      <img :src="QRCodeCard" alt="" />
+      <!-- <img :src="QRCodeCard" alt="" /> -->
       <!-- <qrcode-vue
         class="qr_img"
         :value="qrcodeUrl"
@@ -111,7 +114,7 @@ onUnmounted(() => {
       /> -->
     </div>
     <div class="QRCode-btn-wrapper">
-      <button class="btn T4-color" type="button" @click="goTo('/Sticker')">
+      <button class="btn T4-color" type="button" @click="goTo('/Sticker');stageStore.setStageToggle(false)">
         再拍一次
       </button>
       <button class="btn T1-color" type="button" @click="goTo('/')">
@@ -164,6 +167,7 @@ onUnmounted(() => {
 
 .QRCode-wrapper {
   width: 100%;
+  height: 785px;
   display: flex;
   justify-content: center;
   margin-top: 288px;

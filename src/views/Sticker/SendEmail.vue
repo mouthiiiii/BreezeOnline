@@ -3,6 +3,7 @@ import { ref, onMounted, watch } from "vue";
 import { useRouter } from "vue-router";
 import { useImageStore } from "../../store/imageStore";
 import { useTimerStore } from "../../store/timerStore";
+import { useStageStore } from "../../store/stickerStage";
 
 import DialogConsent from "../../components/dialog/DialogConsent.vue";
 import Keyboard from "../../components/keyboard/Keyboard.vue";
@@ -16,6 +17,7 @@ import { postSendingEmail } from "../../api/apiSticker";
 const router = useRouter();
 const imageStore = useImageStore()
 const timerStore = useTimerStore()
+const stageStore = useStageStore()
 
 const photo = ref(imageStore.finalImageData);
 const optionList = [
@@ -111,6 +113,7 @@ function sendEmail() {
 }
 
 onMounted(() => {
+  stageStore.setStageToggle(true)
   timerStore.startListening(180000, router) // 閒置 3min 進待機畫面
   setTimeout(() => {
       // settimeout 用途 => 進入宏任務列隊

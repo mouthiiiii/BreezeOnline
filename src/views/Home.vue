@@ -6,20 +6,18 @@ import { Autoplay } from "swiper/modules";
 import BrandGuide from "../assets/home/BrandGuide.svg";
 import BreezonlineShopNow from "../assets/home/BreezeonlineShopNow.svg";
 import RecommendedBrand from "../assets/home/RecommendedBrand.svg";
+import PhotoBooth from "../assets/home/PhotoBooth.svg"
+
+import { getBanner } from "../api/apiDisplay";
 
 import "swiper/css";
+import { ref, onMounted } from "vue";
 
 const modules = [Autoplay];
 
 const router = useRouter();
 
 const portalList = [
-  {
-    name: "微風精品線上",
-    nameEn: "BREEZEONLINE SHOP NOW",
-    image: BreezonlineShopNow,
-    link: "/BreezeonlineShopNow",
-  },
   {
     name: "品牌導覽",
     nameEn: "BRAND GUIDE",
@@ -32,13 +30,40 @@ const portalList = [
     image: RecommendedBrand,
     link: "/Recommendation",
   },
+  {
+    name: "微風精品線上",
+    nameEn: "BREEZEONLINE SHOP NOW",
+    image: BreezonlineShopNow,
+    link: "/BreezeonlineShopNow",
+  },
+  {
+    name: "拍貼機",
+    nameEn: "PHOTO BOOTH",
+    image: PhotoBooth,
+    link: "/Sticker"
+  }
 ];
+
+const bannerList = ref(["",""])
+
+async function apiGetBanner() {
+  try {
+    const response = await getBanner()
+    bannerList.value = response.data
+  } catch (err) {
+    console.error(err)
+  }
+}
 
 function clickLink(path) {
   router.push({
     path: path,
   });
 }
+
+onMounted(() => {
+  // apiGetBanner()
+})
 </script>
 <template>
   <div class="home">
@@ -50,7 +75,11 @@ function clickLink(path) {
       :autoplay="{
         delay: 5000,
       }"
+      v-if="bannerList.length"
     >
+      <!-- <swiper-slide v-for="banner in bannerList">
+        <img :src="banner" alt="">
+      </swiper-slide> -->
       <swiper-slide>
         <img src="../assets/banner/banner001.jpg" alt="" />
       </swiper-slide>
@@ -71,7 +100,7 @@ function clickLink(path) {
       </swiper-slide>
     </swiper>
     <ul class="portal">
-      <li>
+      <!-- <li>
         <button
           class="rect"
           type="button"
@@ -85,8 +114,17 @@ function clickLink(path) {
             </div>
           </div>
         </button>
-      </li>
+      </li> -->
       <li>
+        <button
+          class="square"
+          type="button"
+          @click="clickLink(portalList[0].link)"
+        >
+          <img :src="portalList[0].image" alt="" />
+          <div class="name">{{ portalList[0].name }}</div>
+          <div class="name-en">{{ portalList[0].nameEn }}</div>
+        </button>
         <button
           class="square"
           type="button"
@@ -96,6 +134,8 @@ function clickLink(path) {
           <div class="name">{{ portalList[1].name }}</div>
           <div class="name-en">{{ portalList[1].nameEn }}</div>
         </button>
+      </li>
+      <li>
         <button
           class="square"
           type="button"
@@ -104,6 +144,15 @@ function clickLink(path) {
           <img :src="portalList[2].image" alt="" />
           <div class="name">{{ portalList[2].name }}</div>
           <div class="name-en">{{ portalList[2].nameEn }}</div>
+        </button>
+        <button
+          class="square"
+          type="button"
+          @click="clickLink(portalList[3].link)"
+        >
+          <img :src="portalList[3].image" alt="" />
+          <div class="name">{{ portalList[3].name }}</div>
+          <div class="name-en">{{ portalList[3].nameEn }}</div>
         </button>
       </li>
     </ul>
@@ -139,6 +188,7 @@ function clickLink(path) {
     li {
       width: 100%;
       display: flex;
+      border-bottom: 1px solid #a9a9a9;
       button {
         width: 100%;
         height: 100%;
@@ -160,7 +210,7 @@ function clickLink(path) {
         }
         &.square {
           width: 50%;
-          height: 453px;
+          height: 401px;
           &:not(:last-of-type) {
             border-right: 1px solid #a9a9a9;
           }

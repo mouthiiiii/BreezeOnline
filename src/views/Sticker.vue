@@ -1,7 +1,8 @@
 <script setup>
-import { onMounted, onUnmounted } from "vue";
+import { onMounted, onUnmounted, watch } from "vue";
 import { useRoute } from "vue-router"
 import { useImageStore } from "../store/imageStore";
+import { useStageStore } from "../store/stickerStage"
 
 import stickerStage from "../assets/sticker_stage.png";
 
@@ -10,18 +11,22 @@ import "swiper/css/pagination";
 
 const route = useRoute()
 const imageStore = useImageStore()
+const stageStore = useStageStore()
 
 onMounted(() => {
-  console.log(route.fullPath)
 })
 
 onUnmounted(() => {
   imageStore.clearImageData()
+  stageStore.setStageToggle(false)
+})
+watch(stageStore.stage, (newValue) => {
+  console.log('stage:' + newValue)
 })
 </script>
 <template>
-  <div class="bg-screenshot" v-if="route.fullPath !== '/Sticker'">
-    <div class="stage"></div>
+  <div class="bg-screenshot">
+    <div class="stage" :style="{ width: stageStore.stage?'calc(100% - 170px)':'0'}"></div>
     <div class="bottom-stage">
       <img :src="stickerStage" alt="">
 
@@ -37,8 +42,20 @@ onUnmounted(() => {
   width: 100%;
   height: 100vh;
   background: linear-gradient(0deg, #6D96AF 1.05%, #7EA2B8 8.07%, #A4BDCE 26.6%, #C3D2E0 44.96%, #D9E2EC 62.88%, #E6EBF3 80.15%, #EAEEF6 96.04%);
+  display: flex;
+  justify-content: center;
+  .stage {
+    position: relative;
+    z-index: 3;
+    height: calc(100vh - 320px);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0.03%, rgba(255, 255, 255, 0) 100%);
+    clip-path: polygon(calc(100% / 4) 0, calc(100% * 3 / 4) 0, 100% 100%, 0 100%);
+    transition: width .3s;
+
+  }
   .bottom-stage {
     position: fixed;
+    z-index: 2;
     bottom: 81px;
     width: 100%;
     height: 240px;
