@@ -124,6 +124,7 @@ onMounted(() => {
       >
         <swiper-slide v-for="slide in slideList">
           <img :src="slide.img" alt="" />
+          <div class="reflection" :style="{ backgroundImage: `url(${slide.img})`}"></div>
         </swiper-slide>
       </swiper>
     </div>
@@ -236,9 +237,26 @@ onMounted(() => {
           max-height: 100%;
           box-shadow: 0px 5px 10px 0px #0000004d;
         }
+        .reflection {
+          position: absolute;
+          top: 100%; /* 放在原圖下方 */
+          left: 0;
+          margin-left: 50px;
+          width: 430px;
+          height: 100%;
+          background-size: cover;
+          background-repeat: no-repeat;
+          transform: scaleY(-1); /* 垂直翻轉 */
+          opacity: 0.5;
+          mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0));
+          -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0));
+        }
       }
       .swiper-slide-active {
         transform: scale(1);
+        .reflection {
+          margin-top: 30px;
+        }
       }
     }
   }

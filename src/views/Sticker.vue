@@ -25,7 +25,7 @@ watch(stageStore.stage, (newValue) => {
 })
 </script>
 <template>
-  <div class="bg-screenshot">
+  <div class="bg-screenshot" v-if="route.fullPath !== '/Sticker'">
     <div class="stage" :style="{ width: stageStore.stage?'calc(100% - 170px)':'0'}"></div>
     <div class="bottom-stage">
       <img :src="stickerStage" alt="">
@@ -69,6 +69,7 @@ watch(stageStore.stage, (newValue) => {
 }
 .tips {
   position: fixed;
+  z-index: 999;
   bottom: 0;
   left: 0;
   width: 100%;
