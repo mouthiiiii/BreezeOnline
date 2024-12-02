@@ -3,7 +3,7 @@ import { ref, computed, onUnmounted, onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import html2canvas from "html2canvas";
 import { useImageStore } from "../../store/imageStore";
-import { useStageStore } from "../../store/stickerStage";
+import { useStageStore } from "../../store/stickerStageStore";
 
 const route = useRoute();
 const router = useRouter();
@@ -28,7 +28,7 @@ function goTo(path, query) {
   }
 }
 async function photoConfirm() {
-  clearInterval(idle);
+  // clearInterval(idle);
   goTo("/Sticker/SendEmail");
 }
 
@@ -156,16 +156,16 @@ function reshoot() {
   goTo("back");
 }
 
-const idle = setInterval(() => {
-  // 10 秒自動返回首頁功能
+// const idle = setInterval(() => {
+//   // 10 秒自動返回首頁功能
 
-  if (backword.value > 0) {
-    backword.value--;
-  } else {
-    clearInterval(idle);
-    router.push("/");
-  }
-}, 10000000);
+//   if (backword.value > 0) {
+//     backword.value--;
+//   } else {
+//     clearInterval(idle);
+//     router.push("/");
+//   }
+// }, 10000000);
 
 onMounted(async () => {
   photo.value = imageStore.imageData;
@@ -176,11 +176,11 @@ onMounted(async () => {
 });
 
 onUnmounted(() => {
-  clearInterval(idle);
+  // clearInterval(idle);
 });
 </script>
 <template>
-  <div class="idle-reminder">{{ backword }}秒後自動返回首頁</div>
+  <!-- <div class="idle-reminder">{{ backword }}秒後自動返回首頁</div> -->
   <div class="confirm-wrapper">
     <div>
       <div class="complete-photo" ref="finalImage">
@@ -193,7 +193,9 @@ onUnmounted(() => {
       </div>
       <div class="final-image">
         <img :src="imageStore.finalImageData" alt="" />
-        <div class="mask" :style="{ height: imageStore.finalImageData?'0':'100%'}"></div>
+        <div class="mask" :style="{ opacity: imageStore.finalImageData?'0':'1'}">
+          <img :src="frame" alt="">
+        </div>
       </div>
 
       <div class="mt-50 text-center">
@@ -221,6 +223,7 @@ onUnmounted(() => {
   width: 100%;
   display: flex;
   justify-content: center;
+  margin-top: 169px;
 
   .complete-photo {
     width: 688px;
@@ -256,8 +259,8 @@ onUnmounted(() => {
       z-index: 2;
       width: 100%;
       height: 100%;
-      background-color: black;
-      transition: height .3s;
+      background-color: #FFFFFF;
+      transition: opacity 2s;
     }
     img {
       position: absolute;

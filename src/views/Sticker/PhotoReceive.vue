@@ -3,7 +3,7 @@ import { onMounted, onUnmounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useImageStore } from "../../store/imageStore";
 import { useTimerStore } from "../../store/timerStore";
-import { useStageStore } from "../../store/stickerStage";
+import { useStageStore } from "../../store/stickerStageStore";
 
 import QrcodeVue from "qrcode.vue";
 

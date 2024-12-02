@@ -3,7 +3,7 @@ import { ref, onMounted, watch } from "vue";
 import { useRouter } from "vue-router";
 import { useImageStore } from "../../store/imageStore";
 import { useTimerStore } from "../../store/timerStore";
-import { useStageStore } from "../../store/stickerStage";
+import { useStageStore } from "../../store/stickerStageStore";
 
 import DialogConsent from "../../components/dialog/DialogConsent.vue";
 import Keyboard from "../../components/keyboard/Keyboard.vue";
@@ -128,7 +128,7 @@ watch(imageStore, (newValue) => {
 })
 </script>
 <template>
-  <div class="dialog-wrapper" v-if="btnActive">
+  <div class="dialog-wrapper" v-show="btnActive">
     <DialogConsent
       :header="'個人資料提供同意書'"
       :infoList="consentInfo"

@@ -2,12 +2,9 @@
 import { onMounted, onUnmounted, watch } from "vue";
 import { useRoute } from "vue-router"
 import { useImageStore } from "../store/imageStore";
-import { useStageStore } from "../store/stickerStage"
+import { useStageStore } from "../store/stickerStageStore";
 
 import stickerStage from "../assets/sticker_stage.png";
-
-import "swiper/css";
-import "swiper/css/pagination";
 
 const route = useRoute()
 const imageStore = useImageStore()

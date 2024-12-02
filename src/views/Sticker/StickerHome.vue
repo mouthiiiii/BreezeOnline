@@ -7,8 +7,6 @@ import frame001 from "../../assets/frame/frame001.png";
 import frame002 from "../../assets/frame/frame002.png";
 import frame003 from "../../assets/frame/frame003.png";
 import frame004 from "../../assets/frame/frame004.png";
-import frame005 from "../../assets/frame/frame005.png";
-import frame006 from "../../assets/frame/frame006.png";
 import borderCamera from "../../assets/border-camera.png";
 
 import "swiper/css";
@@ -31,8 +29,8 @@ const slideList = [
   },
   {
     img: frame002,
-    photoNum: 1,
-    frameStyle: "ver",
+    photoNum: 3,
+    frameStyle: "hor",
   },
   {
     img: frame003,
@@ -41,18 +39,8 @@ const slideList = [
   },
   {
     img: frame004,
-    photoNum: 3,
-    frameStyle: "hor",
-  },
-  {
-    img: frame005,
-    photoNum: 4,
-    frameStyle: "ver",
-  },
-  {
-    img: frame006,
-    photoNum: 4,
-    frameStyle: "ver",
+    photoNum: 2,
+    frameStyle: "square",
   },
 ];
 
@@ -190,15 +178,14 @@ onMounted(() => {
   }
   .slider {
     height: 1444px;
-    background-color: var(--T3-color);
+    background-color: #FFFFFF;
     text-align: center;
-    margin-top: 50px;
     .swiper-title {
       font-size: 64px;
       font-family: SourceHanSerifTC;
       font-weight: 600;
       color: #67d5d9;
-      padding-top: 60px;
+      padding-top: 80px;
     }
     .action-buttons {
       position: absolute;
