@@ -106,6 +106,7 @@ function sendEmail() {
   Data.append('base64_img', base64Img)
   apiPostSendingEmail({
     email:customEmail.value + emailSuffix.value,
+    get_url: 0,
   }, Data)
   goTo("/Sticker/PhotoReceive", {
     email: customEmail.value + emailSuffix.value,
@@ -223,7 +224,7 @@ watch(imageStore, (newValue) => {
   width: 100%;
   display: flex;
   justify-content: center;
-  margin-top: 169px;
+  margin-top: 109px;
 
   .complete-photo {
     max-width: 100%;
@@ -266,7 +267,7 @@ watch(imageStore, (newValue) => {
     width: 355px;
     height: 78px;
     border-radius: 0 12px 12px 0;
-    background-color: var(--T3-color);
+    background-color: #FFFFFF;
   }
 }
 .consent-wrapper {

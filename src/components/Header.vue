@@ -53,7 +53,7 @@ onUnmounted(() => {
     z-index: 10000;
     width: calc(100% - calc(var(--padding-width)*2));
     height: 180px;
-    background-color: var(--T3-color);
+    background-color: #FFFFFF;
     display: flex;
     justify-content: space-between;
     align-items: center;

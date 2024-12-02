@@ -7,6 +7,8 @@ import { useStageStore } from "../../store/stickerStage";
 
 import QrcodeVue from "qrcode.vue";
 
+import KanBan from "../../components/KanBan.vue"
+
 import GifEmailSended from "../../assets/gif/send.gif";
 import QRCodeCard from "../../assets/QRCodeCard.png";
 
@@ -78,7 +80,7 @@ onMounted(() => {
   setTimeout(() => {
     apiPostSendingEmail({
       email: route.query.email,
-      get_url: 1,
+      get_url: 0,
     }, formData)
   }, 2500);
   // apiPostUploadCamera(formData)
@@ -102,16 +104,8 @@ onUnmounted(() => {
   </div>
 
   <div v-if="viewsStatus === 'gettingQRCode'">
-    <div class="QRCode-wrapper">
-      <!-- <img :src="QRCodeCard" alt="" /> -->
-      <!-- <qrcode-vue
-        class="qr_img"
-        :value="qrcodeUrl"
-        :size="120"
-        level="M"
-        foreground="black"
-        background="transparent"
-      /> -->
+    <div class="qrcode-wrapper">
+      <KanBan class="kan-ban" :image="qrcodeUrl" />
     </div>
     <div class="QRCode-btn-wrapper">
       <button class="btn T4-color" type="button" @click="goTo('/Sticker');stageStore.setStageToggle(false)">
@@ -164,19 +158,23 @@ onUnmounted(() => {
     box-shadow: 0px 0px 16px 0px #00000029;
   }
 }
-
-.QRCode-wrapper {
-  width: 100%;
-  height: 785px;
-  display: flex;
-  justify-content: center;
-  margin-top: 288px;
-  .qr_img {
-    position: absolute;
-    margin-top: 560px;
-    margin-left: 450px;
-    width: 150px;
-    height: 150px;
+.kan-ban {
+  margin-right: auto;
+  margin-left: auto;
+}
+.qrcode-wrapper {
+  position: relative;
+  height: 1101px;
+  transform: translateY(-1101px);
+  animation: TopIn .5s forwards;
+  @keyframes TopIn {
+    0% {
+      transform: translateY(-1101px);
+    } 70% {
+      transform: translateY(50px);
+    } 100% {
+      transform: translateY(0);
+    }
   }
 }
 .QRCode-btn-wrapper {
@@ -196,6 +194,8 @@ onUnmounted(() => {
     padding-bottom: 21px;
     margin-right: 25px;
     margin-left: 25px;
+    box-shadow: -5px 5px 20px 0px #0000001A;
+
   }
 }
 

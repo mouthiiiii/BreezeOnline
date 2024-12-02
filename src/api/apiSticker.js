@@ -1,6 +1,6 @@
 import axios from "axios"
 
-const BASE_URL = import.meta.env.VITE_BUILD
+const BASE_URL = 'http://192.168.50.6:7548/api/display/functiona'
 
 const apiClient = axios.create({
     baseURL: BASE_URL,
