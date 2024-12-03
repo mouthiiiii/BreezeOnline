@@ -39,6 +39,6 @@ jobs:
           ZIP_NAME: breeze-chatbot-production.zip 
         run: >
           aws amplify start-deployment  
-            --app-id $AMPLIFY_APP_ID  
-            --branch-name $AMPLIFY_BRANCH_NAME 
-            --source-url s3://442729065139-website-deploy-zip/$ZIP_NAME
+          --app-id $AMPLIFY_APP_ID  
+          --branch-name $AMPLIFY_BRANCH_NAME 
+          --source-url s3://442729065139-website-deploy-zip/$ZIP_NAME
