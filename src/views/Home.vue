@@ -4,6 +4,8 @@ import { useRouter } from "vue-router";
 import { Swiper, SwiperSlide } from "swiper/vue";
 import { Autoplay } from "swiper/modules";
 
+import RetailingData from "../assets/RetailingData.png"
+import introRetailingData from "../assets/introRetailingData.png"
 import BrandGuide from "../assets/home/BrandGuide.svg";
 import BreezonlineShopNow from "../assets/home/BreezeonlineShopNow.svg";
 import RecommendedBrand from "../assets/home/RecommendedBrand.svg";
@@ -96,6 +98,55 @@ const slideList = [
 const bannerList = ref(["", ""]);
 const slideCustomDelay = ref([]);
 
+// 小白點的初始位置
+const position = ref({ x: 936, y: 1420 });
+
+// 是否正在拖動
+const isDragging = ref(false);
+
+// 用來記錄上一次觸控點的位置
+const lastTouch = ref({ x: 0, y: 0 });
+
+const isDialogOpen = ref(false);
+
+const qrcodeValue = ref('')
+
+// 開始觸控
+const startDrag = (event) => {
+  isDragging.value = true;
+
+  // 獲取觸控點的初始位置
+  const touch = event.touches[0];
+  lastTouch.value = { x: touch.clientX, y: touch.clientY };
+};
+
+// 拖動過程
+const onDrag = (event) => {
+  if (!isDragging.value) return;
+
+  const touch = event.touches[0];
+  const deltaX = touch.clientX - lastTouch.value.x;
+  const deltaY = touch.clientY - lastTouch.value.y;
+
+  position.value.x += deltaX;
+  position.value.y += deltaY;
+
+  lastTouch.value = { x: touch.clientX, y: touch.clientY }; // 更新觸控點位置
+};
+
+// 結束觸控
+const stopDrag = () => {
+  isDragging.value = false;
+};
+
+function clickShowDialog() {
+  isDialogOpen.value = !isDialogOpen.value;
+}
+
+function clickCloseDialog() {
+  isDialogOpen.value = false;
+}
+
 async function apiGetBanner() {
   try {
     const response = await getBanner();
@@ -145,6 +196,39 @@ onMounted(() => {
     <!-- <video id="myVideo" preload="auto" style="display: none;">
       <source :src="banner007" type="video/mp4">
     </video> -->
+    <div
+      class="draggable-dot"
+      :style="{ left: position.x + 'px', top: position.y + 'px' }"
+      @touchstart.passive="startDrag"
+      @touchmove.passive="onDrag"
+      @touchend="stopDrag"
+      @touchcancel="stopDrag"
+      @click="clickShowDialog"
+    >
+      <img
+       class="dot-image"
+       :style="{
+        transform: isDialogOpen?'rotate(-5deg)': 'rotate(0)'
+       }"
+       :src="RetailingData" alt="" />
+      <div class="draggable-scribe">聚典資訊</div>
+    </div>
+    <div class="mask" v-if="isDialogOpen"></div>
+    <div
+      class="dot-content"
+      :style="{
+        transform: isDialogOpen ? 'scale(1)':'scale(0.3)',
+        opacity: isDialogOpen ? '1':'0'
+      }"
+    >
+    <div>
+      <img :src="introRetailingData" alt="">
+    </div>
+      <button class="close-btn" type="button" @click="clickCloseDialog">
+        <div class="cross"></div>
+        關閉
+      </button>
+    </div>
     <swiper
       class="swiper"
       :loop="true"
@@ -234,6 +318,80 @@ onMounted(() => {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  .draggable-dot {
+    position: absolute;
+    z-index: 999;
+    width: 136px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    img {
+      width: 120px;
+      // height: 120px;
+
+    }
+    .draggable-scribe {
+      font-family: SourceHanSerifTC;
+      font-weight: 900;
+      font-size: 24px;
+      color: #4197B9;
+      margin-top: -20px;
+    }
+  }
+  .mask {
+    position: absolute;
+    z-index: 1000;
+    top: 180px;
+    width: 100%;
+    height: calc(100vh - 510px);
+    background: #00000066;
+
+  }
+  .dot-content {
+    position: absolute;
+    z-index: 1001;
+    width: 1000px;
+    height: 1330px;
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    box-shadow: -8px 8px 24px 0px #0000001F;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s;
+    .close-btn {
+    display: flex;
+    align-items: center;
+    font-family: Noto Sans TC;
+    font-weight: 500;
+    font-size: 32px;
+    color: #a9a9a9;
+    background-color: transparent;
+    .cross {
+      --unit: 2px;
+      width: 27px;
+      height: 27px;
+      clip-path: polygon(
+        var(--unit) 0,
+        50% calc(50% - var(--unit)),
+        calc(100% - var(--unit)) 0,
+        100% var(--unit),
+        calc(50% + var(--unit)) 50%,
+        100% calc(100% - var(--unit)),
+        calc(100% - var(--unit)) 100%,
+        50% calc(50% + var(--unit)),
+        var(--unit) 100%,
+        0 calc(100% - var(--unit)),
+        calc(50% - var(--unit)) 50%,
+        0 var(--unit)
+      );
+      background-color: #a9a9a9;
+      margin-right: 12px;
+    }
+  }
+  }
   .swiper {
     width: 100%;
     .swiper-slide {
@@ -241,7 +399,7 @@ onMounted(() => {
       align-items: end;
       img {
         width: 100%;
-        aspect-ratio: 135/76;
+        // aspect-ratio: 135/76;
       }
       video {
       }

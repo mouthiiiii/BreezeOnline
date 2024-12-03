@@ -153,6 +153,8 @@ onBeforeUnmount(() => {
 .draggable-dot {
   position: absolute;
   z-index: 999;
+  left: 40px;
+  top: 220px;
   width: 130px;
   height: 160px;
   cursor: grab;
