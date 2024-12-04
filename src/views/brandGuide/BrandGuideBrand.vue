@@ -1560,8 +1560,7 @@ onMounted(() => {
   padding-right: 40px;
   padding-left: 40px;
   width: 920px;
-  height: 1440px;
-  max-height: calc(100vh - 480px);
+  height: 1500px;
   overflow-y: auto;
   overflow-x: hidden;
   opacity: 0;

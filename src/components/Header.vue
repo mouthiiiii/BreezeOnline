@@ -29,9 +29,7 @@ onUnmounted(() => {
 </script>
 <template>
     <div class="header">
-        <div class="logo">
-            <img src="../assets/breeze-logo.png" alt="Logo">
-        </div>
+        <img src="../assets/breeze-logo.png" alt="Logo">
         <div class="local-time">
             <div class="time">
                 {{ time }}
