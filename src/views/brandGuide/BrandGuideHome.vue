@@ -394,7 +394,7 @@ onBeforeUnmount(() => {
       left: 0;
       z-index: 10;
       width: 1080px;
-      height: 300px;
+      height: 500px;
       background: linear-gradient(
         to bottom,
         rgba(255, 255, 255, 0) 0%,

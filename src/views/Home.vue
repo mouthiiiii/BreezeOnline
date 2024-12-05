@@ -139,12 +139,13 @@ const retSwipe = ref(null);
 
 const retIndex = ref(0); // 彈窗當前索引值
 
+const retComeon = ref(false)
+
 const targetDOM = ref({
   0: "",
   1: "",
   2: "",
 });
-let timeoutTargetDOM0, timeoutTargetDOM1, timeoutTargetDOM2;
 
 const qrcodeValue = ref("");
 
@@ -222,28 +223,39 @@ const swipeElement = ref(null);
 const handleSwipe = (direction) => {
   if (direction === "left") {
     // 左滑邏輯
-    if (retIndex.value === 0) {
-      retIndex.value = 2;
-    } else {
-      retIndex.value--;
-    }
-  } else if (direction === "right") {
-    // 右滑邏輯
     if (retIndex.value === 2) {
       retIndex.value = 0;
     } else {
       retIndex.value++;
     }
+  } else if (direction === "right") {
+    // 右滑邏輯
+    if (retIndex.value === 0) {
+      retIndex.value = 2;
+    } else {
+      retIndex.value--;
+    }
   }
 };
 
 function clickShowDialog() {
+  const amount = 3
   isDialogOpen.value = !isDialogOpen.value;
+  for(let i=0;i<=amount;i++) {
+
+    setTimeout(() => {
+      retIndex.value = i % amount
+    }, i*200);
+    setTimeout(() => {
+      retComeon.value = true
+    }, amount*200 + 300)
+  }
   changeTargetText();
 }
 
 function clickCloseDialog() {
   isDialogOpen.value = false;
+  retComeon.value = false
 }
 
 function clickRetailingData(index) {
@@ -296,7 +308,6 @@ function changeTargetText() {
     for (let i = 0; i < source.length; i++) {
       const timeoutID = setTimeout(() => {
         targetArray[index] += source[i]; // 更新內容
-        console.log(targetArray); // 可移除或保留
       }, i * guideSpeed);
 
       timeoutIDs.push(timeoutID); // 將 timeout ID 存起來
@@ -314,12 +325,6 @@ function changeTargetText() {
     });
   };
   startAnimation()
-}
-
-function cancelTargetTimeout() {
-  clearTimeout(timeoutTargetDOM0);
-  clearTimeout(timeoutTargetDOM1);
-  clearTimeout(timeoutTargetDOM2);
 }
 
 let cleanup;
@@ -385,15 +390,15 @@ watch(retIndex, (newValue) => {
           </button>
         </li>
       </ul>
-      <div class="project-name">
+      <div class="project-name" :style="{ opacity: retComeon ?'1':'0'}">
         <img
           :style="{ opacity: retIndex === 0 ? '1' : '0' }"
-          :src="text_FirstCDP"
+          :src="text_SSP"
           alt=""
         />
         <img
           :style="{ opacity: retIndex === 1 ? '1' : '0' }"
-          :src="text_SSP"
+          :src="text_FirstCDP"
           alt=""
         />
         <img
@@ -405,21 +410,23 @@ watch(retIndex, (newValue) => {
       <!-- project-intro 的自動適應高度要手動調整 -->
       <div
         class="project-intro"
-        :style="{ height: retIndex === 1 ? '136px' : '68px' }"
+        :style="{ height: retIndex === 0 ? '136px' : '68px',
+          opacity: retComeon ?'1':'0'
+         }"
       >
         <div class="intro" :style="{ opacity: retIndex === 0 ? '1' : '0' }">
-          First CDP
-          是一站式的顧客數據平台，將全通路數據一併整合並以資料視覺化方式呈現，有效協助品牌快速理解並做出決策判斷
-        </div>
-        <div class="intro" :style="{ opacity: retIndex === 1 ? '1' : '0' }">
           運用AI影像技術達成智能品牌/廣告/商品推播，搭配顯示面板與鏡頭，經由深度學習識別顧客特徵
           (年齡、性別、情緒等)，以大數據推薦模型預測消費者需求，提供商品推薦與客製化優惠，提升導購率，並可搭配生成式AI智能客服，以生成的智能回應於場域解決顧客需求
+        </div>
+        <div class="intro" :style="{ opacity: retIndex === 1 ? '1' : '0' }">
+          First CDP
+          是一站式的顧客數據平台，將全通路數據一併整合並以資料視覺化方式呈現，有效協助品牌快速理解並做出決策判斷
         </div>
         <div class="intro" :style="{ opacity: retIndex === 2 ? '1' : '0' }">
           將大語言模型（LLM）建置在落地機台的生成式AI解決方案，經由輸入專業領域資料來訓練模型，打造品牌專屬的生成式AI系統
         </div>
       </div>
-      <ul class="project-target">
+      <ul class="project-target" :style="{ opacity: retComeon ?'1':'0'}">
         <li v-for="(target, index) in retailingdataTarget[retIndex]">
           <div class="target" :style="{ maxWidth: target.length * 27 + 'px' }">
             <div class="target-len">{{ target }}</div>
@@ -590,10 +597,11 @@ watch(retIndex, (newValue) => {
       height: 260px;
       li {
         position: absolute;
-        transition: left 0.3s, right 0.3s;
+        transition: left 0.3s, right 0.3s, opacity 0.3s;
         &.active {
           left: 320px;
           z-index: 2;
+          opacity: 1;
           button {
             img {
               height: 260px;
@@ -601,12 +609,14 @@ watch(retIndex, (newValue) => {
           }
         }
         &.prev {
-          left: 60px;
-          z-index: 1;
-        }
-        &.next {
           left: 730px;
           z-index: 1;
+          opacity: 0.4;
+        }
+        &.next {
+          left: 60px;
+          z-index: 1;
+          opacity: 0.4;
         }
         button {
           background-color: transparent;
@@ -622,6 +632,7 @@ watch(retIndex, (newValue) => {
       justify-content: center;
       height: 40px;
       margin-top: 48px;
+      transition: opacity 0.3s;
       img {
         position: absolute;
         transition: opacity 0.3s;
@@ -637,7 +648,7 @@ watch(retIndex, (newValue) => {
       font-weight: 500;
       font-size: 24px;
       letter-spacing: -0.48px;
-      transition: height 0.3s;
+      transition: height 0.3s, opacity 0.3s;
       .intro {
         position: absolute;
         transition: opacity 0.3s;
@@ -649,6 +660,7 @@ watch(retIndex, (newValue) => {
       display: flex;
       justify-content: space-between;
       margin-top: 36px;
+      transition: opacity 0.3s;
       li {
         height: 48px;
         display: flex;
@@ -719,6 +731,7 @@ watch(retIndex, (newValue) => {
   }
   .swiper {
     width: 100%;
+    height: 608px;
     .swiper-slide {
       display: flex;
       align-items: end;
