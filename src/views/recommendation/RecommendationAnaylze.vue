@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref, watch } from "vue";
+import { onMounted, ref } from "vue";
 import { Swiper, SwiperSlide } from "swiper/vue";
 import { useRecommendStore } from "../../store/recommendStore";
 
@@ -264,9 +264,6 @@ onMounted(() => {
     recommendList.value = recommendStore.recommendList
     console.log(recommendList.value)
   }, 0);
-})
-watch(recommendStore.recommendList, (newValue) => {
-  recommendList.value = newValue
 })
 </script>
 <template>
