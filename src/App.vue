@@ -40,13 +40,13 @@ watch(route, (newValue) => {
     <button
       type="button"
       @click="clickLink(-1)"
-      v-if="route.fullPath !== '/recommendation/RecommendationAnaylze'"
+      v-if="route.fullPath !== '/recommendation/RecommendationAnaylze' && route.fullPath !== '/Sticker'"
     >
       <img :src="previousIcon" alt="" />
     </button>
     <span
       class="divider"
-      v-if="route.fullPath !== '/recommendation/RecommendationAnaylze'"
+      v-if="route.fullPath !== '/recommendation/RecommendationAnaylze' && route.fullPath !== '/Sticker'"
     ></span>
     <button type="button" @click="clickLink('/')">
       <img :src="home" alt="" />
