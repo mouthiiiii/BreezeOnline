@@ -5,7 +5,6 @@ import { Swiper, SwiperSlide } from "swiper/vue";
 import { Autoplay } from "swiper/modules";
 
 import RetailingData from "../assets/RetailingData.png";
-import introRetailingData from "../assets/introRetailingData.png";
 import BrandGuide from "../assets/home/BrandGuide.svg";
 import BreezonlineShopNow from "../assets/home/BreezeonlineShopNow.svg";
 import RecommendedBrand from "../assets/home/RecommendedBrand.svg";
@@ -26,7 +25,7 @@ import text_GenAI from "../assets/retailingdata/text_GenAI.png";
 import text_SSP from "../assets/retailingdata/text_SSP.png";
 import retQrcode from "../assets/retailingdata/retQrcode.png";
 
-import { getBanner } from "../api/apiDisplay";
+import { getBanner } from "../api/apiBanner";
 
 import "swiper/css";
 
@@ -152,7 +151,7 @@ const qrcodeValue = ref("");
 async function apiGetBanner() {
   try {
     const response = await getBanner();
-    bannerList.value = response.data;
+    slideList.value = response.data;
   } catch (err) {
     console.error(err);
   }
@@ -329,13 +328,13 @@ function changeTargetText() {
 
 let cleanup;
 onMounted(() => {
+  // apiGetBanner()
   slideList.forEach((e, i) => {
     slideCustomDelay.value.push(e.delay);
   });
   if (retSwipe.value) {
     cleanup = emitSwipe(retSwipe.value, handleSwipe);
   }
-  // apiGetBanner()
 });
 onUnmounted(() => {
   cleanup && cleanup();
@@ -451,7 +450,7 @@ watch(retIndex, (newValue) => {
         delay: 5000,
       }"
       @slideChange="onSlideChange"
-      v-if="bannerList.length"
+      v-if="slideList.length"
     >
       <swiper-slide v-for="(slide, index) in slideList">
         <img :src="slide.src" alt="" v-if="slide.type === 'image'" />
@@ -738,6 +737,12 @@ watch(retIndex, (newValue) => {
       img {
         width: 100%;
         // aspect-ratio: 135/76;
+      }
+      .video-wrapper {
+        background-color: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
       }
     }
   }

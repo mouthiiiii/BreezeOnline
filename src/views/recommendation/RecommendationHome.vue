@@ -1,11 +1,17 @@
 <script setup>
 import { ref, onUnmounted, onMounted } from "vue";
 import { useRouter } from "vue-router";
+import html2canvas from "html2canvas";
 import { useCameraStore } from "../../store/cameraStore";
+import { useRecommendStore } from "../../store/recommendStore";
+
 import gifLoading from "../../assets/gif/loading.gif"
+
+import { postRecommendUser } from "../../api/apiBrand";
 
 const router = useRouter();
 const cameraStore = useCameraStore();
+const recommendStore = useRecommendStore();
 
 let analyzeTimeout;
 
@@ -13,10 +19,59 @@ const videoDom = ref(null);
 
 const isAnalyzing = ref(false);
 
+async function apiPostRecommendUser(formData) {
+  try {
+    const response = await postRecommendUser({
+      top_k: 10,
+    }, formData)
+    recommendStore.setRecommendList(response.data)
+    console.log(response.data)
+  } catch (error) {
+    console.error(error)
+  }
+}
+
+function base64UrlEncode(str) {
+  return str.replace('data:image/png;base64,', '')
+}
+
+function getImage(image) {
+  // 截圖功能
+  const canvas = document.createElement("canvas")
+  const ctx = canvas.getContext("2d")
+  canvas.width = image.videoHeight;
+  canvas.height = image.videoWidth;
+
+  ctx.clearRect(0,0, canvas.width, canvas.height);
+  
+  ctx.translate(canvas.width / 2, canvas.height / 2);
+  ctx.rotate(90 * Math.PI / 180);
+  ctx.drawImage(image, -image.videoWidth / 2, -image.videoHeight / 2);
+
+  // 將 Canvas 內容轉為 `File` 對象
+  canvas.toBlob((blob) => {
+    if (blob) {
+      // 創建 `File` 對象
+      const file = new File([blob], "rotated-image.png", {
+        type: "image/png",
+        lastModified: Date.now(),
+      });
+
+      console.log(file); // 這裡的 file 就像是上傳的文件
+      // 接下來可以用 FormData 上傳到伺服器
+      const Data = new FormData();
+      Data.append("upload_file", file)
+    
+      apiPostRecommendUser(Data)
+    }
+  }, "image/png");
+  
+}
+
 function clickAnalyze() {
   isAnalyzing.value = true;
-
   analyzeTimeout = setTimeout(() => {
+    getImage(videoDom.value)
     router.push({
       path: "/recommendation/RecommendationAnaylze",
     });
