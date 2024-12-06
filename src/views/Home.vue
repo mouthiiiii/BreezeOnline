@@ -20,9 +20,9 @@ import retailingdataLogo from "../assets/retailingdata/retailingdata_logo.png";
 import retBanner001 from "../assets/retailingdata/retBanner001.png";
 import retBanner002 from "../assets/retailingdata/retBanner002.png";
 import retBanner003 from "../assets/retailingdata/retBanner003.png";
-import text_FirstCDP from "../assets/retailingdata/text_FirstCDP.png";
-import text_GenAI from "../assets/retailingdata/text_GenAI.png";
-import text_SSP from "../assets/retailingdata/text_SSP.png";
+import text_FirstCDP from "../assets/retailingdata/text_FirstCDP.svg";
+import text_GenAI from "../assets/retailingdata/text_GenAI.svg";
+import text_SSP from "../assets/retailingdata/text_SSP.svg";
 import retQrcode from "../assets/retailingdata/retQrcode.png";
 
 import { getBanner } from "../api/apiBanner";
@@ -244,10 +244,10 @@ function clickShowDialog() {
 
     setTimeout(() => {
       retIndex.value = i % amount
-    }, i*200);
+    }, i*300);
     setTimeout(() => {
       retComeon.value = true
-    }, amount*200 + 300)
+    }, amount*300 + 300)
   }
   changeTargetText();
 }
@@ -389,19 +389,25 @@ watch(retIndex, (newValue) => {
           </button>
         </li>
       </ul>
-      <div class="project-name" :style="{ opacity: retComeon ?'1':'0'}">
+      <div class="project-name" :style="{ height: retComeon ?'40px':'100px'}">
         <img
-          :style="{ opacity: retIndex === 0 ? '1' : '0' }"
+          :style="{ opacity: retIndex === 0 ? '1' : '0',
+            height: retComeon ?'40px':'100px'
+           }"
           :src="text_SSP"
           alt=""
         />
         <img
-          :style="{ opacity: retIndex === 1 ? '1' : '0' }"
+          :style="{ opacity: retIndex === 1 ? '1' : '0',
+            height: retComeon ?'40px':'100px'
+           }"
           :src="text_FirstCDP"
           alt=""
         />
         <img
-          :style="{ opacity: retIndex === 2 ? '1' : '0' }"
+          :style="{ opacity: retIndex === 2 ? '1' : '0',
+            height: retComeon ?'40px':'100px'
+           }"
           :src="text_GenAI"
           alt=""
         />
@@ -631,10 +637,10 @@ watch(retIndex, (newValue) => {
       justify-content: center;
       height: 40px;
       margin-top: 48px;
-      transition: opacity 0.3s;
+      transition: height 0.3s;
       img {
         position: absolute;
-        transition: opacity 0.3s;
+        transition: opacity 0.3s, height 0.3s;
       }
     }
     .project-intro {

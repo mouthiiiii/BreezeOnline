@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref } from "vue";
+import { onMounted, ref, watch } from "vue";
 import { Swiper, SwiperSlide } from "swiper/vue";
 import { useRecommendStore } from "../../store/recommendStore";
 
@@ -265,6 +265,9 @@ onMounted(() => {
     console.log(recommendList.value)
   }, 0);
 })
+watch(recommendStore.recommendList, (newValue) => {
+  recommendList.value = newValue
+})
 </script>
 <template>
   <div class="banner-wrapper">
@@ -295,8 +298,9 @@ onMounted(() => {
       :centeredSlides="true"
       :loop="true"
       :modules="modules"
+      v-if="recommendStore.recommendList.length"
     >
-      <swiper-slide v-for="(recommend, index) in recommendList">
+      <swiper-slide v-for="(recommend, index) in recommendStore.recommendList">
         <div class="rank">TOP{{ index + 1 }}</div>
         <div class="logo-wrapper">
           <img :src="recommend.cover" alt="" v-if="recommend.cover" />

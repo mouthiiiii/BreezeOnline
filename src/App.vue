@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from "vue";
+import { ref, watch, onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 
 import Header from "./components/Header.vue";
@@ -8,13 +8,16 @@ import airobot from "./assets/airobot.png";
 import QRcode from "./assets/QRcode.png";
 import home from "./assets/home.png";
 import previousIcon from "./assets/previous_icon.png";
-import { watch } from "vue";
 import ChatBot from "./views/ChatBot.vue";
+
+import { useCameraStore } from "./store/cameraStore";
 
 const route = useRoute();
 const router = useRouter();
+const cameraStore = useCameraStore();
 
 const showPublicRouter = ref(false);
+const videoDom = ref(null)
 
 function clickLink(path) {
   if (path === -1) {
@@ -26,6 +29,10 @@ function clickLink(path) {
   }
 }
 
+onMounted(() => {
+  cameraStore.cameraOn(videoDom.value);
+})
+
 watch(route, (newValue) => {
   console.log(newValue.fullPath);
   showPublicRouter.value =
@@ -36,6 +43,7 @@ watch(route, (newValue) => {
 <template>
   <Header v-if="route.fullPath !== '/ChatBot'" />
   <router-view />
+  <video class="video-dom" ref="videoDom" autoplay v-show="false"></video>
   <div class="public-router" v-if="showPublicRouter">
     <button
       type="button"
