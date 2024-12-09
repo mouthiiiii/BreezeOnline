@@ -1537,7 +1537,7 @@ onMounted(() => {
             >
               <div class="close-wrapper">
                 <button type="button" @click="clickCloseActiveProduct">
-                  <img :src="ImageCloseCover" alt="" />
+                  <div class="cross"></div>
                 </button>
               </div>
               <div
@@ -1697,6 +1697,13 @@ onMounted(() => {
               justify-content: end;
               button {
                 background-color: transparent;
+                .cross {
+                  --unit: 2.5px;
+                  width: 27px;
+                  height: 27px;
+                  clip-path: polygon(var(--unit) 0, 50% calc(50% - var(--unit)), calc(100% - var(--unit)) 0, 100% var(--unit), calc(50% + var(--unit)) 50%, 100% calc(100% - var(--unit)), calc(100% - var(--unit)) 100%, 50% calc(50% + var(--unit)), var(--unit) 100%, 0 calc(100% - var(--unit)), calc(50% - var(--unit)) 50%, 0 var(--unit));
+                  background-color: #A9A9A9;
+                }
               }
             }
             .product-info {

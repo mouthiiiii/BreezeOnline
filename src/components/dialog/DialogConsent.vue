@@ -20,7 +20,8 @@ function clickMask() {
 }
 
 function agreeButton() {
-    emit("agreeButton")
+  emit("closeModal");
+  emit("agreeButton")
 }
 </script>
 

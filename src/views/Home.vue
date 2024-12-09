@@ -151,6 +151,7 @@ const qrcodeValue = ref("");
 async function apiGetBanner() {
   try {
     const response = await getBanner();
+    console.log(response.data)
     slideList.value = response.data;
   } catch (err) {
     console.error(err);
@@ -255,6 +256,7 @@ function clickShowDialog() {
 function clickCloseDialog() {
   isDialogOpen.value = false;
   retComeon.value = false
+  retIndex.value = 0
 }
 
 function clickRetailingData(index) {
@@ -328,7 +330,7 @@ function changeTargetText() {
 
 let cleanup;
 onMounted(() => {
-  // apiGetBanner()
+  apiGetBanner()
   slideList.forEach((e, i) => {
     slideCustomDelay.value.push(e.delay);
   });
@@ -590,6 +592,7 @@ watch(retIndex, (newValue) => {
         letter-spacing: 0.92px;
         color: #333333;
         margin-top: 48px;
+        line-height: 33.6px;
       }
     }
     .ret-wrapper {

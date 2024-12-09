@@ -1,6 +1,6 @@
 import axios from "axios"
 
-const BASE_URL = 'http://192.168.50.6:7548/api/display/functiona'
+const BASE_URL = 'http://localhost:8000/api/display/function'
 
 const apiClient = axios.create({
     baseURL: BASE_URL,
@@ -8,7 +8,6 @@ const apiClient = axios.create({
 })
 
 export const postUploadCamera = (formData) => {
-    // 取得會員專區內頁內容
     return apiClient.post('/upload_camera', formData)
 }
 

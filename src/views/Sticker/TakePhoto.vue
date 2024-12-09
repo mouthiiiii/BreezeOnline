@@ -33,7 +33,7 @@ const videoDom = ref({}); // 攝像頭畫面
 function cameraToggle(toggle) {
   isPhotoTaking.value = !isPhotoTaking.value;
 
-  if (toggle) {
+  if (isPhotoTaking.value === true) {
     countBackword = setInterval(() => {
       if (backword.value > 1) {
         backword.value--;
@@ -143,7 +143,20 @@ onUnmounted(() => {
       <button class="back" @click="goTo('/Sticker')">
         <img :src="doubleArrowLeft" alt="" />
       </button>
-      <div v-if="!isPhotoTaking">
+      <div>
+        <div class="camera_tips" :style="{ opacity: !isPhotoTaking?'1':'0'}">按下拍照鈕</div>
+        <div class="camera_tips">
+          <div class="absolute" :style="{ opacity: !isPhotoTaking?'1':'0'}">倒數五秒後拍照</div>{{ !isPhotoTaking ? '倒數五秒後拍照':'取消拍照'}}
+          <div class="absolute" :style="{ opacity: isPhotoTaking?'1':'0'}">取消拍照</div>
+        </div>
+        <button type="button" @click="cameraToggle(true)">
+          <!-- <div class="photo-frame">
+
+          </div> -->
+          <img :src="!isPhotoTaking?photoTake:photoCancel" alt="" />
+        </button>
+      </div>
+      <!-- <div v-if="!isPhotoTaking">
         <div class="camera_tips">按下拍照鈕</div>
         <div class="camera_tips">倒數五秒後拍照</div>
         <button type="button" @click="cameraToggle(true)">
@@ -153,9 +166,9 @@ onUnmounted(() => {
       <div v-if="isPhotoTaking">
         <div class="camera_tips">取消拍照</div>
         <button type="button" @click="cameraToggle(false)">
-          <img :src="photoCancel" alt="" />
+          <img :src="isPhotoTaking? photoCancel: ''" alt="" />
         </button>
-      </div>
+      </div> -->
     </div>
 
     <div class="footer">感測影像不會儲存，僅供現場使用，請放心體驗</div>
@@ -257,8 +270,18 @@ onUnmounted(() => {
       background-color: #a2a2a24d;
     }
     .camera_tips {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       font-size: 48px;
       color: #FFFFFF;
+      transition: opacity 0.3s;
+      .absolute {
+        position: absolute;
+        transition: opacity 0.3s;
+        white-space: nowrap;
+      }
       &:last-of-type {
         margin-bottom: 10px;
       }
@@ -267,6 +290,12 @@ onUnmounted(() => {
       border: none;
       padding: 0;
       background-color: transparent;
+      .photo-frame {
+        width: 126px;
+        height: 126px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #FFFFFF 0, #FFFFFF 109px, red 109px, red 116px, #FFFFFF 116px, #FFFFFF 100%);
+      }
     }
   }
   .footer {

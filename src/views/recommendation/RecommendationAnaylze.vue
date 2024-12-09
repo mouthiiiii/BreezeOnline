@@ -262,7 +262,6 @@ function clickMask() {
 onMounted(() => {
   setTimeout(() => {
     recommendList.value = recommendStore.recommendList
-    console.log(recommendList.value)
   }, 0);
 })
 </script>
@@ -315,15 +314,16 @@ onMounted(() => {
 .banner-wrapper {
   .mask {
     position: absolute;
-    z-index: 1000;
     top: 180px;
+    z-index: 1000;
     width: 100%;
-    height: calc(100% - 180px);
+    height: calc(100% - 510px);
     background-color: #00000099;
     display: flex;
     justify-content: center;
     img {
-      margin-top: 430px;
+      margin-top: auto;
+      margin-bottom: auto;
       width: 400px;
       height: 400px;
     }
