@@ -150,10 +150,13 @@ onUnmounted(() => {
           <div class="absolute" :style="{ opacity: isPhotoTaking?'1':'0'}">取消拍照</div>
         </div>
         <button type="button" @click="cameraToggle(true)">
-          <!-- <div class="photo-frame">
-
-          </div> -->
-          <img :src="!isPhotoTaking?photoTake:photoCancel" alt="" />
+          <div class="photo-frame">
+            <div class="inner-wrapper">
+              <div class="line" style="--rotate: 45deg" :style="{ width: !isPhotoTaking?'60px':'0'}"></div>
+              <div class="line" style="--rotate: -45deg" :style="{ width: !isPhotoTaking?'60px':'0'}"></div>
+            </div>
+          </div>
+          <!-- <img :src="!isPhotoTaking?photoTake:photoCancel" alt="" /> -->
         </button>
       </div>
       <!-- <div v-if="!isPhotoTaking">
@@ -294,7 +297,28 @@ onUnmounted(() => {
         width: 126px;
         height: 126px;
         border-radius: 50%;
-        background: radial-gradient(circle, #FFFFFF 0, #FFFFFF 109px, red 109px, red 116px, #FFFFFF 116px, #FFFFFF 100%);
+        background-color: transparent;
+        border: 7px solid #FFFFFF;
+        padding: 10px;
+        .inner-wrapper {
+          width: 100%;
+          height: 100%;
+          border-radius: 50%;
+          background-color: #FFFFFF;
+          box-shadow: 0 0 0 10px rgba(0, 0, 0, 0.5);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          .line {
+            position: absolute;
+            rotate: var(--rotate);
+            width: 60px;
+            height: 10px;
+            border-radius: 50px;
+            background-color: #464545;
+            transition: width 0.3s;
+          }
+        }
       }
     }
   }
