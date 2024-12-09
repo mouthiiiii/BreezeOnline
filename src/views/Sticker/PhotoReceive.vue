@@ -40,7 +40,7 @@ async function apiPostSendingEmail(email, params) {
   try {
     const response = await postSendingEmail(email, params)
     const getImgUrl = setInterval(() => {
-        // qrcodeUrl.value = response.data
+        qrcodeUrl.value = response.data
         console.log(response.data)
         if(response.data) {
           clearInterval(getImgUrl)
@@ -83,7 +83,7 @@ onMounted(() => {
       get_url: 1,
     }, formData)
   }, 2500);
-  apiPostUploadCamera(formData)
+  // apiPostUploadCamera(formData)
   timerStore.startListening(180000, router) // 閒置 3min 進待機畫面
 });
 onUnmounted(() => {
