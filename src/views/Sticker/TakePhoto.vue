@@ -144,10 +144,10 @@ onUnmounted(() => {
         <img :src="doubleArrowLeft" alt="" />
       </button>
       <div>
-        <div class="camera_tips" :style="{ opacity: !isPhotoTaking?'1':'0'}">按下拍照鈕</div>
+        <div class="camera_tips" v-if="!isPhotoTaking">按下拍照鈕</div>
         <div class="camera_tips">
-          <div class="absolute" :style="{ opacity: !isPhotoTaking?'1':'0'}">倒數五秒後拍照</div>
-          <div class="absolute" :style="{ opacity: isPhotoTaking &&backword<=4?'1':'0'}">取消拍照</div>
+          <div class="absolute" v-if="!isPhotoTaking">倒數五秒後拍照</div>
+          <div class="absolute" v-if="isPhotoTaking">取消拍照</div>
         </div>
         <button type="button" @click="cameraToggle(true)">
           <div class="photo-frame">
@@ -279,7 +279,6 @@ onUnmounted(() => {
       align-items: center;
       font-size: 48px;
       color: #FFFFFF;
-      transition: opacity 0.3s;
       height: 54px;
       .absolute {
         position: absolute;
