@@ -13,5 +13,5 @@ export const postUploadCamera = (formData) => {
 
 export const postSendingEmail = (params, formData) => {
     // 寄送信件功能
-    return apiClient.post('/sending_email', formData, { params })
+    return apiClient.post('/sending_email', null, { params })
 }
