@@ -152,8 +152,8 @@ onUnmounted(() => {
         <button type="button" @click="cameraToggle(true)">
           <div class="photo-frame">
             <div class="inner-wrapper">
-              <div class="line" style="--rotate: 45deg" :style="{ width: !isPhotoTaking?'60px':'0'}"></div>
-              <div class="line" style="--rotate: -45deg" :style="{ width: !isPhotoTaking?'60px':'0'}"></div>
+              <div class="line" style="--rotate: 45deg" :style="{ width: isPhotoTaking?'60px':'0'}"></div>
+              <div class="line" style="--rotate: -45deg" :style="{ width: isPhotoTaking?'60px':'0'}"></div>
             </div>
           </div>
           <!-- <img :src="!isPhotoTaking?photoTake:photoCancel" alt="" /> -->
