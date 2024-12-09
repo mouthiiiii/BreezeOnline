@@ -27,7 +27,6 @@ onMounted(() => {
                 if(igText[i]) {
                     igDOM.value += igText[i]
                 }
-                console.log(fbDOM.value)
                 if(fbDOM.value.length === fbText.length && igDOM.value.length === igText.length) {
                     qrcodeShow.value = true
                 }

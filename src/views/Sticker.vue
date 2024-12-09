@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, onUnmounted, watch } from "vue";
+import { onMounted, onUnmounted } from "vue";
 import { useRoute } from "vue-router"
 import { useImageStore } from "../store/imageStore";
 import { useStageStore } from "../store/stickerStageStore";
@@ -17,9 +17,7 @@ onUnmounted(() => {
   imageStore.clearImageData()
   stageStore.setStageToggle(false)
 })
-watch(stageStore.stage, (newValue) => {
-  console.log('stage:' + newValue)
-})
+
 </script>
 <template>
   <div class="bg-screenshot" v-if="route.fullPath !== '/Sticker'">

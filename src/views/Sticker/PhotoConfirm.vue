@@ -126,12 +126,13 @@ const imgDynamicStyles = computed(() => {
     case "1":
       styles.transformOrigin = "bottom left";
       styles.height = "570px";
-      styles.marginTop = "-570px";
+      styles.marginTop = "-573px";
+      styles.marginLeft= "-1px";
       break;
     case "2":
       styles.width = "415px";
       styles.height = "520px";
-      styles.marginLeft = "50px";
+      styles.marginLeft = "52px";
       styles.marginTop = "-50px";
       break;
     case "3":
@@ -253,7 +254,7 @@ onUnmounted(() => {
 
   .final-image {
     width: 580px;
-    height: 1035px;
+    height: 1031px;
     .mask {
       position: relative;
       z-index: 2;
