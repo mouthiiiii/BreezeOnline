@@ -80,7 +80,7 @@ onMounted(() => {
   setTimeout(() => {
     apiPostSendingEmail({
       email: route.query.email,
-      get_url: 0,
+      get_url: 1,
     }, formData)
   }, 2500);
   apiPostUploadCamera(formData)
