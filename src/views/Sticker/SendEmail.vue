@@ -101,9 +101,10 @@ function getSelectValue(e) {
   emailSuffix.value = e
 }
 function sendEmail() {
-  const base64Img = base64UrlEncode(photo.value)
+  const base64Img = imageStore.binaryImage
+  console.log(imageStore.binaryImage)
   const Data = new FormData()
-  Data.append('base64_img', base64Img)
+  Data.append('img', base64Img)
   apiPostSendingEmail({
     email:customEmail.value + emailSuffix.value,
     get_url: 0,

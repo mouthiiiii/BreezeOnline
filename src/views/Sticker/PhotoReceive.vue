@@ -53,7 +53,7 @@ async function apiPostSendingEmail(email, params) {
 
 function dataToFormData (data) {
   const Data = new FormData();
-  Data.append("base64_img", String(data))
+  Data.append("img", data)
   return Data
 }
 
@@ -76,7 +76,7 @@ function goTo(path, query) {
 
 onMounted(() => {
 
-  const formData = dataToFormData(base64UrlEncode(imageStore.finalImageData))
+  const formData = dataToFormData(imageStore.binaryImage)
   setTimeout(() => {
     apiPostSendingEmail({
       email: route.query.email,

@@ -40,9 +40,22 @@ async function getImage(image) {
     width: image.scrollWidth, // 设置画布宽度为元素的实际宽度
     height: 1224, // 设置画布高度为元素的实际高度
   });
-
+  
   const resultDataURL = canvas.toDataURL("image/png");
   imageStore.setFinalImageData(resultDataURL);
+  // 將 Canvas 內容轉為 `File` 對象
+  canvas.toBlob((blob) => {
+    if (blob) {
+      // 創建 `File` 對象
+      const file = new File([blob], "rotated-image.png", {
+        type: "image/png",
+        lastModified: Date.now(),
+      });
+
+      imageStore.setFile(file)
+    }
+  }, "image/png");
+
 }
 
 const ulDynamicStyles = computed(() => {

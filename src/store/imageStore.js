@@ -4,6 +4,7 @@ export const useImageStore = defineStore('image', {
   state: () => ({
     imageData: [],
     finalImageData: '',
+    binaryImage: null,
   }),
   actions: {
     setImageData(data) {
@@ -18,5 +19,11 @@ export const useImageStore = defineStore('image', {
     clearFinalImageData() {
       this.finalImageData = ''
     },
+    setFile(file) {
+      this.binaryImage = file
+    },
+    clearFile() {
+      this.binaryImage = null
+    }
   }
 });
