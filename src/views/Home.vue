@@ -119,7 +119,7 @@ const slideList = [
     delay: 65000,
   },
 ];
-
+const bonusCount = ref(0)
 const bannerList = ref(["", ""]);
 const slideCustomDelay = ref([]);
 
@@ -269,6 +269,14 @@ function clickLink(path) {
   });
 }
 
+function clickBonus() {
+  bonusCount.value++
+  console.log(bonusCount.value)
+  if(bonusCount.value >= 10) {
+    window.location.reload();
+  }
+}
+
 function onSlideChange(e) {
   const currentIndex = e.realIndex;
   const currentDelay = slideCustomDelay.value[currentIndex];
@@ -348,6 +356,7 @@ watch(retIndex, (newValue) => {
 </script>
 <template>
   <div class="home">
+    <button class="bonus-btn" type="button" @click="clickBonus"></button>
     <!-- <video id="myVideo" preload="auto" style="display: none;">
       <source :src="banner007" type="video/mp4">
     </video> -->
@@ -537,6 +546,16 @@ watch(retIndex, (newValue) => {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  .bonus-btn {
+    position: absolute;
+    z-index: 999999;
+    top: 50px;
+    left: 43px;
+    width: 25px;
+    height: 50px;
+    border: 2px solid black;
+    background-color: transparent;
+  }
   .draggable-dot {
     position: absolute;
     z-index: 999;

@@ -95,7 +95,7 @@ onUnmounted(() => {
     <div class="gif-wrapper">
       <img :src="GifEmailSended" alt="" />
     </div>
-    <div class="email-send_info">照片將在數分鐘後傳送至您的電子信箱</div>
+    <div class="email-send_info">照片將在幾秒鐘後傳送至您的電子信箱</div>
     <div class="email-btn-wrapper">
       <button type="button" @click="statusChange('gettingQRCode')">
         下一步
