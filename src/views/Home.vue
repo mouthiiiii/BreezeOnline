@@ -553,7 +553,6 @@ watch(retIndex, (newValue) => {
     left: 43px;
     width: 25px;
     height: 50px;
-    border: 2px solid black;
     background-color: transparent;
   }
   .draggable-dot {
