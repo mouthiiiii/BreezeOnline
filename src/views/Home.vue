@@ -10,12 +10,14 @@ import BreezonlineShopNow from "../assets/home/BreezeonlineShopNow.svg";
 import RecommendedBrand from "../assets/home/RecommendedBrand.svg";
 import PhotoBooth from "../assets/home/PhotoBooth.svg";
 import banner001 from "../assets/banner/banner001.jpg";
-import banner002 from "../assets/banner/banner002.jpg";
+import banner002 from "../assets/banner/banner002.mp4";
 import banner003 from "../assets/banner/banner003.jpg";
 import banner004 from "../assets/banner/banner004.jpg";
 import banner005 from "../assets/banner/banner005.jpg";
-import banner006 from "../assets/banner/banner006.png";
-import banner007 from "../assets/banner/banner007.mp4";
+import banner006 from "../assets/banner/banner006.jpg";
+import banner007 from "../assets/banner/banner007.jpg";
+import banner008 from "../assets/banner/banner008.jpg";
+import banner009 from "../assets/banner/banner009.png";
 import retailingdataLogo from "../assets/retailingdata/retailingdata_logo.png";
 import retBanner001 from "../assets/retailingdata/retBanner001.png";
 import retBanner002 from "../assets/retailingdata/retBanner002.png";
@@ -89,9 +91,9 @@ const slideList = [
     delay: 5000,
   },
   {
-    type: "image",
+    type: "video",
     src: banner002,
-    delay: 5000,
+    delay: 65000,
   },
   {
     type: "image",
@@ -114,9 +116,19 @@ const slideList = [
     delay: 5000,
   },
   {
-    type: "video",
+    type: "image",
     src: banner007,
-    delay: 65000,
+    delay: 5000,
+  },
+  {
+    type: "image",
+    src: banner008,
+    delay: 5000,
+  },
+  {
+    type: "image",
+    src: banner009,
+    delay: 5000,
   },
 ];
 const bonusCount = ref(0)
