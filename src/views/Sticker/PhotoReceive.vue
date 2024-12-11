@@ -82,7 +82,7 @@ onMounted(() => {
       email: route.query.email,
       get_url: 1,
     }, formData)
-  }, 2500);
+  }, 5000);
   // apiPostUploadCamera(formData)
   timerStore.startListening(180000, router) // 閒置 3min 進待機畫面
 });
