@@ -51,6 +51,15 @@ async function apiPostSendingEmail(email, params) {
   }
 }
 
+function emitsRebuild() {
+  qrcodeUrl.value = ''
+  const formData = dataToFormData(imageStore.binaryImage)
+  apiPostSendingEmail({
+    email: route.query.email,
+    get_url: 1,
+  }, formData)
+}
+
 function dataToFormData (data) {
   const Data = new FormData();
   Data.append("img", data)
@@ -68,17 +77,19 @@ function statusChange(status) {
 
 
 function goTo(path, query) {
-  router.push({
-    path: path,
-    query: query,
-  });
+  if(path === 'back') {
+    router.go(-1)
+  } else {
+    router.push({
+      path: path,
+      query: query,
+    });
+  }
 }
 
 onMounted(() => {
 
   const formData = dataToFormData(imageStore.binaryImage)
-  setTimeout(() => {
-  }, 2500);
   apiPostSendingEmail({
     email: route.query.email,
     get_url: 1,
@@ -95,9 +106,15 @@ onUnmounted(() => {
     <div class="gif-wrapper">
       <img :src="GifEmailSended" alt="" />
     </div>
-    <div class="email-send_info">照片將在幾秒鐘後傳送至您的電子信箱</div>
+    <div class="email-send_info">
+      <div>照片將在幾秒鐘後傳送至您的電子信箱</div>
+      <div class="email">{{ route.query.email }}</div>
+    </div>
     <div class="email-btn-wrapper">
-      <button type="button" @click="statusChange('gettingQRCode')">
+      <button class="btn-normal" type="button" @click="goTo('back')">
+        上一步
+      </button>
+      <button class="btn-theme" type="button" @click="statusChange('gettingQRCode')">
         下一步
       </button>
     </div>
@@ -105,7 +122,7 @@ onUnmounted(() => {
 
   <div v-if="viewsStatus === 'gettingQRCode'">
     <div class="qrcode-wrapper">
-      <KanBan class="kan-ban" :image="qrcodeUrl" />
+      <KanBan class="kan-ban" :image="qrcodeUrl" @rebuild="emitsRebuild" />
     </div>
     <div class="QRCode-btn-wrapper">
       <button class="btn T4-color" type="button" @click="goTo('/Sticker');stageStore.setStageToggle(false)">
@@ -134,6 +151,9 @@ onUnmounted(() => {
   font-weight: 500;
   font-family: Noto Sans TC;
   color: #000000;
+  .email {
+    color: #002BFF;
+  }
 }
 .email-btn-wrapper {
   width: 100%;
@@ -144,7 +164,6 @@ onUnmounted(() => {
   button {
     width: 240px;
     height: 90px;
-    background-color: #67D5D9;
     border: none;
     padding-left: 48px;
     padding-right: 48px;
@@ -154,8 +173,16 @@ onUnmounted(() => {
     font-weight: 900;
     font-size: 48px;
     line-height: 69.5px;
-    color: #FFFFFF;
     box-shadow: 0px 0px 16px 0px #00000029;
+  }
+  .btn-normal {
+    background-color: #FFFFFF;
+    color: #A9A9A9;
+    margin-right: 45px;
+  }
+  .btn-theme {
+    background-color: #67D5D9;
+    color: #FFFFFF;
   }
 }
 .kan-ban {

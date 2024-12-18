@@ -3,19 +3,27 @@ import { ref, onMounted } from "vue"
 import QrcodeVue from "qrcode.vue";
 
 import camera from "../assets/camera.svg"
+import replay from "../assets/replay.svg"
 import fb from "../assets/fb.png"
 import ig from "../assets/ig.png"
-import qrcodeLoading from "../assets/qrcode-loading.gif"
+import qrcodeLoading from "../assets/gif/qrcode-loading.gif"
+import qrcodeFail from "../assets/qrcode-fail.svg"
 
 const props = defineProps({
     image: String,
 })
+
+const emits = defineEmits(['rebuild'])
 
 const fbText = ['B', 'r','e','e','z','e','o','n','l','i','n','e','.','c','o','m']
 const igText = ['b','r','e','e','z','e','o','n','l','i','n','e','o','f','f','i','c','i','a','l']
 const fbDOM = ref("")
 const igDOM = ref("")
 const qrcodeShow = ref(false)
+
+function clickQrcodeRebuild () {
+    emits('rebuild')
+}
 
 onMounted(() => {
     setTimeout(() => {
@@ -69,19 +77,33 @@ onMounted(() => {
                 <qrcode-vue
                     class="qr_img"
                     :value="image"
-                    :size="265.75"
+                    :size="265"
                     level="M"
                     foreground="black"
                     background="transparent"
-                    v-if="image"
+                    v-if="image && image !== 'error'"
                 />
-                <div class="qr-placeholder" :style="{ opacity: image?'0':'1'}">
-                    <img :src="qrcodeLoading" alt="">
-                    <div class="animation-building">
+                <div class="qr-placeholder" :style="{ opacity: !image || image === 'error'?'1':'0',
+                marginTop: image === 'error'?'0':'48px'
+                }">
+                    <div class="placeholder-wrapper">
+                        <img :src="qrcodeLoading" alt="" v-if="image !== 'error'">
+                        <img :src="qrcodeFail" alt="" :style="{
+                            width: image === 'error'?'200px':'100%'
+                        }">
+                    </div>
+                    <div class="animation-building" v-if="image !== 'error'">
                         <span>生</span>
                         <span>成</span>
                         <span>中</span>
                     </div>
+                    <div class="build-failed" v-if="image === 'error'">生成失敗</div>
+                    <button class="rebuild" type="button" @click="clickQrcodeRebuild" :style="{
+                        opacity: image === 'error'?'1':'0'
+                    }" :disabled="image !== 'error'">
+                        <img :src="replay" alt="">
+                        <div>重新生成</div>
+                    </button>
                 </div>
             </div>
             <div class="footer">
@@ -194,15 +216,24 @@ onMounted(() => {
                 transition: opacity .3s;
             }
             .qr-placeholder {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
                 position: absolute;
                 margin-top: 48px;
-                width: 265.75px;
-                height: 300px;
-                // background-color: #A9A9A9;
+                width: 265px;
                 overflow: hidden;
-                transition: opacity .3s;
-                img {
-                    width: 100%;
+                transition: opacity .3s, margin-top .3s;
+                .placeholder-wrapper {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    height: 265px;
+                    img {
+                        width: 100%;
+                        position: absolute;
+                        transition: width .3s;
+                    }
                 }
                 .animation-building {
                     display: flex;
@@ -215,7 +246,7 @@ onMounted(() => {
                     span {
                         @for $i from 1 through 3 {
                             &:nth-child(#{$i}) {
-                                animation: jump 2s infinite;
+                                animation: jump 1.8s infinite;
                                 animation-delay: $i * 0.3s;
                             }
                         }
@@ -223,28 +254,35 @@ onMounted(() => {
                     @keyframes jump {
                         0% {
                             transform: translateY(0);
-                        } 34% {
+                        } 20% {
                             transform: translateY(-5px);
-                        } 69%, 100% {
+                        } 40%, 100% {
                             transform: translateY(0);
                         }
                     }
                 }
-                // .loading-scroll {
-                //     width: 30%;
-                //     height: 100%;
-                //     background: linear-gradient(to right, #F0F0F0 0%, #A9A9A9 20%, #A9A9A9 80%, #F0F0F0 0%);
-                //     animation: leftToRight 0.5s infinite;
-                //     @keyframes leftToRight {
-                //         0% {
-                //             margin-left: 0;
-                //         } 80% {
-                //             margin-left: 100%;
-                //         } 100% {
-                //             margin-left: 100%;
-                //         }
-                //     }
-                // }
+                .build-failed {
+                    display: flex;
+                    justify-content: center;
+                    margin-top: -30px;
+                    font-family: Noto Sans TC;
+                    font-weight: 500;
+                    color: #333333;
+                    font-size: 20px;
+                }
+                .rebuild {
+                    width: 128px;
+                    height: 45px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    font-family: Noto Sans TC;
+                    font-weight: 500;
+                    font-size: 20px;
+                    color: #FFFFFF;
+                    background-color: #67D5D9;
+                    transition: opacity .3s;
+                }
             }
         }
         .footer {
