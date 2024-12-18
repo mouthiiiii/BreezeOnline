@@ -78,11 +78,11 @@ onMounted(() => {
 
   const formData = dataToFormData(imageStore.binaryImage)
   setTimeout(() => {
-    apiPostSendingEmail({
-      email: route.query.email,
-      get_url: 1,
-    }, formData)
-  }, 5000);
+  }, 2500);
+  apiPostSendingEmail({
+    email: route.query.email,
+    get_url: 1,
+  }, formData)
   // apiPostUploadCamera(formData)
   timerStore.startListening(180000, router) // 閒置 3min 進待機畫面
 });

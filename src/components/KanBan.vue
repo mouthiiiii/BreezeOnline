@@ -5,6 +5,7 @@ import QrcodeVue from "qrcode.vue";
 import camera from "../assets/camera.svg"
 import fb from "../assets/fb.png"
 import ig from "../assets/ig.png"
+import qrcodeLoading from "../assets/qrcode-loading.gif"
 
 const props = defineProps({
     image: String,
@@ -64,15 +65,25 @@ onMounted(() => {
             </div>
         </div>
         <div class="qrcode-wrapper">
-            <qrcode-vue
-                class="qr_img"
-                :style="{ opacity: qrcodeShow?'1':'0'}"
-                :value="image"
-                :size="265.75"
-                level="M"
-                foreground="black"
-                background="transparent"
-            />
+            <div class="wrapper" :style="{ opacity: qrcodeShow? '1':'0'}">
+                <qrcode-vue
+                    class="qr_img"
+                    :value="image"
+                    :size="265.75"
+                    level="M"
+                    foreground="black"
+                    background="transparent"
+                    v-if="image"
+                />
+                <div class="qr-placeholder" :style="{ opacity: image?'0':'1'}">
+                    <img :src="qrcodeLoading" alt="">
+                    <div class="animation-building">
+                        <span>生</span>
+                        <span>成</span>
+                        <span>中</span>
+                    </div>
+                </div>
+            </div>
             <div class="footer">
                 <div>沒有收到照片的email嗎?</div>
                 <div>掃描上方QR Code獲取您的照片</div>
@@ -170,9 +181,71 @@ onMounted(() => {
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        .qr_img {
-            margin-top: 48px;
+        .wrapper {
+            position: relative;
+            width: 100%;
+            height: 335px;
+            display: flex;
+            justify-content: center;
             transition: opacity .3s;
+            .qr_img {
+                position: absolute;
+                margin-top: 48px;
+                transition: opacity .3s;
+            }
+            .qr-placeholder {
+                position: absolute;
+                margin-top: 48px;
+                width: 265.75px;
+                height: 300px;
+                // background-color: #A9A9A9;
+                overflow: hidden;
+                transition: opacity .3s;
+                img {
+                    width: 100%;
+                }
+                .animation-building {
+                    display: flex;
+                    justify-content: center;
+                    margin-top: -30px;
+                    font-family: Noto Sans TC;
+                    font-weight: 500;
+                    color: #333333;
+                    font-size: 20px;
+                    span {
+                        @for $i from 1 through 3 {
+                            &:nth-child(#{$i}) {
+                                animation: jump 2s infinite;
+                                animation-delay: $i * 0.3s;
+                            }
+                        }
+                    }
+                    @keyframes jump {
+                        0% {
+                            transform: translateY(0);
+                        } 34% {
+                            transform: translateY(-5px);
+                        } 69%, 100% {
+                            transform: translateY(0);
+                        }
+                    }
+                }
+                // .loading-scroll {
+                //     width: 30%;
+                //     height: 100%;
+                //     background: linear-gradient(to right, #F0F0F0 0%, #A9A9A9 20%, #A9A9A9 80%, #F0F0F0 0%);
+                //     animation: leftToRight 0.5s infinite;
+                //     @keyframes leftToRight {
+                //         0% {
+                //             margin-left: 0;
+                //         } 80% {
+                //             margin-left: 100%;
+                //         } 100% {
+                //             margin-left: 100%;
+                //         }
+                //     }
+                // }
+            }
         }
         .footer {
             margin-top: 16px;

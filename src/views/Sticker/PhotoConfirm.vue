@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onUnmounted, onMounted } from "vue";
+import { ref, computed, onBeforeUnmount, onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import html2canvas from "html2canvas";
 import { useImageStore } from "../../store/imageStore";
@@ -10,11 +10,15 @@ const router = useRouter();
 const imageStore = useImageStore();
 const stageStore = useStageStore();
 
+let observer;
+
 const photo = ref([]);
 const frame = route.query.frame;
 const photoAmount = route.query.photoAmount;
 
-const backword = ref(10);
+// const backword = ref(10);
+const showScreenShot = ref(false)
+
 const finalImage = ref(null);
 
 function goTo(path, query) {
@@ -181,16 +185,34 @@ function reshoot() {
 //   }
 // }, 10000000);
 
-onMounted(async () => {
+onMounted(() => {
   photo.value = imageStore.imageData;
   stageStore.setStageToggle(true)
-  setTimeout(async () => {
-    await getImage(finalImage.value);
+  setTimeout(() => {
+    showScreenShot.value = true
   }, 500);
+  observer = new MutationObserver(async (mutationsList) => {
+    for (const mutation of mutationsList) {
+      if (
+        mutation.type === 'childList' &&
+        document.querySelector('.complete-photo')
+      ) {
+        console.log('DOM init done');
+        await getImage(finalImage.value);
+        observer.disconnect();
+        break;
+      }
+    }
+  });
+
+  observer.observe(finalImage.value, { childList: true, subtree: true });
 });
 
-onUnmounted(() => {
+onBeforeUnmount(() => {
   // clearInterval(idle);
+  if (observer) {
+    observer.disconnect(); // 清理 MutationObserver
+  }
 });
 </script>
 <template>
@@ -207,7 +229,7 @@ onUnmounted(() => {
       </div>
       <div class="final-image">
         <img :src="imageStore.finalImageData" alt="" />
-        <div class="mask" :style="{ opacity: imageStore.finalImageData?'0':'1'}">
+        <div class="mask" :style="{ opacity: imageStore.finalImageData&&showScreenShot?'0':'1'}">
           <img :src="frame" alt="">
         </div>
       </div>
