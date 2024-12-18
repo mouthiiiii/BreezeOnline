@@ -1,6 +1,6 @@
 import axios from "axios"
 
-const BASE_URL = 'http://192.168.50.6:8000/api/display/function'
+const BASE_URL = 'http://localhost:8000/api/display/function'
 
 const apiClient = axios.create({
     baseURL: BASE_URL,
