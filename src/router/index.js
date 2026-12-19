@@ -2,7 +2,8 @@ import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router
 
 
 const router = createRouter({
-    history: createWebHistory(),
+    // 展示模式（GitHub Pages）用 hash 路由，避免子路徑與重新整理 404；正式環境不變
+    history: import.meta.env.VITE_DEMO === 'true' ? createWebHashHistory() : createWebHistory(),
     scrollBehavior(to, from, savedPosition) {
       //進到頁面都會回到頂端
       return { top: 0, behavior: "smooth" };
@@ -101,4 +102,4 @@ const router = createRouter({
   });
   
   export default router;
-  
+  
